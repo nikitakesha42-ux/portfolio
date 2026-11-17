@@ -69,9 +69,13 @@
     .ss-proto .k { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ss-green); margin-bottom: 6px; }
     .ss-proto h2 { font-size: 20px; font-weight: 600; line-height: 1.3; margin: 0 0 6px; }
     .ss-proto p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); max-width: 58ch; }
-    .ss-proto a { display: inline-flex; gap: 8px; align-items: center; padding: 13px 22px; border-radius: 10px; background: var(--ss-bar); color: #fff; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .ss-proto__links { display: flex; flex-direction: column; gap: 10px; }
+    .ss-proto a { display: inline-flex; gap: 8px; align-items: center; justify-content: center; padding: 13px 22px; border-radius: 10px; background: var(--ss-bar); color: #fff; font-weight: 600; text-decoration: none; white-space: nowrap; }
     .ss-proto a:hover { background: var(--ss-blue); }
     .ss-proto a:focus-visible { outline: 3px solid var(--ss-blue); outline-offset: 3px; }
+    .ss-proto__more { display: flex; flex-wrap: wrap; gap: 10px; }
+    .ss-proto__more a { flex: 1 1 auto; min-height: 44px; padding: 10px 16px; background: #fff; color: var(--ink); border: 1.5px solid var(--ink); font-size: 14px; }
+    .ss-proto__more a:hover { background: var(--ss-blue-bg); color: var(--ss-blue); border-color: var(--ss-blue); }
 
     .ss-fig { margin: 24px 0 0; }
     .ss-fig img, .ss-fig video { display: block; width: 100%; height: auto; }
@@ -201,7 +205,7 @@
       .ss-meter__cols { gap: 10px; }
       .ss-words { grid-template-columns: 1fr; }
       .ss-proto { grid-template-columns: 1fr; }
-      .ss-proto a { justify-self: start; }
+      .ss-proto__more a { flex-basis: 100%; }
     }
   </style>
 </head>
@@ -288,9 +292,19 @@
         <p data-en="Works on a phone and a laptop. The Accessibility button makes text bigger, raises contrast, calms motion and shows what a screen reader hears."
            data-no="Virker på telefon og PC. Tilgjengelighetsknappen gjør teksten større, øker kontrasten, roer ned bevegelse og viser hva en skjermleser hører.">Works on a phone and a laptop. The Accessibility button makes text bigger, raises contrast, calms motion and shows what a screen reader hears.</p>
       </div>
-      <a href="share-simulator-v4.html" target="_blank" rel="noopener"
-         data-en-html="Open the prototype <span aria-hidden=&quot;true&quot;>↗</span><span class=&quot;visually-hidden&quot;> (opens in a new tab)</span>"
-         data-no-html="Åpne prototypen <span aria-hidden=&quot;true&quot;>↗</span><span class=&quot;visually-hidden&quot;> (åpnes i ny fane)</span>">Open the prototype <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+      <div class="ss-proto__links">
+        <a href="share-simulator-v4.html" target="_blank" rel="noopener"
+           data-en-html="Open the prototype <span aria-hidden=&quot;true&quot;>↗</span><span class=&quot;visually-hidden&quot;> (opens in a new tab)</span>"
+           data-no-html="Åpne prototypen <span aria-hidden=&quot;true&quot;>↗</span><span class=&quot;visually-hidden&quot;> (åpnes i ny fane)</span>">Open the prototype <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+        <div class="ss-proto__more">
+          <a href="https://www.figma.com/design/vhbMy2VfJgkxT90KHKNmlO/Share-price-simulator?node-id=42-2" target="_blank" rel="noopener"
+             data-en-html="Figma file <span aria-hidden=&quot;true&quot;>↗</span><span class=&quot;visually-hidden&quot;> (opens in a new tab)</span>"
+             data-no-html="Figma-filen <span aria-hidden=&quot;true&quot;>↗</span><span class=&quot;visually-hidden&quot;> (åpnes i ny fane)</span>">Figma file <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+          <a href="https://www.figma.com/board/p4XQ7PpYUant4SXtRPVIXr/Share-price-simulator-%E2%80%94-Design-process-board?node-id=0-1" target="_blank" rel="noopener"
+             data-en-html="Design process board <span aria-hidden=&quot;true&quot;>↗</span><span class=&quot;visually-hidden&quot;> (opens in a new tab)</span>"
+             data-no-html="Tavlen for designprosessen <span aria-hidden=&quot;true&quot;>↗</span><span class=&quot;visually-hidden&quot;> (åpnes i ny fane)</span>">Design process board <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+        </div>
+      </div>
     </aside>
 
     <nav class="case-toc-pills" aria-label="On this page" data-en-aria="On this page" data-no-aria="På denne siden">
