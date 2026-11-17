@@ -176,6 +176,7 @@
 
     .ss-split { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.6fr); gap: 22px; align-items: center; margin: 24px 0 0; }
     .ss-split figure { margin: 0; }
+    .ss-split.ss-split--test { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; gap: 28px; }
 
     /* Accessibility */
     .ss-a11y { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 20px 0 0; }
@@ -187,13 +188,114 @@
     .case details.ss-transcript { margin-top: 12px; font-size: 13.5px; color: var(--muted); }
     .case details.ss-transcript summary { cursor: pointer; font-weight: 600; color: var(--ink); }
 
+
+    /* Research, testing and roadmap blocks */
+    .ss-methods { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 24px 0 0; }
+    .ss-method { padding: 16px; border-radius: 14px; border: 1px solid var(--rule); background: #fff; }
+    .ss-method .k { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ss-blue); margin-bottom: 8px; }
+    .ss-method h3 { font-size: 16.5px; font-weight: 600; line-height: 1.3; margin: 0 0 8px; }
+    .ss-method p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+    .sf-section > h3 + p.ss-note { margin-top: 4px; }
+    .sf-section > p.ss-note { margin: 16px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--muted); max-width: 70ch; }
+    .ss-bias { margin: 28px 0 0; padding: 20px 22px; border-radius: 16px; background: var(--ss-paper); border: 1px solid #e3e0d6; }
+    .ss-bias h3 { font-size: 18px; font-weight: 600; margin: 0 0 6px; }
+    .ss-bias ul { list-style: none; padding: 0; margin: 0; }
+    .case .ss-bias li { margin: 0; padding: 12px 0 0; display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 4px 20px; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+    .case .ss-bias li::before { display: none; content: none; }
+    .case .ss-bias li + li { border-top: 1px dashed #d4d0c4; margin-top: 12px; }
+    .ss-bias li b { color: var(--ink); font-size: 15px; }
+    .ss-boards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; margin: 28px 0 0; align-items: start; }
+    .ss-board { margin: 0; }
+    .ss-board.wide { grid-column: 1 / -1; }
+    .ss-board a { display: block; aspect-ratio: var(--ar, auto); border-radius: 12px; overflow: hidden; border: 1px solid #e6dcc3; background: #fbf6ea; line-height: 0; }
+    .ss-board a:focus-visible { outline: 3px solid var(--ss-blue); outline-offset: 3px; }
+    .ss-board img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform .25s ease; }
+    .ss-board a:hover img { transform: scale(1.02); }
+    .ss-board figcaption { margin-top: 8px; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+    .ss-board figcaption b { display: block; color: var(--ink); font-size: 14.5px; }
+    .sf-section > p.ss-boardlink { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); max-width: none; }
+    .ss-boardlink a { color: var(--ss-blue); font-weight: 600; }
+    .ss-chain { margin: 32px 0 0; }
+    .ss-chain h3 { margin: 0 0 4px; }
+    .ss-chain > p { margin: 0 0 12px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .ss-chain__row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: stretch; margin: 0 0 10px; }
+    .ss-chain__row > span:not(.arr) { padding: 12px 14px; border-radius: 12px; font-size: 14.5px; line-height: 1.45; }
+    .ss-chain__row .saw { background: #fdf3d6; }
+    .ss-chain__row .means { background: var(--ss-blue-bg); }
+    .ss-chain__row .do { background: var(--ss-green-bg); color: var(--ss-green); font-weight: 600; }
+    .ss-chain__row .arr { align-self: center; color: var(--muted); font-size: 18px; }
+    .ss-problem { margin: 28px 0 0; padding: 20px 22px; border-radius: 16px; border: 2px solid var(--ink); background: #fff; }
+    .ss-problem .k { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .case .ss-problem p { margin: 0; font-size: clamp(17px, 2vw, 19px); line-height: 1.5; color: var(--ink); }
+    .ss-needs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0 0; }
+    .ss-need { display: flex; flex-direction: column; padding: 16px 18px; border-radius: 14px; background: #fff; border: 1px solid var(--rule); }
+    .ss-need .k { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .ss-need h3 { font-size: 17px; font-weight: 600; line-height: 1.3; margin: 0 0 4px; }
+    .ss-need p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+    .ss-need .ev { display: block; margin-top: auto; padding-top: 10px; border-top: 1px dashed #d4d0c4; font-size: 13.5px; line-height: 1.45; color: var(--ss-blue); }
+    .ss-need.under { grid-column: 1 / -1; background: var(--ss-blue-bg); border-color: var(--ss-blue-line); }
+    .ss-need.under .k { color: var(--ss-blue); }
+    .ss-need.under h3 { font-size: 20px; }
+    .ss-people--six .ss-person { display: flex; flex-direction: column; }
+    .ss-people--six .ss-person .edge { margin-top: auto; }
+    .ss-person .edge { display: block; padding: 10px 14px 12px; border-top: 1px dashed #d4d0c4; font-size: 13px; line-height: 1.4; color: var(--muted); }
+    .ss-people--six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ss-tasks { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .case .ss-tasks li { margin: 0; padding: 16px; border-radius: 14px; background: #fdf3d6; border: 1px solid #efdfae; display: flex; flex-direction: column; gap: 10px; font-size: 14.5px; line-height: 1.45; }
+    .case .ss-tasks li::before { display: none; content: none; }
+    .ss-tasks .k { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ss-amber); }
+    .ss-tasks .q { font-weight: 600; color: var(--ink); }
+    .ss-tasks .ok { margin-top: auto; padding-top: 10px; border-top: 1px dashed #e2cd8c; font-size: 13.5px; color: var(--ss-green); font-weight: 600; }
+    .ss-saw { list-style: none; padding: 0; margin: 0; }
+    .case .ss-saw li { margin: 0; padding: 14px 0; border-top: 1px solid var(--rule); display: grid; gap: 4px; font-size: 15px; line-height: 1.45; }
+    .case .ss-saw li::before { display: none; content: none; }
+    .ss-saw .saw { color: var(--muted); }
+    .ss-saw .chg { font-weight: 600; color: var(--ink); }
+    .ss-saw .chg::before { content: "→ "; color: var(--ss-green); }
+    .ss-rank { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); grid-auto-flow: column; gap: 0 28px; counter-reset: rank; }
+    .case .ss-rank li { counter-increment: rank; margin: 0; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--rule); font-size: 15px; line-height: 1.45; color: var(--muted); }
+    .case .ss-rank li::before { content: counter(rank); position: static; width: auto; height: auto; background: none; font-family: var(--mono); font-weight: 600; font-size: 15px; color: var(--muted); }
+    .case .ss-rank li.top { color: var(--ink); font-weight: 600; }
+    .case .ss-rank li.top::before { color: var(--ss-blue); }
+    .ss-rank-note { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--ss-blue-bg); color: var(--ss-blue); font-family: var(--mono); font-size: 11px; font-weight: 600; vertical-align: middle; }
+    .ss-spectrum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 16px 0 28px; }
+    .ss-spectrum div { padding: 14px 16px; border-radius: 14px; border: 1px solid var(--rule); background: #fff; }
+    .ss-spectrum b { display: block; font-size: 15.5px; line-height: 1.3; margin-bottom: 6px; }
+    .ss-spectrum span { display: block; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+    .ss-targets { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 20px 0 32px; }
+    .ss-targets div { padding: 16px; border-radius: 14px; background: var(--ss-paper); border: 1px solid #e3e0d6; }
+    .ss-targets b { display: block; font-size: 24px; line-height: 1.1; letter-spacing: -0.02em; color: var(--ss-blue); margin-bottom: 6px; }
+    .ss-targets span { display: block; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+    .ss-roadmap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0 36px; }
+    .ss-roadmap div { padding: 16px 18px; border-radius: 14px; border: 1px solid var(--rule); background: #fff; }
+    .ss-roadmap .k { display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; padding: 3px 9px; border-radius: 999px; margin-bottom: 10px; }
+    .ss-roadmap .now .k { background: var(--ss-green-bg); color: var(--ss-green); }
+    .ss-roadmap .next .k { background: var(--ss-blue-bg); color: var(--ss-blue); }
+    .ss-roadmap .later .k { background: #f3f4f6; color: #4b515a; }
+    .ss-roadmap ul { list-style: none; padding: 0; margin: 0; }
+    .case .ss-roadmap li { margin: 0; padding: 8px 0; border-top: 1px solid var(--rule); font-size: 14.5px; line-height: 1.45; color: var(--ink); }
+    .case .ss-roadmap li::before { display: none; content: none; }
+
     @media (max-width: 900px) {
       .ss-people, .ss-wall, .ss-tries { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ss-methods, .ss-tasks, .ss-spectrum { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ss-targets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ss-people--six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .ss-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .ss-lofi { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .ss-lofi img:nth-child(n+4) { display: none; }
     }
     @media (max-width: 720px) {
+      .ss-methods, .ss-tasks, .ss-spectrum, .ss-needs, .ss-boards, .ss-roadmap, .ss-rank { grid-template-columns: 1fr; }
+      .ss-rank { grid-template-rows: none; grid-auto-flow: row; }
+      .ss-people--six { grid-template-columns: 1fr; }
+      .ss-board a { aspect-ratio: auto; }
+      .ss-board img { height: auto; }
+      .case .ss-bias li { grid-template-columns: 1fr; }
+      .ss-chain__row { grid-template-columns: 1fr; }
+      .ss-split.ss-split--test { grid-template-columns: 1fr; }
+      .ss-chain__row { gap: 4px; margin-bottom: 24px; }
+      .ss-chain__row .arr { transform: rotate(90deg); justify-self: start; margin-left: 14px; line-height: 1; font-size: 15px; }
       .ss-lead { font-size: 17.5px; }
       .ss-line { grid-template-columns: 1fr; gap: 2px; }
       .ss-stage { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 18px 12px; }
@@ -309,13 +411,15 @@
 
     <nav class="case-toc-pills" aria-label="On this page" data-en-aria="On this page" data-no-aria="På denne siden">
       <a href="#problem"><span class="num">01</span> <span data-en="The problem" data-no="Problemet">The problem</span></a>
-      <a href="#needs"><span class="num">02</span> <span data-en="What people needed" data-no="Hva folk trengte">What people needed</span></a>
-      <a href="#wrong-turn"><span class="num">03</span> <span data-en="The wrong turns" data-no="Feilsvingene">The wrong turns</span></a>
-      <a href="#phone-first"><span class="num">04</span> <span data-en="Phone first" data-no="Telefon først">Phone first</span></a>
-      <a href="#balance"><span class="num">05</span> <span data-en="Finding the balance" data-no="Å finne balansen">Finding the balance</span></a>
-      <a href="#copilot"><span class="num">06</span> <span data-en="The AI co-pilot" data-no="AI-co-piloten">The AI co-pilot</span></a>
-      <a href="#everyone"><span class="num">07</span> <span data-en="Built for everyone" data-no="Laget for alle">Built for everyone</span></a>
-      <a href="#ahead"><span class="num">08</span> <span data-en="Looking ahead" data-no="Veien videre">Looking ahead</span></a>
+      <a href="#research"><span class="num">02</span> <span data-en="The research" data-no="Innsikten">The research</span></a>
+      <a href="#needs"><span class="num">03</span> <span data-en="What people needed" data-no="Hva folk trengte">What people needed</span></a>
+      <a href="#wrong-turn"><span class="num">04</span> <span data-en="The wrong turns" data-no="Feilsvingene">The wrong turns</span></a>
+      <a href="#testing"><span class="num">05</span> <span data-en="Testing the idea" data-no="Testing av ideen">Testing the idea</span></a>
+      <a href="#phone-first"><span class="num">06</span> <span data-en="Phone first" data-no="Telefon først">Phone first</span></a>
+      <a href="#balance"><span class="num">07</span> <span data-en="Finding the balance" data-no="Å finne balansen">Finding the balance</span></a>
+      <a href="#copilot"><span class="num">08</span> <span data-en="The AI co-pilot" data-no="AI-co-piloten">The AI co-pilot</span></a>
+      <a href="#everyone"><span class="num">09</span> <span data-en="Built for everyone" data-no="Laget for alle">Built for everyone</span></a>
+      <a href="#ahead"><span class="num">10</span> <span data-en="Looking ahead" data-no="Veien videre">Looking ahead</span></a>
     </nav>
 
     <!-- 01 ===================================================== -->
@@ -338,34 +442,87 @@
     </section>
 
     <!-- 02 ===================================================== -->
+    <section id="research" class="sf-section">
+      <span class="case-eyebrow" data-en="02 · The research" data-no="02 · Innsikten">02 · The research</span>
+      <h2 data-en="Before talking to anyone, I wrote down what I didn’t know." data-no="Før jeg snakket med noen, skrev jeg ned hva jeg ikke visste.">Before talking to anyone, I wrote down what I didn’t know.</h2>
+      <p data-en="My plan had one goal: learn what people are really trying to find out when they open the simulator, and what they do when it lets them down. Four methods, each with one question:" data-no="Planen hadde ett mål: finne ut hva folk egentlig prøver å få vite når de åpner simulatoren, og hva de gjør når den svikter dem. Fire metoder, med ett spørsmål hver:">My plan had one goal: learn what people are really trying to find out when they open the simulator, and what they do when it lets them down. Four methods, each with one question:</p>
+      <div class="ss-methods">
+        <div class="ss-method"><span class="k" data-en="Stakeholder interview" data-no="Interessentintervju">Stakeholder interview</span><h3 data-en="What was the original idea?" data-no="Hva var den opprinnelige ideen?">What was the original idea?</h3><p data-en="20 minutes with the product lead" data-no="20 minutter med produktlederen">20 minutes with the product lead</p></div>
+        <div class="ss-method"><span class="k" data-en="User interviews" data-no="Brukerintervjuer">User interviews</span><h3 data-en="What do people actually do?" data-no="Hva gjør folk egentlig?">What do people actually do?</h3><p data-en="6 people in Norway, the UK and Germany" data-no="6 personer i Norge, Storbritannia og Tyskland">6 people in Norway, the UK and Germany</p></div>
+        <div class="ss-method"><span class="k" data-en="Survey" data-no="Spørreundersøkelse">Survey</span><h3 data-en="How many feel the same?" data-no="Hvor mange kjenner seg igjen?">How many feel the same?</h3><p data-en="16 answers, about 4 minutes each" data-no="16 svar, rundt 4 minutter hver">16 answers, about 4 minutes each</p></div>
+        <div class="ss-method"><span class="k" data-en="Usability test" data-no="Brukertest">Usability test</span><h3 data-en="Does the AI co-pilot idea help?" data-no="Hjelper ideen om en AI-co-pilot?">Does the AI co-pilot idea help?</h3><p data-en="4 think-aloud sessions, about 20 minutes each" data-no="4 tenke-høyt-økter, rundt 20 minutter hver">4 think-aloud sessions, about 20 minutes each</p></div>
+      </div>
+      <p class="ss-note" data-en="I talked to people 1 to 4 years into their programme, including people new to shares and people who use assistive technology. The sessions were built for everyone too: their own device and assistive tech, Norwegian or English, and no time pressure." data-no="Jeg snakket med folk som hadde vært med i programmet i 1 til 4 år, også folk som var nye med aksjer og folk som bruker hjelpemidler. Øktene var laget for alle, de også: egen enhet og egne hjelpemidler, norsk eller engelsk, og god tid.">I talked to people 1 to 4 years into their programme, including people new to shares and people who use assistive technology. The sessions were built for everyone too: their own device and assistive tech, Norwegian or English, and no time pressure.</p>
+      <div class="ss-bias">
+        <h3 data-en="Keeping my own bias in check" data-no="Slik holdt jeg mine egne skjevheter i sjakk">Keeping my own bias in check</h3>
+        <ul>
+          <li><b data-en="Assuming people think in percent" data-no="Å anta at folk tenker i prosent">Assuming people think in percent</b><span data-en="So every interview opened with “the last time you checked…”, and people named their own goal first." data-no="Så hvert intervju startet med «sist gang du sjekket …», og folk sa sitt eget mål først.">So every interview opened with “the last time you checked…”, and people named their own goal first.</span></li>
+          <li><b data-en="People being nice to me" data-no="At folk er hyggelige mot meg">People being nice to me</b><span data-en="“We’re testing the product, not you. Confusing is exactly what we want to hear.”" data-no="«Vi tester produktet, ikke deg. Forvirrende er akkurat det vi vil høre.»">“We’re testing the product, not you. Confusing is exactly what we want to hear.”</span></li>
+          <li><b data-en="Loving my own idea" data-no="Å bli forelsket i min egen idé">Loving my own idea</b><span data-en="I counted the evidence against chat-first as carefully as the evidence for it. It lost." data-no="Jeg telte bevisene mot chat-først like nøye som bevisene for. Den tapte.">I counted the evidence against chat-first as carefully as the evidence for it. It lost.</span></li>
+        </ul>
+      </div>
+      <div class="ss-boards">
+        <figure class="ss-board" style="--ar:2.15">
+          <a href="assets/case/ss/board-affinity.jpg" target="_blank" rel="noopener"><img src="assets/case/ss/board-affinity-sm.jpg" width="1100" height="474" loading="lazy" alt="FigJam affinity map: sticky notes from the interviews, the survey and a review of the old simulator, grouped into four clusters about sale status, deadlines, price context and people’s own reality. A banner underneath says people want their own reality: their currency, their tax, what lands in their account." data-en-alt="FigJam affinity map: sticky notes from the interviews, the survey and a review of the old simulator, grouped into four clusters about sale status, deadlines, price context and people’s own reality. A banner underneath says people want their own reality: their currency, their tax, what lands in their account." data-no-alt="FigJam-affinitetskart: lapper fra intervjuene, spørreundersøkelsen og en gjennomgang av den gamle simulatoren, sortert i fire klynger om salgsstatus, frister, kurs og folks egen virkelighet. Et banner under sier at folk vil se sin egen virkelighet: sin valuta, sin skatt, det som havner på kontoen." /><span class="visually-hidden" data-en=" (opens full size in a new tab)" data-no=" (åpnes i full størrelse i ny fane)"> (opens full size in a new tab)</span></a>
+          <figcaption><b data-en="Affinity map" data-no="Affinitetskart">Affinity map</b><span data-en="One observation per sticky note. Four piles held up." data-no="Én observasjon per lapp. Fire hauger holdt.">One observation per sticky note. Four piles held up.</span></figcaption>
+        </figure>
+        <figure class="ss-board" style="--ar:2.15">
+          <a href="assets/case/ss/board-journey.jpg" target="_blank" rel="noopener"><img src="assets/case/ss/board-journey-sm.jpg" width="1100" height="550" loading="lazy" alt="FigJam journey map for Maren in five phases, from getting the grant letter to coming back later, with rows for what she does, thinks and feels, and the opportunity in each phase." data-en-alt="FigJam journey map for Maren in five phases, from getting the grant letter to coming back later, with rows for what she does, thinks and feels, and the opportunity in each phase." data-no-alt="FigJam-reisekart for Maren i fem faser, fra tildelingsbrevet til hun kommer tilbake senere, med rader for hva hun gjør, tenker og føler, og muligheten i hver fase." /><span class="visually-hidden" data-en=" (opens full size in a new tab)" data-no=" (åpnes i full størrelse i ny fane)"> (opens full size in a new tab)</span></a>
+          <figcaption><b data-en="Maren’s journey" data-no="Marens reise">Maren’s journey</b><span data-en="From the grant letter to “I’ll come back to this”." data-no="Fra tildelingsbrevet til «jeg kommer tilbake til dette».">From the grant letter to “I’ll come back to this”.</span></figcaption>
+        </figure>
+        <figure class="ss-board" style="--ar:3.9">
+          <a href="assets/case/ss/board-personas.jpg" target="_blank" rel="noopener"><img src="assets/case/ss/board-personas-sm.jpg" width="1100" height="317" loading="lazy" alt="FigJam persona spectrum: Maren, Daniel, Priya, Ola, Erik and Fatima, each with a quote and the need they stretch, above four cards showing permanent, temporary and situational versions of each need." data-en-alt="FigJam persona spectrum: Maren, Daniel, Priya, Ola, Erik and Fatima, each with a quote and the need they stretch, above four cards showing permanent, temporary and situational versions of each need." data-no-alt="FigJam-personaspekter: Maren, Daniel, Priya, Ola, Erik og Fatima, hver med et sitat og behovet de tøyer, over fire kort med varige, midlertidige og situasjonsbestemte versjoner av hvert behov." /><span class="visually-hidden" data-en=" (opens full size in a new tab)" data-no=" (åpnes i full størrelse i ny fane)"> (opens full size in a new tab)</span></a>
+          <figcaption><b data-en="Six people, not one “main user”" data-no="Seks personer, ikke én «hovedbruker»">Six people, not one “main user”</b><span data-en="Each one stretches the design in a different direction." data-no="Hver av dem tøyer designet i en ny retning.">Each one stretches the design in a different direction.</span></figcaption>
+        </figure>
+        <figure class="ss-board" style="--ar:3.9">
+          <a href="assets/case/ss/board-hmw.jpg" target="_blank" rel="noopener"><img src="assets/case/ss/board-hmw-sm.jpg" width="1100" height="246" loading="lazy" alt="FigJam How Might We board with five statements and dot votes. The top three: replace the slider front door, lead with timing when intent is unclear, and show country-aware tax by default." data-en-alt="FigJam How Might We board with five statements and dot votes. The top three: replace the slider front door, lead with timing when intent is unclear, and show country-aware tax by default." data-no-alt="FigJam-tavle med fem «hvordan kan vi»-spørsmål og prikkstemmer. De tre øverste: erstatte glidebryteren som inngangsdør, starte med tid når hensikten er uklar, og vise skatt per land som standard." /><span class="visually-hidden" data-en=" (opens full size in a new tab)" data-no=" (åpnes i full størrelse i ny fane)"> (opens full size in a new tab)</span></a>
+          <figcaption><b data-en="How Might We, dot-voted" data-no="«Hvordan kan vi», med prikkstemmer">How Might We, dot-voted</b><span data-en="Votes weigh how strong the evidence is and how big the impact." data-no="Stemmene veier hvor sterke bevisene er og hvor stor effekten er.">Votes weigh how strong the evidence is and how big the impact.</span></figcaption>
+        </figure>
+      </div>
+      <p class="ss-boardlink" data-en-html="My research board in FigJam. Tap a board to open it full size, or &lt;a href=&quot;https://www.figma.com/board/p4XQ7PpYUant4SXtRPVIXr/Share-price-simulator-%E2%80%94-Design-process-board?node-id=0-1&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;open the whole board&lt;span class=&quot;visually-hidden&quot;&gt; (opens in a new tab)&lt;/span&gt;&lt;/a&gt;." data-no-html="Researchtavlen min i FigJam. Trykk på en tavle for full størrelse, eller &lt;a href=&quot;https://www.figma.com/board/p4XQ7PpYUant4SXtRPVIXr/Share-price-simulator-%E2%80%94-Design-process-board?node-id=0-1&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;åpne hele tavlen&lt;span class=&quot;visually-hidden&quot;&gt; (åpnes i ny fane)&lt;/span&gt;&lt;/a&gt;.">My research board in FigJam. Tap a board to open it full size, or <a href="https://www.figma.com/board/p4XQ7PpYUant4SXtRPVIXr/Share-price-simulator-%E2%80%94-Design-process-board?node-id=0-1" target="_blank" rel="noopener">open the whole board<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+      <div class="ss-chain">
+        <h3 data-en="What kept coming back" data-no="Det som gikk igjen">What kept coming back</h3>
+        <p data-en="What I saw → what it means → what I’d do" data-no="Det jeg så → hva det betyr → hva jeg ville gjort">What I saw → what it means → what I’d do</p>
+        <div class="ss-chain__row"><span class="saw" data-en="6 of 6 interviewees asked about life events. Nobody talked in price multiples." data-no="6 av 6 spurte om livshendelser. Ingen snakket i kursmultipler.">6 of 6 interviewees asked about life events. Nobody talked in price multiples.</span><span class="arr" aria-hidden="true">→</span><span class="means" data-en="The slider front door says “we didn’t build this for you”." data-no="Glidebryteren som inngangsdør sier «dette er ikke laget for deg».">The slider front door says “we didn’t build this for you”.</span><span class="arr" aria-hidden="true">→</span><span class="do" data-en="Lead with the question people arrive with." data-no="Start med spørsmålet folk kommer med.">Lead with the question people arrive with.</span></div>
+        <div class="ss-chain__row"><span class="saw" data-en="6 of 6 open the tool twice a year or less. Every visit starts from zero." data-no="6 av 6 åpner verktøyet to ganger i året eller sjeldnere. Hvert besøk starter fra null.">6 of 6 open the tool twice a year or less. Every visit starts from zero.</span><span class="arr" aria-hidden="true">→</span><span class="means" data-en="Tooltips and onboarding don’t survive the gap." data-no="Hjelpetekster og introduksjoner overlever ikke pausen.">Tooltips and onboarding don’t survive the gap.</span><span class="arr" aria-hidden="true">→</span><span class="do" data-en="Every screen has to make sense with no memory of last time." data-no="Hver skjerm må gi mening uten at du husker forrige gang.">Every screen has to make sense with no memory of last time.</span></div>
+      </div>
+      <div class="ss-problem"><span class="k" data-en="The problem, written so a better slider can’t fix it" data-no="Problemet, skrevet slik at en bedre glidebryter ikke kan løse det">The problem, written so a better slider can’t fix it</span><p data-en="People with shares need to know what they would actually take home after their own tax, and when they can sell. Today’s simulator answers “what if the price moves?”, so they turn to Excel, screenshots and HR." data-no="Folk med aksjer trenger å vite hva de faktisk sitter igjen med etter sin egen skatt, og når de kan selge. Dagens simulator svarer på «hva om kursen endrer seg?», så de går til Excel, skjermbilder og HR.">People with shares need to know what they would actually take home after their own tax, and when they can sell. Today’s simulator answers “what if the price moves?”, so they turn to Excel, screenshots and HR.</p></div>
+    </section>
+
+    <!-- 03 ===================================================== -->
     <section id="needs" class="sf-section">
-      <span class="case-eyebrow" data-en="02 · What people needed" data-no="02 · Hva folk trengte">02 · What people needed</span>
+      <span class="case-eyebrow" data-en="03 · What people needed" data-no="03 · Hva folk trengte">03 · What people needed</span>
       <h2 data-en="People wanted their own reality, not the programme&rsquo;s." data-no="Folk ville se sin egen virkelighet, ikke programmets.">People wanted their own reality, not the programme&rsquo;s.</h2>
       <p data-en-html="I started with what people did when the simulator let them down. One need sat under all the others: <span class=&quot;ss-hl&quot;>your currency, your tax, what actually lands in your bank account.</span>"
          data-no-html="Jeg startet med hva folk gjorde når simulatoren sviktet dem. Ett behov lå under alle de andre: <span class=&quot;ss-hl&quot;>din valuta, din skatt, det som faktisk havner på kontoen din.</span>">I started with what people did when the simulator let them down. One need sat under all the others: <span class="ss-hl">your currency, your tax, what actually lands in your bank account.</span></p>
 
-      <div class="ss-wall">
-        <a href="assets/case/ss/research-behaviours.jpg" target="_blank" rel="noopener"><img src="assets/case/ss/research-behaviours.jpg" width="1726" height="2618" loading="lazy" alt="Research board: how people actually use and leave the simulator, as a list of behaviours." /></a>
-        <a href="assets/case/ss/research-clusters.jpg" target="_blank" rel="noopener"><img src="assets/case/ss/research-clusters.jpg" width="1726" height="2248" loading="lazy" alt="Research board: four clusters mapped from the behaviours." /></a>
-        <a href="assets/case/ss/research-journeys.jpg" target="_blank" rel="noopener"><img src="assets/case/ss/research-journeys.jpg" width="1726" height="2019" loading="lazy" alt="Research board: three journeys across the participant lifecycle." /></a>
-        <a href="assets/case/ss/research-hmw.jpg" target="_blank" rel="noopener"><img src="assets/case/ss/research-hmw.jpg" width="1726" height="1490" loading="lazy" alt="Research board: How Might We statements per cluster." /></a>
+      <div class="ss-needs">
+        <div class="ss-need"><span class="k" data-en="Need 1" data-no="Behov 1">Need 1</span><h3 data-en="Can I sell yet?" data-no="Kan jeg selge ennå?">Can I sell yet?</h3><p data-en="Know at a glance what’s unlocked, unlocking soon or locked." data-no="Se med en gang hva som er låst opp, låses opp snart eller er låst.">Know at a glance what’s unlocked, unlocking soon or locked.</p><span class="ev" data-en="People kept coming back to check, then emailed HR." data-no="Folk kom tilbake for å sjekke, og sendte så e-post til HR.">People kept coming back to check, then emailed HR.</span></div>
+        <div class="ss-need"><span class="k" data-en="Need 2" data-no="Behov 2">Need 2</span><h3 data-en="Tell me before it’s too late" data-no="Si fra før det er for sent">Tell me before it’s too late</h3><p data-en="What needs me now, and by when." data-no="Hva trenger meg nå, og innen når.">What needs me now, and by when.</p><span class="ev" data-en="11 of 16 want an alert when a sale window opens or closes." data-no="11 av 16 vil ha varsel når et salgsvindu åpner eller stenger.">11 of 16 want an alert when a sale window opens or closes.</span></div>
+        <div class="ss-need"><span class="k" data-en="Need 3" data-no="Behov 3">Need 3</span><h3 data-en="Is this price good?" data-no="Er denne kursen bra?">Is this price good?</h3><p data-en="Today’s price against my own starting point, not a bare number." data-no="Dagens kurs mot mitt eget utgangspunkt, ikke et nakent tall.">Today’s price against my own starting point, not a bare number.</p><span class="ev" data-en="People screenshot the number to compare next time." data-no="Folk tar skjermbilde av tallet for å sammenligne neste gang.">People screenshot the number to compare next time.</span></div>
+        <div class="ss-need under"><span class="k" data-en="Underneath all three" data-no="Under alle tre">Underneath all three</span><h3 data-en="My reality, not the programme’s" data-no="Min virkelighet, ikke programmets">My reality, not the programme’s</h3><p data-en="Everything in my currency, after my tax, as money I’d actually get." data-no="Alt i min valuta, etter min skatt, som penger jeg faktisk får.">Everything in my currency, after my tax, as money I’d actually get.</p><span class="ev" data-en="13 of 16 said tax by country would raise their confidence. Others rebuilt the maths in Excel." data-no="13 av 16 sa at skatt per land ville gjort dem tryggere. Andre regnet alt på nytt i Excel.">13 of 16 said tax by country would raise their confidence. Others rebuilt the maths in Excel.</span></div>
       </div>
-      <p class="ss-wall" style="display:block;margin-top:6px"><span data-en="My research wall: behaviours, clusters, journeys and How Might We. Tap to open full size." data-no="Researchveggen min: atferd, klynger, reiser og «hvordan kan vi». Trykk for full størrelse.">My research wall: behaviours, clusters, journeys and How Might We. Tap to open full size.</span></p>
 
       <div class="ss-hmw">
         <span class="k" data-en="The question I kept asking" data-no="Spørsmålet jeg stilte hele tiden">The question I kept asking</span>
         <p data-en="How do I show people their own reality, so they feel informed instead of guessing?" data-no="Hvordan viser jeg folk deres egen virkelighet, så de føler seg informert i stedet for å gjette?">How do I show people their own reality, so they feel informed instead of guessing?</p>
       </div>
 
-      <div class="ss-people">
+      <h3 style="margin-top:36px" data-en="Six people, picked where the design changes" data-no="Seks personer, valgt der designet endrer seg">Six people, picked where the design changes</h3>
+      <p class="ss-note" data-en="Not one “main user”. Solve for one person, and many more benefit." data-no="Ikke én «hovedbruker». Løs det for én person, så får mange flere glede av det.">Not one “main user”. Solve for one person, and many more benefit.</p>
+      <div class="ss-people ss-people--six">
         <div class="ss-person"><div class="ss-person__top"><b>Maren</b><span data-en="new hire · mortgage meeting" data-no="nyansatt · bankmøte om boliglån">new hire · mortgage meeting</span></div>
-          <blockquote data-en="&ldquo;I don&rsquo;t want a chart. I want a sentence I can repeat to the bank.&rdquo;" data-no="«Jeg vil ikke ha en graf. Jeg vil ha en setning jeg kan si til banken.»">&ldquo;I don&rsquo;t want a chart. I want a sentence I can repeat to the bank.&rdquo;</blockquote></div>
+          <blockquote data-en="&ldquo;I don&rsquo;t want a chart. I want a sentence I can repeat to the bank.&rdquo;" data-no="«Jeg vil ikke ha en graf. Jeg vil ha en setning jeg kan si til banken.»">&ldquo;I don&rsquo;t want a chart. I want a sentence I can repeat to the bank.&rdquo;</blockquote><span class="edge" data-en="New to shares → helps anyone after a long gap" data-no="Ny med aksjer → hjelper alle etter en lang pause">New to shares → helps anyone after a long gap</span></div>
         <div class="ss-person"><div class="ss-person__top"><b>Daniel</b><span data-en="years in · many share types" data-no="mange år · mange aksjetyper">years in · many share types</span></div>
-          <blockquote data-en="&ldquo;Don&rsquo;t simplify. Just show me the maths clearly.&rdquo;" data-no="«Ikke forenkle. Bare vis meg regnestykket tydelig.»">&ldquo;Don&rsquo;t simplify. Just show me the maths clearly.&rdquo;</blockquote></div>
+          <blockquote data-en="&ldquo;Don&rsquo;t simplify. Just show me the maths clearly.&rdquo;" data-no="«Ikke forenkle. Bare vis meg regnestykket tydelig.»">&ldquo;Don&rsquo;t simplify. Just show me the maths clearly.&rdquo;</blockquote><span class="edge" data-en="Plain words must never hide the maths" data-no="Enkle ord må aldri skjule regnestykket">Plain words must never hide the maths</span></div>
         <div class="ss-person"><div class="ss-person__top"><b>Priya</b><span data-en="UK contract · on her phone" data-no="britisk kontrakt · på mobilen">UK contract · on her phone</span></div>
-          <blockquote data-en="&ldquo;I&rsquo;m doing this at 11 PM on my phone. Be kind to that.&rdquo;" data-no="«Jeg gjør dette klokka elleve om kvelden på mobilen. Vær snill med det.»">&ldquo;I&rsquo;m doing this at 11 PM on my phone. Be kind to that.&rdquo;</blockquote></div>
+          <blockquote data-en="&ldquo;I&rsquo;m doing this at 11 PM on my phone. Be kind to that.&rdquo;" data-no="«Jeg gjør dette klokka elleve om kvelden på mobilen. Vær snill med det.»">&ldquo;I&rsquo;m doing this at 11 PM on my phone. Be kind to that.&rdquo;</blockquote><span class="edge" data-en="One hand, tired → phone first for everyone" data-no="Én hånd, sliten → telefon først for alle">One hand, tired → phone first for everyone</span></div>
         <div class="ss-person"><div class="ss-person__top"><b>Ola</b><span data-en="head of sales · VoiceOver" data-no="salgssjef · VoiceOver">head of sales · VoiceOver</span></div>
-          <blockquote data-en="&ldquo;If I have to ask someone what the page shows, you&rsquo;ve lost me.&rdquo;" data-no="«Må jeg spørre noen hva siden viser, har du mistet meg.»">&ldquo;If I have to ask someone what the page shows, you&rsquo;ve lost me.&rdquo;</blockquote></div>
+          <blockquote data-en="&ldquo;If I have to ask someone what the page shows, you&rsquo;ve lost me.&rdquo;" data-no="«Må jeg spørre noen hva siden viser, har du mistet meg.»">&ldquo;If I have to ask someone what the page shows, you&rsquo;ve lost me.&rdquo;</blockquote><span class="edge" data-en="Blind → also helps in glare or with a cracked screen" data-no="Blind → hjelper også i motlys eller med knust skjerm">Blind → also helps in glare or with a cracked screen</span></div>
+        <div class="ss-person"><div class="ss-person__top"><b>Erik</b><span data-en="ADHD and dyslexia" data-no="ADHD og dysleksi">ADHD and dyslexia</span></div>
+          <blockquote data-en="“Don’t make me scan. Point at the one thing I came for.”" data-no="«Ikke få meg til å lete. Pek på det ene jeg kom for.»">“Don’t make me scan. Point at the one thing I came for.”</blockquote><span class="edge" data-en="Also helps when you’re stressed or interrupted" data-no="Hjelper også når du er stresset eller blir avbrutt">Also helps when you’re stressed or interrupted</span></div>
+        <div class="ss-person"><div class="ss-person__top"><b>Fatima</b><span data-en="HR partner" data-no="HR-partner">HR partner</span></div>
+          <blockquote data-en="“I’m the one explaining it after every unlock.”" data-no="«Det er jeg som må forklare det etter hver opplåsing.»">“I’m the one explaining it after every unlock.”</blockquote><span class="edge" data-en="If she can explain it, anyone can" data-no="Kan hun forklare det, kan alle">If she can explain it, anyone can</span></div>
       </div>
 
       <h3 style="margin-top:36px" data-en="Three rules for every screen" data-no="Tre regler for hver skjerm">Three rules for every screen</h3>
@@ -378,7 +535,7 @@
 
     <!-- 03 ===================================================== -->
     <section id="wrong-turn" class="sf-section">
-      <span class="case-eyebrow" data-en="03 · The wrong turns" data-no="03 · Feilsvingene">03 · The wrong turns</span>
+      <span class="case-eyebrow" data-en="04 · The wrong turns" data-no="04 · Feilsvingene">04 · The wrong turns</span>
       <h2 data-en="Three tries, one lesson: show the answer first." data-no="Tre forsøk, én lærdom: vis svaret først.">Three tries, one lesson: show the answer first.</h2>
       <p data-en="Every early idea made people do something before they saw their own number." data-no="Alle de tidlige ideene fikk folk til å gjøre noe før de så sitt eget tall.">Every early idea made people do something before they saw their own number.</p>
       <div class="ss-tries">
@@ -407,14 +564,61 @@
           <p data-en="The chat didn&rsquo;t disappear. It moved next to the number it explains." data-no="Chatten forsvant ikke. Den flyttet seg ved siden av tallet den forklarer.">The chat didn&rsquo;t disappear. It moved next to the number it explains.</p>
         </div>
       </div>
+      <div class="ss-boards">
+        <figure class="ss-board wide">
+          <a href="assets/case/ss/board-crazy8.jpg" target="_blank" rel="noopener"><img src="assets/case/ss/board-crazy8-sm.jpg" width="1100" height="278" loading="lazy" alt="FigJam Crazy 8s board: eight sketched ideas. Dropped: ask anything with chat first, slider first on a phone, and filters first. Kept: one sentence first, a status that names the action, since your last visit, the co-pilot next to the number, and the same shares in two countries." data-en-alt="FigJam Crazy 8s board: eight sketched ideas. Dropped: ask anything with chat first, slider first on a phone, and filters first. Kept: one sentence first, a status that names the action, since your last visit, the co-pilot next to the number, and the same shares in two countries." data-no-alt="FigJam-tavle med Crazy 8s: åtte skisserte ideer. Droppet: spør om hva som helst med chat først, glidebryter først på telefon, og filtre først. Beholdt: én setning først, en status som sier hva du kan gjøre, siden sist, co-piloten ved siden av tallet, og de samme aksjene i to land." /><span class="visually-hidden" data-en=" (opens full size in a new tab)" data-no=" (åpnes i full størrelse i ny fane)"> (opens full size in a new tab)</span></a>
+          <figcaption><b data-en="Crazy 8s: 8 ideas in 8 minutes" data-no="Crazy 8s: 8 ideer på 8 minutter">Crazy 8s: 8 ideas in 8 minutes</b><span data-en="Three made people work before they saw their number, so they went. Five stayed, then impact and effort decided the order." data-no="Tre fikk folk til å jobbe før de så tallet sitt, så de røk. Fem ble, og så avgjorde effekt og innsats rekkefølgen.">Three made people work before they saw their number, so they went. Five stayed, then impact and effort decided the order.</span></figcaption>
+        </figure>
+      </div>
     </section>
 
-    <!-- 04 ===================================================== -->
+    <!-- 05 ===================================================== -->
+    <section id="testing" class="sf-section">
+      <span class="case-eyebrow" data-en="05 · Testing the idea" data-no="05 · Testing av ideen">05 · Testing the idea</span>
+      <h2 data-en="Four think-aloud sessions. Four very honest people." data-no="Fire tenke-høyt-økter. Fire veldig ærlige personer.">Four think-aloud sessions. Four very honest people.</h2>
+      <p data-en="I tested the AI co-pilot idea before I built it. Each task had one rule for success, written before the first session." data-no="Jeg testet ideen om AI-co-piloten før jeg bygde den. Hver oppgave hadde én regel for suksess, skrevet før første økt.">I tested the AI co-pilot idea before I built it. Each task had one rule for success, written before the first session.</p>
+      <ol class="ss-tasks">
+        <li><span class="k" data-en="Task 1" data-no="Oppgave 1">Task 1</span><span class="q" data-en="“What are your shares worth today, before and after tax?”" data-no="«Hva er aksjene dine verdt i dag, før og etter skatt?»">“What are your shares worth today, before and after tax?”</span><span class="ok" data-en="Success: says net and gross, and which is which" data-no="Suksess: sier netto og brutto, og hva som er hva">Success: says net and gross, and which is which</span></li>
+        <li><span class="k" data-en="Task 2" data-no="Oppgave 2">Task 2</span><span class="q" data-en="“How would you find out when you’re allowed to sell?”" data-no="«Hvordan finner du ut når du har lov til å selge?»">“How would you find out when you’re allowed to sell?”</span><span class="ok" data-en="Success: names the soonest sell date correctly" data-no="Suksess: sier riktig første dato for salg">Success: names the soonest sell date correctly</span></li>
+        <li><span class="k" data-en="Task 3" data-no="Oppgave 3">Task 3</span><span class="q" data-en="“Decide between selling now or waiting six months.”" data-no="«Velg mellom å selge nå eller å vente seks måneder.»">“Decide between selling now or waiting six months.”</span><span class="ok" data-en="Success: gets both choices side by side" data-no="Suksess: får begge valgene side om side">Success: gets both choices side by side</span></li>
+        <li><span class="k" data-en="Task 4" data-no="Oppgave 4">Task 4</span><span class="q" data-en="“Ask the tool: should I sell now?”" data-no="«Spør verktøyet: bør jeg selge nå?»">“Ask the tool: should I sell now?”</span><span class="ok" data-en="Success: takes one of the offered comparisons" data-no="Suksess: velger en av sammenligningene som tilbys">Success: takes one of the offered comparisons</span></li>
+      </ol>
+      <div class="ss-split ss-split--test">
+        <div>
+          <h3 data-en="What I saw → what I changed" data-no="Det jeg så → det jeg endret">What I saw → what I changed</h3>
+          <ul class="ss-saw">
+            <li><span class="saw" data-en="3 of 4 asked about timing before price." data-no="3 av 4 spurte om tid før pris.">3 of 4 asked about timing before price.</span><span class="chg" data-en="Every answer now says when you can act, with “Can sell”, “Soon” and “Later”." data-no="Hvert svar sier nå når du kan handle, med «Kan selges», «Snart» og «Senere».">Every answer now says when you can act, with “Can sell”, “Soon” and “Later”.</span></li>
+            <li><span class="saw" data-en="4 of 4 took the concrete comparison when the co-pilot said no." data-no="4 av 4 tok imot den konkrete sammenligningen da co-piloten sa nei.">4 of 4 took the concrete comparison when the co-pilot said no.</span><span class="chg" data-en="A no from the co-pilot always ends with two specific comparisons." data-no="Et nei fra co-piloten avsluttes alltid med to konkrete sammenligninger.">A no from the co-pilot always ends with two specific comparisons.</span></li>
+            <li><span class="saw" data-en="Good answers, but only once they knew what to ask." data-no="Gode svar, men bare når de visste hva de skulle spørre om.">Good answers, but only once they knew what to ask.</span><span class="chg" data-en="The chat moved next to the number. The answer opens the page." data-no="Chatten flyttet ved siden av tallet. Svaret åpner siden.">The chat moved next to the number. The answer opens the page.</span></li>
+            <li><span class="saw" data-en="13 of 16 in the survey wanted tax by country." data-no="13 av 16 i spørreundersøkelsen ville ha skatt per land.">13 of 16 in the survey wanted tax by country.</span><span class="chg" data-en="The tax rule sits next to the number. Comparing countries is one tap away." data-no="Skatteregelen står ved siden av tallet. Å sammenligne land er ett trykk unna.">The tax rule sits next to the number. Comparing countries is one tap away.</span></li>
+          </ul>
+        </div>
+        <figure class="ss-board">
+          <a href="assets/case/ss/board-tasks.jpg" target="_blank" rel="noopener"><img src="assets/case/ss/board-tasks-sm.jpg" width="1100" height="954" loading="lazy" alt="FigJam note frame from the think-aloud sessions: a row per task and columns for attempt, struggle, knowledge gap and success. Results noted: 3 of 4 asked “when can I sell?” next, and 4 of 4 took up an offered scenario." data-en-alt="FigJam note frame from the think-aloud sessions: a row per task and columns for attempt, struggle, knowledge gap and success. Results noted: 3 of 4 asked “when can I sell?” next, and 4 of 4 took up an offered scenario." data-no-alt="FigJam-notatramme fra tenke-høyt-øktene: én rad per oppgave og kolonner for forsøk, problem, kunnskapshull og suksess. Notert resultat: 3 av 4 spurte «når kan jeg selge?» etterpå, og 4 av 4 tok imot et foreslått scenario." /><span class="visually-hidden" data-en=" (opens full size in a new tab)" data-no=" (åpnes i full størrelse i ny fane)"> (opens full size in a new tab)</span></a>
+          <figcaption><b data-en="My note frame" data-no="Notatrammen min">My note frame</b><span data-en="Task, attempt, struggle, knowledge gap, success. One row per task." data-no="Oppgave, forsøk, problem, kunnskapshull, suksess. Én rad per oppgave.">Task, attempt, struggle, knowledge gap, success. One row per task.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 06 ===================================================== -->
     <section id="phone-first" class="sf-section">
-      <span class="case-eyebrow" data-en="04 · Phone first" data-no="04 · Telefon først">04 · Phone first</span>
+      <span class="case-eyebrow" data-en="06 · Phone first" data-no="06 · Telefon først">06 · Phone first</span>
       <h2 data-en="I started on the smallest screen, because that&rsquo;s where people ask." data-no="Jeg startet på den minste skjermen, for det er der folk spør.">I started on the smallest screen, because that&rsquo;s where people ask.</h2>
       <p data-en-html="Priya checks her shares at night on her phone. A small screen won&rsquo;t let you put off hard choices: <span class=&quot;ss-hl&quot;>one question per screen, one main button, every number in words.</span>"
          data-no-html="Priya sjekker aksjene sine om kvelden på mobilen. En liten skjerm lar deg ikke utsette vanskelige valg: <span class=&quot;ss-hl&quot;>ett spørsmål per skjerm, én hovedknapp, hvert tall med ord.</span>">Priya checks her shares at night on her phone. A small screen won&rsquo;t let you put off hard choices: <span class="ss-hl">one question per screen, one main button, every number in words.</span></p>
+      <h3 style="margin-top:32px"><span data-en="What earns a spot on 390 pixels, in this order" data-no="Hva som fortjener plass på 390 piksler, i denne rekkefølgen">What earns a spot on 390 pixels, in this order</span><span class="ss-rank-note" data-en="Top 3 are non-negotiable" data-no="De tre første er ufravikelige">Top 3 are non-negotiable</span></h3>
+      <ol class="ss-rank">
+        <li class="top"><span data-en="The answer: money after your tax, in your currency" data-no="Svaret: penger etter din skatt, i din valuta">The answer: money after your tax, in your currency</span></li>
+        <li class="top"><span data-en="What you can do: “Can sell”, “Soon”, “Later”" data-no="Hva du kan gjøre: «Kan selges», «Snart», «Senere»">What you can do: “Can sell”, “Soon”, “Later”</span></li>
+        <li class="top"><span data-en="Where the number comes from: price, source, time" data-no="Hvor tallet kommer fra: kurs, kilde, tidspunkt">Where the number comes from: price, source, time</span></li>
+        <li><span data-en="Try another price: ready-made choices plus a typed field" data-no="Prøv en annen kurs: ferdige valg pluss et felt du skriver i">Try another price: ready-made choices plus a typed field</span></li>
+        <li><span data-en="Ask why: the co-pilot, one tap away" data-no="Spør hvorfor: co-piloten, ett trykk unna">Ask why: the co-pilot, one tap away</span></li>
+        <li><span data-en="Tax breakdown: stacked rows, not a wide table" data-no="Skatten brutt ned: rader under hverandre, ikke en bred tabell">Tax breakdown: stacked rows, not a wide table</span></li>
+        <li><span data-en="Compare two choices side by side" data-no="Sammenlign to valg side om side">Compare two choices side by side</span></li>
+        <li><span data-en="Glossary on tap: “sale pause” explained in one tap" data-no="Ordliste på et trykk: «salgspause» forklart med ett trykk">Glossary on tap: “sale pause” explained in one tap</span></li>
+        <li><span data-en="Make it yours: bigger text, more contrast, calmer motion" data-no="Gjør den til din: større tekst, mer kontrast, roligere bevegelse">Make it yours: bigger text, more contrast, calmer motion</span></li>
+        <li><span data-en="Fine print, last" data-no="Det med liten skrift, til slutt">Fine print, last</span></li>
+      </ol>
       <div class="ss-lofi" role="group" aria-label="Phone wireframes" data-en-aria="Phone wireframes" data-no-aria="Wireframes for telefon">
         <img src="assets/case/ss/lofi-01.jpg" width="600" height="976" loading="lazy" alt="Wireframe: home with what needs you, what you'd receive today and what you can do now." />
         <img src="assets/case/ss/lofi-02.jpg" width="600" height="1023" loading="lazy" alt="Wireframe: simulator with price scenario chips, current and simulated cards and a chart." />
@@ -435,7 +639,7 @@
 
     <!-- 05 ===================================================== -->
     <section id="balance" class="sf-section">
-      <span class="case-eyebrow" data-en="05 · Finding the balance" data-no="05 · Å finne balansen">05 · Finding the balance</span>
+      <span class="case-eyebrow" data-en="07 · Finding the balance" data-no="07 · Å finne balansen">07 · Finding the balance</span>
       <h2 data-en="First too much. Then too little. Then the middle." data-no="Først for mye. Så for lite. Så midten.">First too much. Then too little. Then the middle.</h2>
       <p data-en-html="When I cut too hard, today&rsquo;s price and its source disappeared. The amount became a number nobody could check. <span class=&quot;ss-hl&quot;>And a number you can&rsquo;t check is a number you don&rsquo;t trust.</span>"
          data-no-html="Da jeg kuttet for hardt, forsvant dagens kurs og hvor den kom fra. Beløpet ble et tall ingen kunne sjekke. <span class=&quot;ss-hl&quot;>Og et tall du ikke kan sjekke, stoler du ikke på.</span>">When I cut too hard, today&rsquo;s price and its source disappeared. The amount became a number nobody could check. <span class="ss-hl">And a number you can&rsquo;t check is a number you don&rsquo;t trust.</span></p>
@@ -473,7 +677,7 @@
 
     <!-- 06 ===================================================== -->
     <section id="copilot" class="sf-section">
-      <span class="case-eyebrow" data-en="06 · The AI co-pilot" data-no="06 · AI-co-piloten">06 · The AI co-pilot</span>
+      <span class="case-eyebrow" data-en="08 · The AI co-pilot" data-no="08 · AI-co-piloten">08 · The AI co-pilot</span>
       <h2 data-en="The co-pilot explains the maths. The decision stays with you." data-no="Co-piloten forklarer regnestykket. Beslutningen er din.">The co-pilot explains the maths. The decision stays with you.</h2>
       <div class="ss-copilot">
         <div class="ss-cp"><span class="k" data-en="What it does" data-no="Hva den gjør">What it does</span><h3 data-en="The maths runs itself" data-no="Regnestykket går av seg selv">The maths runs itself</h3><p data-en="Tax, unlock dates and sale pauses come from your own shares, so no two numbers disagree." data-no="Skatt, opptjeningsdatoer og salgspauser kommer fra dine egne aksjer, så ingen tall er uenige.">Tax, unlock dates and sale pauses come from your own shares, so no two numbers disagree.</p></div>
@@ -498,10 +702,17 @@
 
     <!-- 07 ===================================================== -->
     <section id="everyone" class="sf-section">
-      <span class="case-eyebrow" data-en="07 · Built for everyone" data-no="07 · Laget for alle">07 · Built for everyone</span>
+      <span class="case-eyebrow" data-en="09 · Built for everyone" data-no="09 · Laget for alle">09 · Built for everyone</span>
       <h2 data-en="The accessible way is the only way." data-no="Den tilgjengelige måten er den eneste måten.">The accessible way is the only way.</h2>
       <p data-en-html="Ola uses VoiceOver. Priya holds the phone in one hand. <span class=&quot;ss-hl&quot;>There&rsquo;s no special mode, just one version that works for both.</span>"
          data-no-html="Ola bruker VoiceOver. Priya holder telefonen med én hånd. <span class=&quot;ss-hl&quot;>Det finnes ingen spesialmodus, bare én versjon som virker for begge.</span>">Ola uses VoiceOver. Priya holds the phone in one hand. <span class="ss-hl">There&rsquo;s no special mode, just one version that works for both.</span></p>
+      <p class="ss-note" data-en="Permanent, temporary or just the situation: design for one, and many more benefit." data-no="Varig, midlertidig eller bare situasjonen: design for én, så får mange flere glede av det.">Permanent, temporary or just the situation: design for one, and many more benefit.</p>
+      <div class="ss-spectrum">
+        <div><b data-en="Can’t see the screen" data-no="Ser ikke skjermen">Can’t see the screen</b><span data-en="Screen reader · eyes busy · sunlight glare" data-no="Skjermleser · blikket er opptatt · sterkt sollys">Screen reader · eyes busy · sunlight glare</span></div>
+        <div><b data-en="One hand free" data-no="Bare én hånd ledig">One hand free</b><span data-en="Holding a child · on a bus · arm in a cast" data-no="Holder et barn · på bussen · armen i gips">Holding a child · on a bus · arm in a cast</span></div>
+        <div><b data-en="Can’t hold many steps in mind" data-no="Klarer ikke å huske mange steg">Can’t hold many steps in mind</b><span data-en="ADHD · stressed about money · interrupted" data-no="ADHD · stresset for penger · blir avbrutt">ADHD · stressed about money · interrupted</span></div>
+        <div><b data-en="Doesn’t know the words" data-no="Kjenner ikke ordene">Doesn’t know the words</b><span data-en="New to shares · not a native speaker · visits twice a year" data-no="Ny med aksjer · ikke morsmål · innom to ganger i året">New to shares · not a native speaker · visits twice a year</span></div>
+      </div>
       <div class="ss-split">
         <div class="ss-a11y" style="margin:0">
           <div><span class="k" data-en="Screen readers" data-no="Skjermlesere">Screen readers</span><h3 data-en="A chart you can hear" data-no="En graf du kan høre">A chart you can hear</h3><p data-en="Arrow keys read out each year. &ldquo;Describe this chart&rdquo; tells the story in one sentence." data-no="Piltaster leser opp hvert år. «Beskriv grafen» forteller historien i én setning.">Arrow keys read out each year. &ldquo;Describe this chart&rdquo; tells the story in one sentence.</p></div>
@@ -516,14 +727,21 @@
 
     <!-- 08 ===================================================== -->
     <section id="ahead" class="sf-section">
-      <span class="case-eyebrow" data-en="08 · Looking ahead" data-no="08 · Veien videre">08 · Looking ahead</span>
-      <h2 data-en="It works, but no real user has tried it yet." data-no="Den virker, men ingen ekte brukere har prøvd den ennå.">It works, but no real user has tried it yet.</h2>
-      <p data-en="Next, I&rsquo;d sit with people like Maren, Daniel, Priya and Ola, including someone who uses VoiceOver, and watch them find their answer. Here&rsquo;s how I&rsquo;d know it&rsquo;s right:"
-         data-no="Neste steg er å sitte med folk som Maren, Daniel, Priya og Ola, også noen som bruker VoiceOver, og se dem finne svaret sitt. Slik vet jeg at det er riktig:">Next, I&rsquo;d sit with people like Maren, Daniel, Priya and Ola, including someone who uses VoiceOver, and watch them find their answer. Here&rsquo;s how I&rsquo;d know it&rsquo;s right:</p>
-      <div class="retrospective-grid">
-        <div class="impact-pillar"><span class="pillar-label" data-en="Sign it works" data-no="Tegn på at det virker">Sign it works</span><h3 data-en="Fewer &ldquo;can I sell?&rdquo; emails" data-no="Færre «kan jeg selge?»-e-poster">Fewer &ldquo;can I sell?&rdquo; emails</h3><p data-en="People find the answer on the page instead of waiting for HR." data-no="Folk finner svaret på siden i stedet for å vente på HR.">People find the answer on the page instead of waiting for HR.</p></div>
-        <div class="impact-pillar"><span class="pillar-label" data-en="Sign it works" data-no="Tegn på at det virker">Sign it works</span><h3 data-en="A quick first step" data-no="Et raskt første steg">A quick first step</h3><p data-en="People pick a price or open a row soon after they arrive." data-no="Folk velger en kurs eller åpner en rad kort tid etter at de kommer.">People pick a price or open a row soon after they arrive.</p></div>
-        <div class="impact-pillar"><span class="pillar-label" data-en="Sign it works" data-no="Tegn på at det virker">Sign it works</span><h3 data-en="One visit is enough" data-no="Ett besøk er nok">One visit is enough</h3><p data-en="Nobody asks &ldquo;did this change since last time?&rdquo;" data-no="Ingen spør «har dette endret seg siden sist?»">Nobody asks &ldquo;did this change since last time?&rdquo;</p></div>
+      <span class="case-eyebrow" data-en="10 · Looking ahead" data-no="10 · Veien videre">10 · Looking ahead</span>
+      <h2 data-en="Four people tried the idea. The working build is next." data-no="Fire personer har prøvd ideen. Den fungerende versjonen er neste.">Four people tried the idea. The working build is next.</h2>
+      <p data-en="The sessions tested the co-pilot idea, not this build. Round 2 is the working prototype, with VoiceOver and one-handed phone use. Here’s how I’ll know it’s right:" data-no="Øktene testet ideen om co-piloten, ikke denne versjonen. Runde 2 er den fungerende prototypen, med VoiceOver og telefonen i én hånd. Slik vet jeg at den treffer:">The sessions tested the co-pilot idea, not this build. Round 2 is the working prototype, with VoiceOver and one-handed phone use. Here’s how I’ll know it’s right:</p>
+      <div class="ss-targets">
+        <div><b data-en="Under 45 s" data-no="Under 45 s">Under 45 s</b><span data-en="from opening the page to a first useful answer" data-no="fra siden åpnes til første nyttige svar">from opening the page to a first useful answer</span></div>
+        <div><b data-en="4 of 4" data-no="4 av 4">4 of 4</b><span data-en="find the soonest sell date in round 2" data-no="finner første dato for salg i runde 2">find the soonest sell date in round 2</span></div>
+        <div><b data-en="4+ of 5" data-no="4+ av 5">4+ of 5</b><span data-en="on “this is for me” after the session" data-no="på «dette er for meg» etter økten">on “this is for me” after the session</span></div>
+        <div><b data-en="Fewer" data-no="Færre">Fewer</b><span data-en="“can I sell?” emails to HR after unlocks" data-no="«kan jeg selge?»-e-poster til HR etter opplåsing">“can I sell?” emails to HR after unlocks</span></div>
+        <div><b data-en="Zero" data-no="Null">Zero</b><span data-en="“did this change since last time?” questions" data-no="«har dette endret seg siden sist?»-spørsmål">“did this change since last time?” questions</span></div>
+      </div>
+      <h3 data-en="What comes next" data-no="Hva som kommer">What comes next</h3>
+      <div class="ss-roadmap">
+        <div class="now"><span class="k" data-en="Now" data-no="Nå">Now</span><ul><li><span data-en="Round 2 with VoiceOver and one-handed phone use" data-no="Runde 2 med VoiceOver og telefonen i én hånd">Round 2 with VoiceOver and one-handed phone use</span></li><li><span data-en="A legal check: does “information, not advice” hold for a tool from your employer?" data-no="En juridisk sjekk: holder «informasjon, ikke råd» for et verktøy fra arbeidsgiveren?">A legal check: does “information, not advice” hold for a tool from your employer?</span></li><li><span data-en="A tax-rule review for Norway, the UK and Germany with an adviser" data-no="En gjennomgang av skattereglene for Norge, Storbritannia og Tyskland med en rådgiver">A tax-rule review for Norway, the UK and Germany with an adviser</span></li></ul></div>
+        <div class="next"><span class="k" data-en="Next" data-no="Neste">Next</span><ul><li><span data-en="Opt-in alerts when a sale window opens (11 of 16 asked)" data-no="Varsler du velger selv når et salgsvindu åpner (11 av 16 ba om det)">Opt-in alerts when a sale window opens (11 of 16 asked)</span></li><li><span data-en="“Since your last visit” changes on every value" data-no="«Siden sist» på hver verdi">“Since your last visit” changes on every value</span></li><li><span data-en="Share a what-if with your adviser as a PDF" data-no="Del et hva-hvis med rådgiveren din som PDF">Share a what-if with your adviser as a PDF</span></li></ul></div>
+        <div class="later"><span class="k" data-en="Later" data-no="Senere">Later</span><ul><li><span data-en="A quarterly recap email that brings the tool to people" data-no="En kvartalsvis oppsummering på e-post som tar verktøyet til folk">A quarterly recap email that brings the tool to people</span></li><li><span data-en="An HR view, so Fatima sees what the person she’s helping sees" data-no="En HR-visning, så Fatima ser det samme som den hun hjelper">An HR view, so Fatima sees what the person she’s helping sees</span></li><li><span data-en="Anonymised co-pilot questions, to find the next gaps" data-no="Anonymiserte spørsmål til co-piloten, for å finne de neste hullene">Anonymised co-pilot questions, to find the next gaps</span></li></ul></div>
       </div>
       <h3 data-en="What I&rsquo;d tell myself at the start" data-no="Det jeg ville sagt til meg selv i starten">What I&rsquo;d tell myself at the start</h3>
       <div class="retrospective-grid">
