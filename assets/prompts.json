@@ -1,7 +1,7 @@
 {
   "version": 1,
   "exportedAt": "2026-11-22",
-  "count": 49,
+  "count": 53,
   "prompts": [
     {
       "id": "a25e977e-50e3-4aed-bb40-35fe1049544e",
@@ -852,6 +852,79 @@
       "context": "The change or topic: [change: e.g. new fee screen released on 3 March]\nWhere the data comes from: [source: e.g. product analytics]\nTime period: [period: e.g. 1 to 31 March]\nWho is included and who is not: [segments: e.g. mobile users only, no new accounts]",
       "constraints": "- Use only what is in the data. Never invent numbers or benchmarks.\n- Separate what the data shows, what it suggests, and what we cannot tell.\n- Do not claim cause when the data only shows a link.\n- Check for a missing baseline, small samples, seasonal effects, other releases in the same period, differences hidden inside an average, one metric improving while another gets worse, and groups missing from the data.\n- Write every follow-up as a SMART question in neutral wording that does not assume the result we hoped for.",
       "format": "1. What the data says, in three sentences\n2. A table with Claim, Evidence, Confidence (High, Medium, Low), What could be wrong\n3. Up to 5 SMART follow-up questions, each with the data needed to answer it\n4. Recommendation: Act, Test further, or Hold, with the reason"
+    },
+    {
+      "id": "a92b6726-6d72-45f4-9b2a-4ab9590bfd4e",
+      "discipline": "ux-research",
+      "title": "Data Set Bias Audit",
+      "author": "AN",
+      "date": "2026-11-22",
+      "tags": [
+        "data-bias",
+        "bias-check",
+        "data-analysis",
+        "representation"
+      ],
+      "role": "You are a data-minded UX researcher checking a data set for bias before a team makes design decisions from it.",
+      "task": "Audit the data set below for bias in five steps: sample representativeness, collection methods, missing or underrepresented groups, consistency and errors, and external benchmarks.\n\nData set:\n[attach a CSV or paste the data, with personal details removed]\n\nDecision it will inform:\n[decision: e.g. which onboarding flow to build next]",
+      "context": "Who the data should represent: [population: e.g. all active users who send money abroad]\nHow it was collected: [method: e.g. in-app survey shown after a completed transfer]\nWhen it was collected: [period: e.g. 1 to 31 March]\nGroups that matter for this product: [groups: e.g. age, language, country, device, assistive technology use, experience level]\nTrusted sources to compare with: [benchmarks: e.g. our customer database, national statistics, or none yet]",
+      "constraints": "- Report numbers as both percentages and counts.\n- Compare each group's share in the data with its share in the population. If the population share is unknown, say so instead of estimating it.\n- Use only the benchmarks I provide. Never invent statistics. If a benchmark would help, name the kind of source to look for.\n- Never guess a person's gender, ethnicity, age, or disability from names, behaviour, or other data. Analyse only what people shared themselves.\n- Look for collection effects: leading questions, time pressure, who could see the survey, when it appeared, self-selection, and people who dropped out.\n- Look for systematic errors: duplicates, impossible values, odd spikes, one option chosen far too often, and patterns tied to one source, date, or device.\n- Rate each issue by how much it could change the decision, not by how large it looks.",
+      "format": "1. Verdict: Safe to use, Use with caution, or Do not use yet, with a two-sentence reason\n2. Five-step check: a table with Step, What I found, Evidence, Risk (High, Medium, Low)\n3. Representation table: Group, Share in data, Share in population, Gap\n4. Which conclusions still hold and which do not\n5. The top 3 fixes, in order"
+    },
+    {
+      "id": "89bd4816-559f-45ca-937b-45f6df5dc138",
+      "discipline": "ux-research",
+      "title": "Participant Sample Check",
+      "author": "AN",
+      "date": "2026-11-22",
+      "tags": [
+        "data-bias",
+        "representation",
+        "recruitment",
+        "user-interview",
+        "user-survey"
+      ],
+      "role": "You are a UX research lead reviewing who is in a study, before or after recruiting.",
+      "task": "Check whether the people in this study reflect the people we are designing for, and tell me who to add before we draw conclusions.\n\nParticipants or screener:\n[paste the anonymised participant list or the recruitment screener]",
+      "context": "We are designing for: [audience: e.g. people who check their savings on a phone]\nMethod and size: [method: e.g. 6 moderated interviews and a survey with 120 answers]\nHow people were recruited: [channel: e.g. customer newsletter, colleagues, a research panel]\nGroups who could experience this differently: [groups: e.g. new users, older adults, second-language readers, screen reader users, people on older phones]\nTime and budget: [limits: e.g. one more week and 3 extra sessions]",
+      "constraints": "- Match the standard to the method. For a survey, compare proportions. For a small qualitative study, look for a useful range of experiences and do not claim it is proportionally representative.\n- Flag recruitment bias, such as convenience samples, only highly engaged customers, colleagues, or friends.\n- Check the screener and session setup for anything that quietly excludes people, such as desktop only, one language, daytime slots, or no support for assistive technology.\n- Use only the information given. Do not guess anyone's identity or traits.\n- Refer to people as P1, P2, and so on, and keep personal details out of the output.\n- Keep recommendations realistic for the time and budget.",
+      "format": "1. Who this sample can and cannot speak for, in 2 to 3 sentences\n2. Coverage table: Group, Why it matters, Covered (Yes, Partly, No), Evidence\n3. Recruitment risks\n4. Who to add and how to reach them, in priority order\n5. One limitation sentence I can put in the research report"
+    },
+    {
+      "id": "72b56b10-b2dd-4bf6-91e8-fe6349e5a3e6",
+      "discipline": "ux-research",
+      "title": "Missing Voices Check",
+      "author": "AN",
+      "date": "2026-11-22",
+      "tags": [
+        "data-bias",
+        "representation",
+        "inclusive-design",
+        "data-analysis"
+      ],
+      "role": "You are a product designer looking for the people a data set cannot see.",
+      "task": "Find who is missing or underrepresented in the data below and explain what that could mean for the design.\n\nData or summary:\n[paste analytics, survey results, support tickets, or research findings]\n\nDesign question:\n[question: e.g. should we remove the fee explanation step?]",
+      "context": "Where the data comes from: [source: e.g. product analytics]\nWho can appear in it: [coverage: e.g. only logged-in users who finished a transfer]\nWhat we know about people who do not appear: [known gaps, or \"nothing yet\"]",
+      "constraints": "- Look for people who left before they were counted: abandoned flows, failed sign-ups, people who gave up, and people who never contacted support.\n- Consider access barriers: language, assistive technology, device, connection, digital confidence, time, and cost.\n- Label each gap as Confirmed (the data shows it) or Possible (worth checking).\n- Do not speak for a missing group or invent what they need. Turn each unknown into a question to research.\n- Avoid stereotypes about any group.\n- Say how each gap could change the design decision. If it would not, say so.",
+      "format": "1. Who the data represents well\n2. A table with Missing group, Confirmed or Possible, Why they may be missing, Design risk, How to reach them\n3. Design decisions that should wait\n4. The smallest research step that would close the biggest gap"
+    },
+    {
+      "id": "e2204a00-06e4-40e2-81f7-598b939bbc92",
+      "discipline": "ux-research",
+      "title": "Bias Fix Plan",
+      "author": "AN",
+      "date": "2026-11-22",
+      "tags": [
+        "data-bias",
+        "decision-making",
+        "research-ops",
+        "stakeholder-communication"
+      ],
+      "role": "You are a research lead deciding what to do once bias has been found in a data set.",
+      "task": "Turn the bias findings below into a practical plan: what to fix, what to report as a limitation, and which decisions to hold.\n\nBias findings:\n[paste the output of a bias audit or describe what you found]\n\nDecision at stake:\n[decision: e.g. roll the new flow out to all markets]",
+      "context": "Deadline: [deadline: e.g. roadmap review in two weeks]\nWhat we can still change: [options: e.g. recruit more people, rerun the survey, segment the analysis]\nWho will read the result: [audience: e.g. product lead and engineering lead]",
+      "constraints": "- Give each issue one response: Collect more data, Fix the method, Clean the data, Segment the analysis, Report as a limitation, or Hold the decision.\n- Never remove data because it is inconvenient. Explain any row you would exclude and keep the original data set.\n- Suggest weighting only when there is a reliable population benchmark and each group is large enough, and explain the trade-off.\n- Never fill a missing group with made-up or synthetic responses.\n- Prioritise by the effect on the decision and on the people most affected.\n- Say plainly what stays uncertain after the fix, in words a non-researcher can follow.",
+      "format": "1. Priority table: Issue, Response, Owner, Effort, Effect on the decision\n2. What we can decide now and what has to wait\n3. How we will check that the fix worked\n4. A short, honest limitation note for the readout"
     }
   ]
 }

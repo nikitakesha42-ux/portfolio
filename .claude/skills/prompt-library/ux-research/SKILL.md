@@ -1,6 +1,6 @@
 ---
 name: ux-research
-description: Full UX Research phase — surveys, interviews, synthesis. Use when running a discovery sprint, planning user research, interviewing a stakeholder, writing a survey, sharpening questions with SMART and fair-question checks, or synthesising data into a problem statement, needs, HMW statements or a research report.
+description: Full UX Research phase — surveys, interviews, synthesis. Use when running a discovery sprint, planning user research, interviewing a stakeholder, writing a survey, sharpening questions with SMART and fair-question checks, checking a data set or research sample for bias, or synthesising data into a problem statement, needs, HMW statements or a research report.
 ---
 
 # UX Research
@@ -23,6 +23,13 @@ Prompts in this phase:
 - **`fair-question-audit.md`** — Fair Question Audit. Audit the questions below and rewrite any that could push people toward an answer or leave someone out.
 - **`smart-kickoff-questions.md`** — SMART Kickoff Questions. Turn the request below into a short set of SMART questions I can ask stakeholders before any design starts.
 - **`smart-review-of-design-results.md`** — SMART Review of Design Results. Review the results below and tell me what we can trust, what we cannot, and which questions we still need to ask before we act.
+
+## Checking data for bias
+
+- **`data-set-bias-audit.md`** — Data Set Bias Audit. Audit the data set below for bias in five steps: sample representativeness, collection methods, missing or underrepresented groups, consistency and errors, a…
+- **`participant-sample-check.md`** — Participant Sample Check. Check whether the people in this study reflect the people we are designing for, and tell me who to add before we draw conclusions.
+- **`missing-voices-check.md`** — Missing Voices Check. Find who is missing or underrepresented in the data below and explain what that could mean for the design.
+- **`bias-fix-plan.md`** — Bias Fix Plan. Turn the bias findings below into a practical plan: what to fix, what to report as a limitation, and which decisions to hold.
 
 ## Planning (new research)
 
