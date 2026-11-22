@@ -32,7 +32,7 @@ OUT = ROOT / ".claude" / "skills" / "prompt-library"
 PHASES = {
     "ux-research": {
         "title": "UX Research",
-        "desc":  "Full UX Research phase — surveys, interviews, synthesis. Use when running a discovery sprint, planning user research, interviewing a stakeholder, writing a survey, sharpening questions with SMART and fair-question checks, checking a data set or research sample for bias, or synthesising data into a problem statement, needs, HMW statements or a research report.",
+        "desc":  "Full UX Research phase — surveys, interviews, synthesis. Use when running a discovery sprint, planning user research, interviewing a stakeholder, writing a survey, sharpening questions with SMART and fair-question checks, identifying and avoiding bias in research, data, team decisions or AI output, or synthesising data into a problem statement, needs, HMW statements or a research report.",
         "groups": [
             ("Asking better questions (SMART + fair)", [
                 "smart-question-rewrite",
@@ -45,6 +45,19 @@ PHASES = {
                 "participant-sample-check",
                 "missing-voices-check",
                 "bias-fix-plan",
+            ]),
+            ("Identifying bias", [
+                "bias-risk-map",
+                "research-session-bias-review",
+                "outlier-and-averages-review",
+                "experiment-trust-check",
+            ]),
+            ("Avoiding bias", [
+                "prior-beliefs-log",
+                "confirmation-bias-challenge",
+                "synthesis-bias-check",
+                "team-decision-pre-mortem",
+                "ai-co-pilot-bias-check",
             ]),
             ("Planning (new research)", [
                 "stakeholder-interview-guide",
@@ -98,8 +111,13 @@ PHASES = {
     },
     "prototyping": {
         "title": "Prototyping",
-        "desc": "Prototyping prompts for flows, states, interactions and A/B comparisons. Use when building a working React prototype that covers happy/unhappy paths, compares directions, simulates a mock API, or specifies micro-interactions.",
+        "desc": "Prototyping prompts for flows, states, interactions and A/B comparisons. Use when building a working React prototype that covers happy/unhappy paths, compares directions, simulates a mock API, specifies micro-interactions, or reviews a design for exclusion, deceptive patterns or automated bias.",
         "groups": [
+            ("Working with bias in the design", [
+                "design-exclusion-review",
+                "ethical-persuasion-review",
+                "automated-decision-bias-review",
+            ]),
             ("Behaviour & states", [
                 "interactive-state-prototype",
                 "data-driven-prototype-with-mock-api",

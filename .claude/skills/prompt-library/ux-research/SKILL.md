@@ -1,6 +1,6 @@
 ---
 name: ux-research
-description: Full UX Research phase — surveys, interviews, synthesis. Use when running a discovery sprint, planning user research, interviewing a stakeholder, writing a survey, sharpening questions with SMART and fair-question checks, checking a data set or research sample for bias, or synthesising data into a problem statement, needs, HMW statements or a research report.
+description: Full UX Research phase — surveys, interviews, synthesis. Use when running a discovery sprint, planning user research, interviewing a stakeholder, writing a survey, sharpening questions with SMART and fair-question checks, identifying and avoiding bias in research, data, team decisions or AI output, or synthesising data into a problem statement, needs, HMW statements or a research report.
 ---
 
 # UX Research
@@ -30,6 +30,21 @@ Prompts in this phase:
 - **`participant-sample-check.md`** — Participant Sample Check. Check whether the people in this study reflect the people we are designing for, and tell me who to add before we draw conclusions.
 - **`missing-voices-check.md`** — Missing Voices Check. Find who is missing or underrepresented in the data below and explain what that could mean for the design.
 - **`bias-fix-plan.md`** — Bias Fix Plan. Turn the bias findings below into a practical plan: what to fix, what to report as a limitation, and which decisions to hold.
+
+## Identifying bias
+
+- **`bias-risk-map.md`** — Bias Risk Map. Map the biases most likely to affect this project at each stage, and give me one practical safeguard for each.
+- **`research-session-bias-review.md`** — Research Session Bias Review. Review this session for bias introduced by the moderator, the setup, or the questions.
+- **`outlier-and-averages-review.md`** — Outlier and Averages Review. Look behind the averages in this data and tell me what they hide and what it means for the design.
+- **`experiment-trust-check.md`** — Experiment Trust Check. Check whether this A/B or prototype test result can be trusted and what decision it really supports.
+
+## Avoiding bias
+
+- **`prior-beliefs-log.md`** — Prior Beliefs Log. Turn what we currently believe into a written log we can check after the analysis.
+- **`confirmation-bias-challenge.md`** — Confirmation Bias Challenge. Challenge the conclusion below and show me whether it survives.
+- **`synthesis-bias-check.md`** — Synthesis Bias Check. Compare these themes and insights with the raw notes and show me where the synthesis drifted from what people said and did.
+- **`team-decision-pre-mortem.md`** — Team Decision Pre-Mortem. Prepare a bias-aware decision session and pre-mortem for the decision below.
+- **`ai-co-pilot-bias-check.md`** — AI Co-pilot Bias Check. Check this AI output against the source and show me where it is wrong, flattering, or overconfident.
 
 ## Planning (new research)
 

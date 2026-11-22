@@ -1,6 +1,6 @@
 ---
 name: prototyping
-description: Prototyping prompts for flows, states, interactions and A/B comparisons. Use when building a working React prototype that covers happy/unhappy paths, compares directions, simulates a mock API, or specifies micro-interactions.
+description: Prototyping prompts for flows, states, interactions and A/B comparisons. Use when building a working React prototype that covers happy/unhappy paths, compares directions, simulates a mock API, specifies micro-interactions, or reviews a design for exclusion, deceptive patterns or automated bias.
 ---
 
 # Prototyping
@@ -16,6 +16,12 @@ When the user invokes this skill:
 5. If they say "run the whole phase", go through the groups in order.
 
 Prompts in this phase:
+
+## Working with bias in the design
+
+- **`design-exclusion-review.md`** — Design Exclusion Review. Review this design for who it works for, who it leaves out, and how to fix it.
+- **`ethical-persuasion-review.md`** — Ethical Persuasion Review. Review this flow for the ways it steers people, and separate helpful guidance from deceptive design.
+- **`automated-decision-bias-review.md`** — Automated Decision Bias Review. Find how this automated feature could repeat or amplify bias, and define what the experience needs to keep people safe.
 
 ## Behaviour & states
 

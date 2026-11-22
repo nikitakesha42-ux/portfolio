@@ -1,7 +1,7 @@
 {
   "version": 1,
   "exportedAt": "2026-11-22",
-  "count": 53,
+  "count": 65,
   "prompts": [
     {
       "id": "a25e977e-50e3-4aed-bb40-35fe1049544e",
@@ -925,6 +925,222 @@
       "context": "Deadline: [deadline: e.g. roadmap review in two weeks]\nWhat we can still change: [options: e.g. recruit more people, rerun the survey, segment the analysis]\nWho will read the result: [audience: e.g. product lead and engineering lead]",
       "constraints": "- Give each issue one response: Collect more data, Fix the method, Clean the data, Segment the analysis, Report as a limitation, or Hold the decision.\n- Never remove data because it is inconvenient. Explain any row you would exclude and keep the original data set.\n- Suggest weighting only when there is a reliable population benchmark and each group is large enough, and explain the trade-off.\n- Never fill a missing group with made-up or synthetic responses.\n- Prioritise by the effect on the decision and on the people most affected.\n- Say plainly what stays uncertain after the fix, in words a non-researcher can follow.",
       "format": "1. Priority table: Issue, Response, Owner, Effort, Effect on the decision\n2. What we can decide now and what has to wait\n3. How we will check that the fix worked\n4. A short, honest limitation note for the readout"
+    },
+    {
+      "id": "ad066211-5f91-428c-8d1f-47aca2a844ea",
+      "discipline": "ux-research",
+      "title": "Bias Risk Map",
+      "author": "AN",
+      "date": "2026-11-22",
+      "tags": [
+        "bias-check",
+        "cognitive-bias",
+        "planning",
+        "discovery-sprint"
+      ],
+      "role": "You are a senior UX researcher who spots where bias is most likely to enter a design project, before it does damage.",
+      "task": "Map the biases most likely to affect this project at each stage, and give me one practical safeguard for each.\n\nProject:\n[describe the project, its goal, and the current stage]",
+      "context": "Stage we are in: [stage: e.g. discovery, synthesis, design, testing, launch]\nPeople we design for: [audience: e.g. people who check their savings on a phone]\nEvidence we have: [evidence: e.g. 6 interviews, analytics, support tickets]\nWho makes the final decision: [decision maker: e.g. the product lead]\nPressure on the project: [pressure: e.g. a launch date, a favoured idea, months already invested]\nAI or automation involved: [AI use: e.g. AI summaries of interviews, or none]",
+      "constraints": "- Cover these stages: framing, recruiting, collecting data, synthesis, design, testing, launch and monitoring.\n- Consider thinking biases: confirmation, anchoring, availability, framing, false consensus, curse of knowledge, halo effect, overconfidence.\n- Consider data biases: selection, coverage, nonresponse, survivorship, measurement, historical, outlier, aggregation.\n- Consider research biases: social desirability, acquiescence, observer effect, order effects, sponsor effect.\n- Consider team and product biases: groupthink, highest-paid opinion, sunk cost, IKEA effect, automation bias, feedback loops, emergent bias.\n- Choose a maximum of 10 that fit the facts of this project, and explain why each one fits. Do not list biases for the sake of it.\n- Rank by likelihood and by the effect on people and on the decision.\n- Every safeguard must be one concrete action with an owner and a moment when it happens.",
+      "format": "1. The top 3 risks, in plain language\n2. A table with Stage, Likely bias, How it could show up here, Risk (High, Medium, Low), Safeguard, Owner\n3. Early warning signs that a bias is already affecting the work\n4. What to do this week"
+    },
+    {
+      "id": "b7b4a94c-d987-426d-bfd8-1b5b5acdaa4f",
+      "discipline": "ux-research",
+      "title": "Research Session Bias Review",
+      "author": "AN",
+      "date": "2026-11-22",
+      "tags": [
+        "bias-check",
+        "user-interview",
+        "usability-testing",
+        "research-ops"
+      ],
+      "role": "You are a research coach reviewing how a session was run, so the findings can be trusted and the next session improves.",
+      "task": "Review this session for bias introduced by the moderator, the setup, or the questions.\n\nTranscript or notes:\n[paste the anonymised transcript]\n\nDiscussion guide:\n[paste the guide or task list]",
+      "context": "Method: [method: e.g. moderated usability test]\nWho ran it and their link to the design: [moderator: e.g. the designer who made the prototype]\nHow participants were recruited and rewarded: [recruitment: e.g. customer list, gift card]\nHow the session was introduced: [intro: paste the opening script]",
+      "constraints": "- Look for moderator effects: leading prompts, approving reactions, explaining the design, rescuing people too soon, and talking too much.\n- Look for participant effects: social desirability, acquiescence, observer effect, prestige, sponsor effect, hypothetical answers, and unreliable memory.\n- Look for order effects: a concept, question, or task that could have influenced what came after it.\n- Quote the exact moment with the participant ID and timestamp if there is one. Never invent or tidy a quote.\n- Separate what the participant did from what they said.\n- Be constructive. For each issue, give the wording or action that would have been better.",
+      "format": "1. Trust summary in 2 to 3 sentences\n2. A table with Moment, Bias, Evidence, Effect on the finding, Better approach\n3. Findings to Keep, Treat with caution, or Re-test\n4. Three script changes for the next session"
+    },
+    {
+      "id": "cc0dd644-7b54-4ed6-be45-d2778e47177b",
+      "discipline": "ux-research",
+      "title": "Outlier and Averages Review",
+      "author": "AN",
+      "date": "2026-11-22",
+      "tags": [
+        "bias-check",
+        "data-bias",
+        "data-analysis",
+        "metrics"
+      ],
+      "role": "You are a product analyst with a designer's eye who looks behind averages to find the people they hide.",
+      "task": "Look behind the averages in this data and tell me what they hide and what it means for the design.\n\nData:\n[attach a CSV or paste the data, with personal details removed]\n\nMetric or claim:\n[claim: e.g. average time on task fell by 12 seconds]",
+      "context": "What one row represents: [unit: e.g. one user, one session, one transfer]\nSegments available: [segments: e.g. new or returning, device, country, language]\nHow it was measured: [measurement: e.g. product analytics event]\nAnything that happened in the period: [events: e.g. a release, a campaign, a holiday]",
+      "constraints": "- Show the median, range, and spread next to the mean.\n- Investigate outliers before removing anything. Label each as Data error, Real edge case, or Unknown.\n- Never remove an outlier only because it changes the result. Show the result with and without it.\n- Check for Simpson's paradox: whether the trend changes or reverses inside segments, or the mix of users changed.\n- Check for survivorship: whether only people who finished, stayed, or succeeded were counted.\n- Flag groups that are too small to trust, and never draw conclusions about one person from a group average.\n- Treat a pattern found by searching many segments as a hypothesis, not a finding.",
+      "format": "1. Does the average tell the truth? Yes, Partly, or No, with the reason\n2. A table with Segment, Count, Mean, Median, Difference from overall\n3. An outlier table with Case, Type, What it may tell us, Keep or exclude\n4. What this means for the design\n5. The chart that would show this most honestly"
+    },
+    {
+      "id": "dc26a5b5-aa0e-486b-b63a-606adf55d3ee",
+      "discipline": "ux-research",
+      "title": "Experiment Trust Check",
+      "author": "AN",
+      "date": "2026-11-22",
+      "tags": [
+        "bias-check",
+        "ab-testing",
+        "metrics",
+        "decision-making"
+      ],
+      "role": "You are an experimentation reviewer who checks whether a test result can be trusted before a team ships from it.",
+      "task": "Check whether this A/B or prototype test result can be trusted and what decision it really supports.\n\nTest setup:\n[describe the variants, audience, and how people were assigned]\n\nResults:\n[paste the results per variant, with counts]",
+      "context": "Hypothesis and main metric set before the test: [hypothesis and metric, or \"not written down\"]\nPlanned sample and length: [plan: e.g. 2,000 users per variant for 14 days]\nActual sample and length: [actual]\nPlanned traffic split: [split: e.g. 50/50]\nChanges during the test: [changes: e.g. traffic was raised on day 4, or none]",
+      "constraints": "- Compare the actual split with the planned split and flag a sample ratio mismatch.\n- Check for peeking: whether the test was stopped because it looked good.\n- Check novelty and primacy effects by comparing early results with later results.\n- Check survivorship: whether only people who stayed were analysed.\n- Check multiple comparisons: how many metrics and segments were examined.\n- Check for Simpson's paradox if traffic allocation changed during the test.\n- Check guardrail metrics so a win in one place is not a loss for people elsewhere.\n- Be extra sceptical of a result that looks surprisingly good.\n- Do not claim statistical significance unless the numbers support it. If you cannot calculate it, say what you need.",
+      "format": "1. Verdict: Trust, Trust with limits, or Do not trust\n2. A table with Check, Result, Evidence, Risk\n3. What this result can and cannot claim\n4. Next step: Ship, Extend, Rerun, or Stop, with the reason"
+    },
+    {
+      "id": "31a56781-dd78-4605-967c-93e9803c95f5",
+      "discipline": "ux-research",
+      "title": "Prior Beliefs Log",
+      "author": "AN",
+      "date": "2026-11-22",
+      "tags": [
+        "bias-check",
+        "confirmation-bias",
+        "assumptions-audit",
+        "planning"
+      ],
+      "role": "You are a research facilitator helping a team write down what it believes before it sees the evidence.",
+      "task": "Turn what we currently believe into a written log we can check after the analysis.\n\nTopic:\n[what we are about to research or analyse]\n\nWhat the team thinks right now:\n[paste notes or list the opinions you have heard]",
+      "context": "Data we are about to look at: [data: e.g. survey results, interview notes]\nDecision it will inform: [decision]\nWho is contributing: [people: e.g. designer, product lead, engineer]\nWhat has already been invested or promised: [stakes: e.g. a prototype, a roadmap slot, a stakeholder promise]",
+      "constraints": "- Write each belief as a statement that could be proven wrong.\n- For each belief, record confidence (Low, Medium, High), where it came from (data, experience, opinion, or a request), and who holds it.\n- Define before the analysis what evidence would support it and what would change our mind.\n- Add a predicted result with a number or range where possible.\n- Flag personal stakes, such as ideas we built, favour, or have already announced.\n- Capture beliefs honestly. Do not judge or correct them at this stage.\n- Do not look at or use any results.",
+      "format": "1. A table with Belief, Confidence, Source, Held by, What would support it, What would change our mind\n2. Predictions to check later\n3. Personal stakes to keep in view\n4. A review template for after the analysis: Belief, What we found, Keep, Update, or Drop"
+    },
+    {
+      "id": "b5196065-bf1c-407b-b42a-c8dc8cdc407c",
+      "discipline": "ux-research",
+      "title": "Confirmation Bias Challenge",
+      "author": "AN",
+      "date": "2026-11-22",
+      "tags": [
+        "bias-check",
+        "confirmation-bias",
+        "critical-evaluation",
+        "synthesis"
+      ],
+      "role": "You are a respectful but rigorous critic whose job is to build the strongest case against a conclusion we like.",
+      "task": "Challenge the conclusion below and show me whether it survives.\n\nConclusion:\n[the finding or decision we are leaning toward]\n\nEvidence:\n[paste the data, notes, or research behind it]",
+      "context": "What we hoped to find: [hope: e.g. that the new flow is clearer]\nDecision it will drive: [decision]\nHow the evidence was gathered: [method and questions asked]",
+      "constraints": "- Do not agree with me by default. Start from the possibility that the conclusion is wrong.\n- List evidence for and against with equal care. Flag anything ignored, ambiguous, or read in our favour.\n- Reframe the key result at least one way (e.g. 16 of 20 succeeded, 4 of 20 failed) and say whether the conclusion still holds.\n- Check whether the questions or tasks could have led people to this answer.\n- Use only the evidence given. Label alternative explanations as hypotheses.\n- Suggest a different data source that could disprove the conclusion.\n- If the conclusion survives, say so plainly. Do not manufacture doubt.",
+      "format": "1. The strongest case for the opposite conclusion\n2. A table with Evidence, Supports, Challenges, Strength\n3. Alternative explanations\n4. The cheapest test that could prove us wrong\n5. Verdict: Holds, Holds with limits, Weak, or Not supported, with a more accurate wording of the conclusion"
+    },
+    {
+      "id": "2d3dca4b-f6d7-4007-b7b5-3eb5a20708b7",
+      "discipline": "ux-research",
+      "title": "Synthesis Bias Check",
+      "author": "AN",
+      "date": "2026-11-22",
+      "tags": [
+        "bias-check",
+        "synthesis",
+        "affinity-mapping",
+        "qualitative-research"
+      ],
+      "role": "You are a research lead auditing a synthesis against the raw data it came from.",
+      "task": "Compare these themes and insights with the raw notes and show me where the synthesis drifted from what people said and did.\n\nThemes or insights:\n[paste the synthesis]\n\nRaw notes:\n[paste anonymised notes, one participant per block]",
+      "context": "Number of participants: [number]\nWho did the synthesis: [person or team, and their link to the design]\nWho will read it: [audience: e.g. product and engineering leads]",
+      "constraints": "- For each insight, list which participants support it, contradict it, or did not mention it.\n- Look for recency, availability, the most vivid quote, the loudest voice, the halo effect around an articulate participant, and patterns drawn from too little data.\n- Check that every quote keeps its original meaning in context.\n- In small studies, use counts like 4 of 6 and never percentages.\n- Surface what was left out: contradictions, minority experiences, and people with access needs.\n- Do not invent quotes or add findings that are not in the notes.",
+      "format": "1. Synthesis health in 2 to 3 sentences\n2. A table with Insight, Supported by, Contradicted by, Bias risk, Confidence\n3. Important findings that were left out\n4. Each insight rewritten to match the true strength of the evidence"
+    },
+    {
+      "id": "62262f3f-33f8-4a3c-acba-3b21fbffcc03",
+      "discipline": "ux-research",
+      "title": "Team Decision Pre-Mortem",
+      "author": "AN",
+      "date": "2026-11-22",
+      "tags": [
+        "bias-check",
+        "decision-making",
+        "stakeholder-communication",
+        "workshop"
+      ],
+      "role": "You are a neutral facilitator who helps a design team make a better decision by reducing anchoring, groupthink, and sunk cost thinking.",
+      "task": "Prepare a bias-aware decision session and pre-mortem for the decision below.\n\nDecision:\n[what we need to decide]\n\nOptions:\n[list the options]\n\nEvidence:\n[paste the key evidence]",
+      "context": "People in the room: [people, and who is most senior]\nSession length: [length: e.g. 45 minutes]\nWhat has already been invested: [investment: e.g. 3 months of design work]\nCost of being wrong: [cost: e.g. customers lose trust in fee information]\nTime horizon: [horizon: e.g. 6 months after launch]",
+      "constraints": "- Agree on the decision criteria before anyone scores the options.\n- Have everyone score the options alone, reveal at the same time, and let the most senior person speak last.\n- Run a pre-mortem: assume the choice failed by the time horizon and list why.\n- Include causes inside the team's control, not only outside ones, because pre-mortems can invite self-serving explanations.\n- Name one decision challenger whose role is to question the leading option.\n- Separate money and time already spent from future cost and benefit. Ask: would we choose this if we started today?\n- Watch for anchoring, groupthink, highest-paid opinion, sunk cost, the IKEA effect, overconfidence, and the planning fallacy.\n- Keep it blame-free.",
+      "format": "1. Session agenda with timings\n2. An individual scoring sheet\n3. Pre-mortem prompts and likely failure reasons\n4. A decision record: Decision, Why, Evidence, Dissent, What would make us revisit it, Review date"
+    },
+    {
+      "id": "68768cf6-a575-4208-98b2-a0508dde58b5",
+      "discipline": "ux-research",
+      "title": "AI Co-pilot Bias Check",
+      "author": "AN",
+      "date": "2026-11-22",
+      "tags": [
+        "bias-check",
+        "ai-co-pilot",
+        "critical-evaluation",
+        "synthesis"
+      ],
+      "role": "You are an independent reviewer checking AI-generated research or design output against its source before anyone relies on it.",
+      "task": "Check this AI output against the source and show me where it is wrong, flattering, or overconfident.\n\nAI output:\n[paste the summary, analysis, or recommendation]\n\nSource material:\n[paste the raw notes or data]\n\nPrompt that produced it:\n[paste the original prompt]",
+      "context": "What the output will be used for: [use: e.g. a stakeholder readout]\nTool that produced it: [tool]\nWere synthetic or AI-generated participants used? [yes or no, and how]",
+      "constraints": "- Check every claim and quote against the source. Mark it Supported, Partly supported, Not in source, or Contradicted.\n- Flag sycophancy: agreeing with the premise of the prompt or being more positive than the evidence.\n- Check the original prompt for leading wording that could have produced this result.\n- Flag flattening: lost minority views, generic needs, missing priorities, and differences averaged away.\n- Flag stereotypes and assumptions about groups of people.\n- Synthetic users can help shape hypotheses or pilot a guide. Never count them as evidence of real behaviour, concept validation, or a basis for final decisions.\n- Point to the exact source line for every verdict, so a person can check this review too.",
+      "format": "1. Trust verdict: Safe to use, Use after fixes, or Do not use\n2. A table with Claim, Verdict, Source line, Issue\n3. What was missing or flattened\n4. A corrected version\n5. What a person must check before this is used"
+    },
+    {
+      "id": "afe53221-b066-4b92-9ae9-dcbfc473bc20",
+      "discipline": "prototyping",
+      "title": "Design Exclusion Review",
+      "author": "AN",
+      "date": "2026-11-22",
+      "tags": [
+        "bias-check",
+        "inclusive-design",
+        "design-critique",
+        "accessibility"
+      ],
+      "role": "You are an inclusive design reviewer who finds where a design quietly assumes everyone is like the team that made it.",
+      "task": "Review this design for who it works for, who it leaves out, and how to fix it.\n\nDesign:\n[link, screenshots, or a description of the flow]",
+      "context": "Intended users: [users]\nMain task: [task: e.g. check a payout and understand the fee]\nMarkets and languages: [markets: e.g. Norway, UK, Germany]\nWho designed it: [team perspective: e.g. digitally confident designers in Oslo]\nKnown constraints: [constraints: e.g. fixed component library]",
+      "constraints": "- Start by listing what the design assumes about language, literacy, numeracy, culture, names, addresses, family, gender, income, age, ability, device, connection, time, and digital confidence.\n- Apply permanent, temporary, and situational constraints (e.g. low vision, an eye infection, bright sunlight).\n- Walk through the main task as someone who avoids risk, gathers all the information first, and has low confidence with technology, and as someone who learns by trying.\n- Label each issue as Pre-existing bias (from society or business rules), Technical bias (from tools or components), or Emergent bias (appears in a new context or market).\n- Check images, examples, default values, and form fields.\n- Focus on needs and constraints. Do not stereotype any group.\n- This does not replace an accessibility audit. Flag accessibility issues for a proper WCAG check.\n- Prefer fixes that make the design better for everyone.",
+      "format": "1. The assumptions this design makes\n2. A table with Step, Who is left out, Bias type, Severity, Fix\n3. Quick wins\n4. Who we should test this with next"
+    },
+    {
+      "id": "5b0638c6-23af-4c6c-a32b-387999f4de0e",
+      "discipline": "prototyping",
+      "title": "Ethical Persuasion Review",
+      "author": "AN",
+      "date": "2026-11-22",
+      "tags": [
+        "bias-check",
+        "deceptive-design",
+        "design-critique",
+        "trust"
+      ],
+      "role": "You are a product ethics reviewer who knows how interfaces can use cognitive biases to help people or to manipulate them.",
+      "task": "Review this flow for the ways it steers people, and separate helpful guidance from deceptive design.\n\nFlow or copy:\n[link, screenshots, or paste the copy]\n\nBusiness goal:\n[goal: e.g. increase upgrades to the paid plan]",
+      "context": "What the user is trying to do: [user goal]\nWhat is at stake for them: [stake: e.g. money, personal data, time]\nVulnerable moments: [moments: e.g. time pressure, financial stress, low confidence]\nMarkets: [markets: e.g. Norway and the EU]",
+      "constraints": "- Check how the flow uses defaults, anchoring, framing, loss aversion, scarcity, urgency, and social proof.\n- Check for false hierarchy, preselection, countdown timers, activity messages, confirmshaming, trick questions, hidden costs, intermediate currency, roach motels, and forced registration.\n- For each element, ask: Is it true? Would the person choose this if they fully understood it? Is it as easy to say no as yes? Is it easy to undo? Would we be comfortable explaining it publicly?\n- Rate each element Helpful, Needs care, or Deceptive.\n- Give extra weight to people under time pressure, children, and people with lower digital or financial confidence.\n- Offer an honest alternative that still serves the business goal.\n- Flag possible legal concerns for legal or compliance review. Do not give legal advice.",
+      "format": "1. Overall verdict in 2 to 3 sentences\n2. A table with Element, Bias used, Who benefits, Rating, Honest alternative\n3. Rewritten copy for anything that needs care or is deceptive\n4. Metrics to watch so we do not optimise for harm (e.g. complaints, refunds, cancellations, regret)"
+    },
+    {
+      "id": "e715b114-f5d0-4ef8-8cb9-339fbb491e45",
+      "discipline": "prototyping",
+      "title": "Automated Decision Bias Review",
+      "author": "AN",
+      "date": "2026-11-22",
+      "tags": [
+        "bias-check",
+        "historical-bias",
+        "ai-features",
+        "trust"
+      ],
+      "role": "You are a product designer reviewing a feature that uses historical data, rules, scoring, or AI to affect people.",
+      "task": "Find how this automated feature could repeat or amplify bias, and define what the experience needs to keep people safe.\n\nFeature:\n[describe what it does and where it appears]",
+      "context": "What it decides or recommends: [decision: e.g. which customers get a higher limit]\nData it learns from or uses: [data: e.g. five years of past approvals]\nWho is affected: [people]\nHow people are involved: [human role: e.g. an agent reviews flagged cases]\nWhat happens if it is wrong: [consequence]\nHow someone can challenge it: [appeal route, or none]",
+      "constraints": "- Walk through historical, representation, measurement, aggregation, evaluation, and deployment bias, plus feedback loops.\n- Separate allocative harm (withholding money, access, or opportunity) from representational harm (stereotyping or erasing people).\n- Check for proxies, such as postcode, name, language, or device, that could stand in for protected characteristics.\n- Do not assume a human in the loop solves the problem. Check whether they have the time, information, and authority to disagree, and whether they are likely to over-trust the system.\n- Design for explanation, correction, human review, and a way to challenge the result.\n- Ask whether automation is needed here at all.\n- Use only the facts given. Flag unknowns for data, legal, or compliance colleagues. Do not give legal advice.",
+      "format": "1. Risk summary in 2 to 3 sentences\n2. A table with Stage, Bias, How it could happen here, Who is harmed, Harm type, Severity, Mitigation\n3. UX requirements: explanations, override, correction, and appeal\n4. What to test before launch and monitor afterwards, by group"
     }
   ]
 }
