@@ -30,7 +30,12 @@ Prompts in this phase:
 ## UI builds
 
 - **`multi-currency-wallet-ui.md`** — Multi-Currency Wallet UI. Recreate the provided UI matching exactly what we have in Figma as a layout, following a structured, component-based approach. Ensure this component is in th…
-- **`recipient-facing-status-states-react-tailwind.md`** — Recipient-Facing Status States (React + Tailwind). Build a prototype of the transaction list that replaces internal status labels with recipient-facing outcome states, so users understand what has actually ha…
+- **`recipient-facing-status-states-react-tailwind.md`** — Recipient-Facing Status States (React + Tailwind). Build a prototype of [surface: the transaction list] that replaces internal status labels with recipient-facing outcome states, so users understand what has …
+
+## Other
+
+- **`money-flow-edge-case-inventory.md`** — Money Flow Edge-Case Inventory. List all the edge cases and unhappy paths for [flow: e.g. sending money to another country], so we can design and prototype each one, not just the happy path.
+- **`prototype-test-plan-success-metrics.md`** — Prototype Test Plan & Success Metrics. Write a test plan for the prototype below, with clear hypotheses and the metrics that would prove or disprove them.
 
 ---
 

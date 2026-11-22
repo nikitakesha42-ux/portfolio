@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "exportedAt": "2026-11-09",
-  "count": 45,
+  "exportedAt": "2026-11-22",
+  "count": 49,
   "prompts": [
     {
       "id": "a25e977e-50e3-4aed-bb40-35fe1049544e",
@@ -778,6 +778,80 @@
       "context": "Developers will build this in [stack: e.g. React + TypeScript with our design system]. The spec should cover what the designs do not show on their own: states, data, rules, accessibility, and analytics.",
       "constraints": "- Reference design system components and tokens by name; flag anything new.\n- List every state, including loading, empty, and error.\n- Write the data each element needs (field, type, example).\n- Include keyboard, screen reader, and contrast notes (WCAG 2.2 AA).\n- List analytics events to track, with names and properties.\n- Mark open questions clearly instead of guessing.",
       "format": "Sections: Overview, User stories with acceptance criteria (Given/When/Then), Components and tokens, States, Data, Behaviour and rules, Accessibility, Analytics events, Open questions."
+    },
+    {
+      "id": "760c7a85-f9e2-49f2-b61c-922c85198b79",
+      "discipline": "ux-research",
+      "title": "SMART Question Rewrite",
+      "author": "AN",
+      "date": "2026-11-22",
+      "tags": [
+        "smart-questions",
+        "question-design",
+        "data-analysis",
+        "problem-framing"
+      ],
+      "role": "You are a UX researcher who turns vague product questions into SMART questions a team can answer with data.",
+      "task": "Rewrite the question below so it is Specific, Measurable, Action-oriented, Relevant, and Time-bound.\n\nOriginal question:\n[paste the question, e.g. \"Is the new checkout better?\"]\n\nDecision this question should help us make:\n[decision: e.g. keep, change, or roll back the new checkout]",
+      "context": "Product or feature: [product: e.g. a money transfer app]\nUsers in scope: [users: e.g. first-time senders on mobile]\nData we can reach: [data: e.g. product analytics, support tickets, 5 interviews]\nTime frame that matters: [time frame: e.g. the 30 days after release]",
+      "constraints": "- Score the original against each SMART letter before rewriting (Met, Partly, or Missing) with a one-line reason.\n- Keep one topic per question. If the original hides two questions, split them.\n- Name the metric or signal that would answer it, using only the data listed in the context. If nothing can measure it, say so and suggest what to collect.\n- Tie the question to the decision. If no answer would change what we do, flag it as not relevant.\n- Keep the wording neutral. Do not assume the answer or the cause.\n- Mark any missing detail as [to confirm] instead of inventing it.",
+      "format": "1. SMART scorecard for the original: a table with Letter, Verdict, Why\n2. The best rewrite, in one sentence\n3. Two alternatives from a different angle (e.g. behaviour and outcome)\n4. How we would answer it: metric, data source, time frame, baseline\n5. What we would do if the answer is yes, no, or unclear"
+    },
+    {
+      "id": "03ba5ad7-12ef-40ca-8364-86d436c934fa",
+      "discipline": "ux-research",
+      "title": "Fair Question Audit",
+      "author": "AN",
+      "date": "2026-11-22",
+      "tags": [
+        "fair-questions",
+        "bias-check",
+        "question-design",
+        "user-survey",
+        "user-interview"
+      ],
+      "role": "You are a research methods reviewer who checks questions for bias before they reach real people.",
+      "task": "Audit the questions below and rewrite any that could push people toward an answer or leave someone out.\n\nQuestions:\n[paste your interview guide, survey, or usability script]",
+      "context": "Method: [method: e.g. moderated interview or online survey]\nWho will answer: [participants: e.g. adults who send money abroad, including people using a second language]\nWhat we need to learn: [research goal]",
+      "constraints": "- Check each question for leading wording, vague wording, loaded or emotional words, two questions in one, and closed wording where we need an explanation.\n- Flag assumptions about the person, such as income, family, ability, language, access to technology, or whether they use the product at all.\n- Keep a closed question when the answer is meant to be counted. Check that its options are balanced, do not overlap, and include a way out such as \"Not sure\" or \"Does not apply\".\n- Prefer past behaviour over predictions: \"the last time you...\" instead of \"would you...\".\n- Use plain language that works for second-language readers.\n- Keep the original intent. If a question cannot be made fair, recommend removing it and say why.\n- Do not change questions that already work. Mark them as Keep.",
+      "format": "1. Fairness summary in 2 to 3 sentences, biggest risk first\n2. A table with #, Original, Issue, How it could skew the answer, Fair rewrite (or Keep)\n3. Anything in the question order that could influence later answers\n4. The clean final version, ready to paste"
+    },
+    {
+      "id": "f219f12c-3e0c-4af3-923a-16ded99afaf1",
+      "discipline": "ux-research",
+      "title": "SMART Kickoff Questions",
+      "author": "AN",
+      "date": "2026-11-22",
+      "tags": [
+        "smart-questions",
+        "stakeholder-communication",
+        "kickoff",
+        "problem-framing"
+      ],
+      "role": "You are a product designer preparing for a project kickoff, using questions to turn a loose request into a clear goal.",
+      "task": "Turn the request below into a short set of SMART questions I can ask stakeholders before any design starts.\n\nRequest or brief:\n[paste it, e.g. \"We need to make onboarding better\"]",
+      "context": "I am meeting: [stakeholders: e.g. product lead, engineering lead, customer support]\nMeeting length: [length: e.g. 30 minutes]\nWhat we already know: [known facts, data, or earlier research]",
+      "constraints": "- Maximum 8 questions, ordered by how much the answer could change the design direction.\n- Cover the problem, who it affects, how we measure success, the decision we need, the constraints, and the deadline.\n- Each question covers one topic and names a measure or time frame where it makes sense.\n- No leading questions and no solution hidden in the wording (\"Should we add a tutorial?\" is out).\n- Do not ask for anything the known facts already answer.\n- Say who is best placed to answer each question.",
+      "format": "1. The goal as I understand it, in one sentence, with unknowns marked\n2. A table with Question, SMART focus, Ask who, Why it matters\n3. One follow-up for each question, in case the answer stays vague\n4. A draft goal to confirm at the end: By [date], [metric] for [users] moves from [baseline] to [target], so that [outcome]."
+    },
+    {
+      "id": "9271874b-97b1-488d-acca-6ea76ccb313a",
+      "discipline": "ux-research",
+      "title": "SMART Review of Design Results",
+      "author": "AN",
+      "date": "2026-11-22",
+      "tags": [
+        "smart-questions",
+        "fair-questions",
+        "data-analysis",
+        "metrics",
+        "decision-making"
+      ],
+      "role": "You are a product designer with business intelligence skills, reviewing data critically before the team acts on it.",
+      "task": "Review the results below and tell me what we can trust, what we cannot, and which questions we still need to ask before we act.\n\nWhat we want to decide:\n[decision: e.g. roll the new fee screen out to everyone]\n\nResults:\n[paste dashboard numbers, an A/B result, or survey data, or attach a CSV]",
+      "context": "The change or topic: [change: e.g. new fee screen released on 3 March]\nWhere the data comes from: [source: e.g. product analytics]\nTime period: [period: e.g. 1 to 31 March]\nWho is included and who is not: [segments: e.g. mobile users only, no new accounts]",
+      "constraints": "- Use only what is in the data. Never invent numbers or benchmarks.\n- Separate what the data shows, what it suggests, and what we cannot tell.\n- Do not claim cause when the data only shows a link.\n- Check for a missing baseline, small samples, seasonal effects, other releases in the same period, differences hidden inside an average, one metric improving while another gets worse, and groups missing from the data.\n- Write every follow-up as a SMART question in neutral wording that does not assume the result we hoped for.",
+      "format": "1. What the data says, in three sentences\n2. A table with Claim, Evidence, Confidence (High, Medium, Low), What could be wrong\n3. Up to 5 SMART follow-up questions, each with the data needed to answer it\n4. Recommendation: Act, Test further, or Hold, with the reason"
     }
   ]
 }

@@ -32,8 +32,14 @@ OUT = ROOT / ".claude" / "skills" / "prompt-library"
 PHASES = {
     "ux-research": {
         "title": "UX Research",
-        "desc":  "Full UX Research phase — surveys, interviews, synthesis. Use when running a discovery sprint, planning user research, interviewing a stakeholder, writing a survey, or synthesising data into a problem statement, needs, HMW statements or a research report.",
+        "desc":  "Full UX Research phase — surveys, interviews, synthesis. Use when running a discovery sprint, planning user research, interviewing a stakeholder, writing a survey, sharpening questions with SMART and fair-question checks, or synthesising data into a problem statement, needs, HMW statements or a research report.",
         "groups": [
+            ("Asking better questions (SMART + fair)", [
+                "smart-question-rewrite",
+                "fair-question-audit",
+                "smart-kickoff-questions",
+                "smart-review-of-design-results",
+            ]),
             ("Planning (new research)", [
                 "stakeholder-interview-guide",
                 "bgoalc-user-interview-script",

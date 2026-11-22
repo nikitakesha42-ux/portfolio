@@ -12,11 +12,13 @@ Audit these screens and return every element that should become a reusable Figma
 
 ## CONTEXT
 
-Use PascalCase naming. Don't componentise one-off decorative elements. Flag sub-components separately — don't fold them into the parent.
+- Use PascalCase naming.
+- Don't componentise one-off decorative elements.
+- Flag sub-components separately — don't fold them into the parent.
 
 ## CONSTRAINTS
 
-Attached are the screens from the transaction list UI built in Claude Code. Use these as your source of truth — don't infer anything that isn't visible in the designs.
+Attached are the screens from [the UI: the transaction list UI built in Claude Code]. Use these as your source of truth — don't infer anything that isn't visible in the designs.
 
 ## FORMAT
 

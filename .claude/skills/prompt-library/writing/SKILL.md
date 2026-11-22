@@ -30,6 +30,12 @@ Prompts in this phase:
 
 - **`discovery-sprint-compilation.md`** — Discovery Sprint Compilation. Create a clear, well-structured discovery sprint document from the outputs above.
 
+## Other
+
+- **`status-error-copy-for-money-flows.md`** — Status & Error Copy for Money Flows. Write the copy for every status and error state in [flow: e.g. sending money abroad]. For each state, give a short label, a one-line explanation, and the nex…
+- **`fees-rates-clarity-check.md`** — Fees & Rates Clarity Check. Review the screens or copy below and check whether a user can understand, before they confirm, exactly what they pay, what the other person gets, and when.
+- **`stakeholder-readout.md`** — Stakeholder Readout. Turn the research outputs into a [length: 10-minute] readout for [audience: e.g. the product lead, head of design, and engineering lead] that ends with a cle…
+
 ---
 
 Source of truth: `assets/prompts.json` in the portfolio repo. Re-run `scripts/build-skills.py` after editing the JSON and this skill updates.

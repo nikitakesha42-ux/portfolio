@@ -29,7 +29,7 @@ Suggested token mapping:
 - text neutral = gray.900 `#0B0C0A`
 - text brand = forestGreen.600 `#163300`
 - outline = gray.300 `#D7D8D2`
-- badge stars = yellow.500 `#FFD400` :contentReference[oaicite:14]{index=14}
+- badge stars = yellow.500 `#FFD400`
 
 ## CONSTRAINTS
 
@@ -59,4 +59,12 @@ type AvatarProps = {
 
 ## FORMAT
 
-- Avatar.tsx - avatar.styles.ts (or token config) - Badge implementation (inline or separate) - Brief explanation of key decisions - Production-ready - Token-driven - Clean API - Visually accurate to design - Accessible
+- Avatar.tsx
+- avatar.styles.ts (or token config)
+- Badge implementation (inline or separate)
+- Brief explanation of key decisions
+- Production-ready
+- Token-driven
+- Clean API
+- Visually accurate to design
+- Accessible

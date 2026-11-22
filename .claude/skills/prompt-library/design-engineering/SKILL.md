@@ -30,6 +30,10 @@ Prompts in this phase:
 - **`styling-the-validation-survey.md`** — Styling the Validation Survey. Format this as a styled HTML form.
 - **`adding-netlify-form.md`** — Adding Netlify Form. Add Netlify form handling to this HTML survey.
 
+## Other
+
+- **`design-handoff-spec.md`** — Design Handoff Spec. Write a handoff spec for [feature: e.g. the new transaction list with recipient-facing statuses] based on the attached designs and notes.
+
 ---
 
 Source of truth: `assets/prompts.json` in the portfolio repo. Re-run `scripts/build-skills.py` after editing the JSON and this skill updates.

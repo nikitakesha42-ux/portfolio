@@ -970,6 +970,27 @@ async function loadPrompts() {
     return [];
   }
 }
+/* Adds prompts that are new in prompts.json to a saved library. Edits stay, and
+ * a prompt this browser has already been offered is never added back. */
+const SOURCE_SEEN_KEY    = 'prompt-library-source-seen';
+const SOURCE_SEEN_BEFORE = '2026-11-22'; // older prompts were already in saved libraries
+async function addNewSourcePrompts() {
+  try {
+    const res = await fetch(SOURCE_URL, { cache: 'no-store' });
+    if (!res.ok) return false;
+    const doc = await res.json();
+    const source = Array.isArray(doc) ? doc : (doc.prompts || []);
+    const stored = JSON.parse(localStorage.getItem(SOURCE_SEEN_KEY) || 'null');
+    const seen = new Set(stored || source.filter(p => p.date < SOURCE_SEEN_BEFORE).map(p => p.id));
+    const have = new Set(state.prompts.map(p => p.id));
+    const fresh = source.filter(p => !seen.has(p.id) && !have.has(p.id));
+    source.forEach(p => seen.add(p.id));
+    localStorage.setItem(SOURCE_SEEN_KEY, JSON.stringify([...seen]));
+    if (!fresh.length) return false;
+    state.prompts = [...state.prompts, ...fresh];
+    return true;
+  } catch { return false; }
+}
 function persist() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.prompts)); }
   catch (e) { console.warn('persist failed', e); }
@@ -1597,13 +1618,17 @@ document.addEventListener('DOMContentLoaded', async () => {
   updateSyncBadge();
   state.prompts = await loadPrompts();
   // If sync is set up, prefer the Gist copy over the local cache.
+  let hasLatestLibrary = true;
   if (syncConfigured()) {
     const remote = await pullFromGist();
     if (remote && remote.length) {
       state.prompts = remote;
       persist();   // keep localStorage in sync too, so offline opens use it
+    } else {
+      hasLatestLibrary = false; // never push over a Gist we could not read
     }
   }
+  if (hasLatestLibrary && await addNewSourcePrompts()) persist();
   state.loaded = true;
   render();
 
