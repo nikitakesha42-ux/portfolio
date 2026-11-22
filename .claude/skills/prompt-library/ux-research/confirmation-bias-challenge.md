@@ -25,11 +25,12 @@ How the evidence was gathered: [method and questions asked]
 ## CONSTRAINTS
 
 - Do not agree with me by default. Start from the possibility that the conclusion is wrong.
+- Check all three stages where this bias enters: how the data was gathered, how it was explored, and how it was interpreted.
 - List evidence for and against with equal care. Flag anything ignored, ambiguous, or read in our favour.
 - Reframe the key result at least one way (e.g. 16 of 20 succeeded, 4 of 20 failed) and say whether the conclusion still holds.
 - Check whether the questions or tasks could have led people to this answer.
 - Use only the evidence given. Label alternative explanations as hypotheses.
-- Suggest a different data source that could disprove the conclusion.
+- Suggest what to research on the opposite side of the hypothesis, and a different data source that could disprove the conclusion.
 - If the conclusion survives, say so plainly. Do not manufacture doubt.
 
 ## FORMAT

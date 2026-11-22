@@ -25,6 +25,7 @@ Anything that happened in the period: [events: e.g. a release, a campaign, a hol
 
 ## CONSTRAINTS
 
+- Treat a good-looking average as a reason to dig deeper, not as the end of the analysis.
 - Show the median, range, and spread next to the mean.
 - Investigate outliers before removing anything. Label each as Data error, Real edge case, or Unknown.
 - Never remove an outlier only because it changes the result. Show the result with and without it.

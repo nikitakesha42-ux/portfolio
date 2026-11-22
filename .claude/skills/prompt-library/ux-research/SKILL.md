@@ -26,6 +26,7 @@ Prompts in this phase:
 
 ## Checking data for bias
 
+- **`data-integrity-check.md`** — Data Integrity Check. Check whether this data can be trusted before we analyse it, and tell me what to fix first.
 - **`data-set-bias-audit.md`** — Data Set Bias Audit. Audit the data set below for bias in five steps: sample representativeness, collection methods, missing or underrepresented groups, consistency and errors, a…
 - **`participant-sample-check.md`** — Participant Sample Check. Check whether the people in this study reflect the people we are designing for, and tell me who to add before we draw conclusions.
 - **`missing-voices-check.md`** — Missing Voices Check. Find who is missing or underrepresented in the data below and explain what that could mean for the design.

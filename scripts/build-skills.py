@@ -41,6 +41,7 @@ PHASES = {
                 "smart-review-of-design-results",
             ]),
             ("Checking data for bias", [
+                "data-integrity-check",
                 "data-set-bias-audit",
                 "participant-sample-check",
                 "missing-voices-check",

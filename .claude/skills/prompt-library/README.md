@@ -20,7 +20,7 @@ mkdir -p ~/.claude/skills && cp -R .claude/skills/prompt-library ~/.claude/skill
 
 In Claude Code, invoke a phase with its slash command:
 
-- `/ux-research` — UX Research (35 prompts)
+- `/ux-research` — UX Research (36 prompts)
 - `/writing` — Writing (7 prompts)
 - `/design-systems` — Design Systems (4 prompts)
 - `/prototyping` — Prototyping (11 prompts)

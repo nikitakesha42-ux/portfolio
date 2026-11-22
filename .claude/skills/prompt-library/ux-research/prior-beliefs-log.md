@@ -26,6 +26,7 @@ What has already been invested or promised: [stakes: e.g. a prototype, a roadmap
 ## CONSTRAINTS
 
 - Write each belief as a statement that could be proven wrong.
+- Include beliefs about the data and the process, not only about users.
 - For each belief, record confidence (Low, Medium, High), where it came from (data, experience, opinion, or a request), and who holds it.
 - Define before the analysis what evidence would support it and what would change our mind.
 - Add a predicted result with a number or range where possible.

@@ -25,6 +25,7 @@ How someone can challenge it: [appeal route, or none]
 ## CONSTRAINTS
 
 - Walk through historical, representation, measurement, aggregation, evaluation, and deployment bias, plus feedback loops.
+- Treat past human decisions in the data, such as manual credit ratings, as judgements that may carry prejudice, not as the truth. Explain how the system could mirror or amplify them.
 - Separate allocative harm (withholding money, access, or opportunity) from representational harm (stereotyping or erasing people).
 - Check for proxies, such as postcode, name, language, or device, that could stand in for protected characteristics.
 - Do not assume a human in the loop solves the problem. Check whether they have the time, information, and authority to disagree, and whether they are likely to over-trust the system.

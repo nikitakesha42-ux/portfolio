@@ -26,6 +26,7 @@ Changes during the test: [changes: e.g. traffic was raised on day 4, or none]
 
 ## CONSTRAINTS
 
+- Check that people were assigned at random and that the groups were comparable before the test.
 - Compare the actual split with the planned split and flag a sample ratio mismatch.
 - Check for peeking: whether the test was stopped because it looked good.
 - Check novelty and primacy effects by comparing early results with later results.
