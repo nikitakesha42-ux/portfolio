@@ -221,6 +221,7 @@
     .case .ss-bias li::before { display: none; content: none; }
     .case .ss-bias li + li { border-top: 1px dashed #d4d0c4; margin-top: 12px; }
     .ss-bias li b { color: var(--ink); font-size: 15px; }
+    .ss-bias__name { display: block; width: fit-content; margin-top: 6px; padding: 2px 8px; border-radius: 999px; border: 1px solid #d4d0c4; background: #fff; color: var(--ink); font-size: 12.5px; font-style: normal; line-height: 1.4; }
     .ss-boards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; margin: 28px 0 0; align-items: start; }
     .ss-board { margin: 0; }
     .ss-board.wide { grid-column: 1 / -1; }
@@ -473,9 +474,10 @@
       <div class="ss-bias">
         <h3 data-en="Keeping my own bias in check" data-no="Slik holdt jeg mine egne skjevheter i sjakk">Keeping my own bias in check</h3>
         <ul>
-          <li><b data-en="Assuming people think in percent" data-no="Å anta at folk tenker i prosent">Assuming people think in percent</b><span data-en="So every interview opened with “the last time you checked…”, and people named their own goal first." data-no="Så hvert intervju startet med «sist gang du sjekket …», og folk sa sitt eget mål først.">So every interview opened with “the last time you checked…”, and people named their own goal first.</span></li>
-          <li><b data-en="People being nice to me" data-no="At folk er hyggelige mot meg">People being nice to me</b><span data-en="“We’re testing the product, not you. Confusing is exactly what we want to hear.”" data-no="«Vi tester produktet, ikke deg. Forvirrende er akkurat det vi vil høre.»">“We’re testing the product, not you. Confusing is exactly what we want to hear.”</span></li>
-          <li><b data-en="Loving my own idea" data-no="Å bli forelsket i min egen idé">Loving my own idea</b><span data-en="I counted the evidence against chat-first as carefully as the evidence for it. It lost." data-no="Jeg telte bevisene mot chat-først like nøye som bevisene for. Den tapte.">I counted the evidence against chat-first as carefully as the evidence for it. It lost.</span></li>
+          <li><div><b data-en="Assuming people think in percent" data-no="Å anta at folk tenker i prosent">Assuming people think in percent</b><em class="ss-bias__name" data-en="False-consensus bias" data-no="Falsk konsensus">False-consensus bias</em></div><span data-en="So every interview opened with “the last time you checked…”, and people named their own goal first." data-no="Så hvert intervju startet med «sist gang du sjekket …», og folk sa sitt eget mål først.">So every interview opened with “the last time you checked…”, and people named their own goal first.</span></li>
+          <li><div><b data-en="Only hearing from confident users" data-no="Å bare høre fra de trygge brukerne">Only hearing from confident users</b><em class="ss-bias__name" data-en="Selection bias" data-no="Utvalgsskjevhet">Selection bias</em></div><span data-en="So I also talked to people new to shares and people who use assistive technology." data-no="Så jeg snakket også med folk som var nye til aksjer, og folk som bruker hjelpemidler.">So I also talked to people new to shares and people who use assistive technology.</span></li>
+          <li><div><b data-en="People being nice to me" data-no="At folk er hyggelige mot meg">People being nice to me</b><em class="ss-bias__name" data-en="Social desirability bias" data-no="Sosial ønskverdighet">Social desirability bias</em></div><span data-en="“We’re testing the product, not you. Confusing is exactly what we want to hear.”" data-no="«Vi tester produktet, ikke deg. Forvirrende er akkurat det vi vil høre.»">“We’re testing the product, not you. Confusing is exactly what we want to hear.”</span></li>
+          <li><div><b data-en="Loving my own idea" data-no="Å bli forelsket i min egen idé">Loving my own idea</b><em class="ss-bias__name" data-en="Confirmation bias" data-no="Bekreftelsestendens">Confirmation bias</em></div><span data-en="I counted the evidence against chat-first as carefully as the evidence for it. It lost." data-no="Jeg telte bevisene mot chat-først like nøye som bevisene for. Den tapte.">I counted the evidence against chat-first as carefully as the evidence for it. It lost.</span></li>
         </ul>
       </div>
       <div class="ss-boards">
