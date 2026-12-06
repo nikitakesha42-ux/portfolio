@@ -90,6 +90,10 @@
     .fb-note { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; margin: 0 0 8px; padding: 14px 18px; border-radius: 14px; border: 1px dashed var(--fb-line); background: #fafaff; }
     .fb-note b { font-family: var(--mono); font-size: 12px; color: var(--fb); padding-top: 2px; }
     .case .fb-note p { margin: 0; font-size: 15px; line-height: 1.5; }
+    .fb-file { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 4px 0 8px; padding: 12px 20px; min-height: 44px; box-sizing: border-box; border: 1.5px solid var(--fb); border-radius: 16px; background: #fff; color: var(--fb); text-decoration: none; font-weight: 600; font-size: 15px; }
+    .fb-file .meta { font-weight: 400; font-size: 14px; color: var(--muted); }
+    .fb-file:hover { background: var(--fb-bg); }
+    .fb-file:focus-visible { outline: 3px solid var(--fb-line); outline-offset: 3px; }
 
     .fb-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; margin: 24px 0 0; background: #fff; }
     .fb-compare > div { padding: 18px 20px 20px; }
@@ -286,6 +290,9 @@
         <p data-en="Before charting, I checked the data. Empty and &ldquo;null&rdquo; cells meant no calls that day, so they count as zero instead of breaking the totals."
            data-no="Før jeg laget grafer, sjekket jeg dataene. Tomme celler og &laquo;null&raquo; betydde ingen samtaler den dagen, så de telles som null i stedet for å ødelegge summene.">Before charting, I checked the data. Empty and &ldquo;null&rdquo; cells meant no calls that day, so they count as zero instead of breaking the totals.</p>
       </div>
+      <p data-en="You can download the target table itself and open it in Excel: all 1,350 rows, one for each day, problem type and market. A second tab explains each column and holds the full query."
+         data-no="Du kan laste ned selve måltabellen og åpne den i Excel: alle de 1 350 radene, én for hver dag, problemtype og marked. En egen fane forklarer hver kolonne og har hele spørringen.">You can download the target table itself and open it in Excel: all 1,350 rows, one for each day, problem type and market. A second tab explains each column and holds the full query.</p>
+      <a class="fb-file" href="assets/case/fb/google_fiber_target_table_q1_2022.xlsx" download type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"><span data-en="Download the target table" data-no="Last ned måltabellen">Download the target table</span> <span class="meta" data-en="Excel, 1,350 rows, 47 KB" data-no="Excel, 1 350 rader, 47 kB, på engelsk">Excel, 1,350 rows, 47 KB</span> <span aria-hidden="true">↓</span></a>
     </section>
 
     <!-- 05 -->
