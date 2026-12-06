@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://portfolioanastasiianikitina.no/sitemap.xml
+Sitemap: https://anastasiianikitina.no/sitemap.xml
