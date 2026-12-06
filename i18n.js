@@ -28,6 +28,10 @@
       const alt = el.dataset[lang + "Alt"] || el.dataset[fallback + "Alt"];
       if (alt != null) el.setAttribute("alt", alt);
     });
+    document.querySelectorAll("[data-en-content]").forEach((el) => {
+      const content = el.dataset[lang + "Content"] || el.dataset[fallback + "Content"];
+      if (content != null) el.setAttribute("content", content);
+    });
     document.querySelectorAll(".lang-switch button").forEach((btn) => {
       btn.classList.toggle("is-active", btn.dataset.lang === lang);
       btn.setAttribute("aria-pressed", btn.dataset.lang === lang ? "true" : "false");
