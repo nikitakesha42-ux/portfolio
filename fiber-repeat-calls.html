@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a1f4a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>Google Fiber repeat calls · Google BI certificate · Anastasiia Nikitina</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/favicon-180.png">
+  <meta name="description" content="Final project of the Google Business Intelligence certificate: a dashboard that shows Google Fiber's customer service leaders where customers call back, planned with stakeholder documents, a sketch, a schema and SQL in BigQuery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ============================================================
+       Google Fiber repeat calls: a calm "BI report" look in indigo.
+       ============================================================ */
+    :root { --fb: #3949ab; --fb-bg: #eceefb; --fb-line: #c9cdf0; --fb-dark: #1f2a6b; }
+    .sf-section > p { max-width: 62ch; }
+    .sf-section > h2 { max-width: 24ch; }
+    .fb-lead { font-size: 20px; line-height: 1.5; color: var(--ink); max-width: 56ch; margin: 16px 0 28px; }
+    .fb-hl { background: linear-gradient(transparent 55%, #d4d8f7 55%, #d4d8f7 92%, transparent 92%); padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    .case figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+
+    .fb-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 36px; }
+    .fb-facts > div { padding: 12px 0 0; border-top: 2px solid var(--ink); }
+    .fb-facts .k { display: block; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 6px; }
+    .fb-facts p { margin: 0; font-size: 15px; line-height: 1.45; }
+
+    .fb-banner { margin: 0 0 16px; }
+    .fb-banner a { display: block; border: 1px solid var(--rule-strong); border-radius: 16px; overflow: hidden; background: #fff; }
+    .fb-banner img { display: block; width: 100%; height: auto; }
+    .fb-open { display: inline-flex; align-items: center; gap: 10px; margin: 8px 0 48px; padding: 12px 20px; border-radius: 999px; background: var(--fb); color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; }
+    .fb-open:hover { background: var(--fb-dark); }
+    .fb-open:focus-visible { outline: 3px solid var(--fb-line); outline-offset: 3px; }
+
+    .fb-fig { margin: 24px 0 36px; }
+    .fb-fig a { display: block; }
+    .fb-fig img { display: block; width: 100%; height: auto; border: 1px solid var(--rule-strong); border-radius: 12px; background: #fff; }
+
+    .fb-questions { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; counter-reset: q; }
+    .case .fb-questions li { counter-increment: q; margin: 0; padding: 16px 18px; border-radius: 14px; background: var(--fb-bg); border: 1px solid var(--fb-line); font-size: 15.5px; line-height: 1.45; font-weight: 500; }
+    .case .fb-questions li::before { content: "Q" counter(q); position: static; display: block; width: auto; height: auto; background: none; font-family: var(--mono); font-size: 11.5px; font-weight: 600; color: var(--fb); margin-bottom: 6px; }
+
+    .fb-rule { margin: 28px 0 0; padding: 22px 26px; border-radius: 16px; background: var(--fb); color: #fff; }
+    .fb-rule .k { display: block; font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: #d4d8f7; margin-bottom: 10px; }
+    .case .fb-rule p { margin: 0; color: #fff; font-size: clamp(19px, 2.4vw, 24px); line-height: 1.3; font-weight: 600; max-width: 36ch; }
+
+    .fb-docs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 24px 0 36px; }
+    .fb-doc { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--ink); border: 1px solid var(--rule); border-radius: 16px; padding: 14px 14px 16px; background: #fff; transition: border-color .2s ease, transform .2s ease; }
+    .fb-doc:hover { border-color: var(--rule-strong); transform: translateY(-2px); }
+    .fb-doc:focus-visible { outline: 3px solid var(--fb-line); outline-offset: 2px; }
+    .fb-doc img { display: block; width: 100%; aspect-ratio: 17 / 12; object-fit: cover; object-position: top; border: 1px solid var(--rule); border-radius: 8px; margin-bottom: 6px; }
+    .fb-doc .num { font-family: var(--mono); font-size: 11px; color: var(--fb); font-weight: 600; letter-spacing: .06em; }
+    .fb-doc b { font-size: 16.5px; line-height: 1.3; }
+    .fb-doc span.d { font-size: 14px; line-height: 1.5; color: var(--muted); flex: 1; }
+    .fb-doc span.go { font-size: 13.5px; font-weight: 600; color: var(--fb); }
+
+    .fb-quote { margin: 0 0 8px; padding: 18px 22px; border-left: 3px solid var(--fb); background: var(--fb-bg); border-radius: 0 14px 14px 0; }
+    .case .fb-quote p { margin: 0 0 6px; font-size: 17px; line-height: 1.5; font-weight: 500; }
+    .fb-quote cite { font-style: normal; font-size: 13px; color: var(--muted); }
+
+    .fb-two { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px; margin: 24px 0 24px; align-items: start; }
+    .fb-two figure { margin: 0; }
+    .fb-two img { display: block; width: 100%; height: auto; border: 1px solid var(--rule-strong); border-radius: 12px; background: #fff; }
+    .fb-code { margin: 0; padding: 16px 18px; border-radius: 12px; background: #0f1530; color: #e3e6fb; font-family: var(--mono); font-size: 12.5px; line-height: 1.6; overflow-x: auto; }
+    .fb-code .kw { color: #9fb0ff; font-weight: 600; }
+    .fb-note { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; margin: 0 0 8px; padding: 14px 18px; border-radius: 14px; border: 1px dashed var(--fb-line); background: #fafaff; }
+    .fb-note b { font-family: var(--mono); font-size: 12px; color: var(--fb); padding-top: 2px; }
+    .case .fb-note p { margin: 0; font-size: 15px; line-height: 1.5; }
+
+    .fb-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; margin: 24px 0 0; background: #fff; }
+    .fb-compare > div { padding: 18px 20px 20px; }
+    .fb-compare > div + div { border-left: 1px solid var(--rule); }
+    .fb-compare .k { display: block; font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 12px; }
+    .fb-compare dl { margin: 0; display: grid; grid-template-columns: auto auto; gap: 6px 20px; justify-content: start; font-size: 15px; }
+    .fb-compare dt { color: var(--muted); }
+    .fb-compare dd { margin: 0; font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 600; }
+    .fb-compare .lead dd { color: var(--fb); }
+
+    .fb-a11y { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .case .fb-a11y li { margin: 0; padding: 14px 16px 14px 44px; position: relative; border: 1px solid var(--rule); border-radius: 12px; font-size: 15px; line-height: 1.45; }
+    .case .fb-a11y li::before { content: "\2713"; position: absolute; left: 16px; top: 13px; width: auto; height: auto; background: none; color: var(--fb); font-weight: 700; }
+
+    .fb-cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; margin: 24px 0 0; background: #fff; }
+    .fb-cells > div { padding: 18px 20px 20px; border-left: 1px solid var(--rule); }
+    .fb-cells > div:first-child { border-left: 0; }
+    .fb-cells .num { display: block; font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: clamp(30px, 4vw, 42px); font-weight: 600; letter-spacing: -0.03em; color: var(--fb); line-height: 1; margin-bottom: 10px; }
+    .case .fb-cells p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+
+    .fb-next { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; }
+    .case .fb-next li { margin: 0; padding: 14px 18px; border-radius: 12px; background: var(--panel); font-size: 15.5px; line-height: 1.5; }
+    .case .fb-next li::before { display: none; }
+    .fb-next b { display: block; margin-bottom: 2px; }
+
+    @media (max-width: 820px) {
+      .fb-docs, .fb-questions, .fb-two, .fb-a11y { grid-template-columns: 1fr; }
+      .fb-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .fb-cells, .fb-compare { grid-template-columns: 1fr; }
+      .fb-cells > div, .fb-compare > div + div { border-left: 0; border-top: 1px solid var(--rule); }
+      .fb-cells > div:first-child { border-top: 0; }
+    }
+    @media (max-width: 640px) { .fb-lead { font-size: 17.5px; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-en="Skip to main content" data-no="Hopp til hovedinnhold">Skip to main content</a>
+
+  <header class="case-header">
+    <a href="index.html" data-en="← All work" data-no="← Alt arbeid">← All work</a>
+    <div class="header-right">
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="index.html#selected-work" data-en="Work" data-no="Arbeid">Work</a>
+        <a href="about.html" data-en="About" data-no="Om meg">About</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+        <button type="button" data-lang="no" aria-pressed="false" lang="no">NO</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="case wide">
+
+    <span class="case-eyebrow brand" data-en="Google Business Intelligence certificate · 2026" data-no="Google Business Intelligence-sertifikat · 2026">Google Business Intelligence certificate · 2026</span>
+    <h1 class="case-h1"
+        data-en="Counting calls pointed at the busiest market. Calls per 100 showed where customers really came back."
+        data-no="Å telle samtaler pekte på det travleste markedet. Samtaler per 100 viste hvor kundene faktisk ringte tilbake.">
+      Counting calls pointed at the busiest market. Calls per 100 showed where customers really came back.
+    </h1>
+    <p class="fb-lead"
+       data-en-html="The final project of Google&rsquo;s Business Intelligence certificate: a dashboard for Google Fiber&rsquo;s customer service leaders. The data is fictional, so I worked like it was a real job: <span class=&quot;fb-hl&quot;>stakeholder documents, a sketch, a schema and SQL before any chart.</span>"
+       data-no-html="Avsluttende prosjekt i Googles Business Intelligence-sertifikat: et dashbord for kundeservice-lederne i Google Fiber. Dataene er fiktive, så jeg jobbet som om det var en ekte jobb: <span class=&quot;fb-hl&quot;>dokumenter for interessentene, en skisse, et skjema og SQL før den første grafen.</span>">
+      The final project of Google&rsquo;s Business Intelligence certificate: a dashboard for Google Fiber&rsquo;s customer service leaders. The data is fictional, so I worked like it was a real job: <span class="fb-hl">stakeholder documents, a sketch, a schema and SQL before any chart.</span>
+    </p>
+
+    <div class="fb-facts">
+      <div><span class="k" data-en="When" data-no="Når">When</span><p data-en="2026, final project of the course" data-no="2026, avsluttende prosjekt i kurset">2026, final project of the course</p></div>
+      <div><span class="k" data-en="Context" data-no="Kontekst">Context</span><p data-en="Google Business Intelligence certificate (Coursera)" data-no="Google Business Intelligence-sertifikat (Coursera)">Google Business Intelligence certificate (Coursera)</p></div>
+      <div><span class="k" data-en="My role" data-no="Min rolle">My role</span><p data-en="BI analyst and designer, solo" data-no="BI-analytiker og designer, alene">BI analyst and designer, solo</p></div>
+      <div><span class="k" data-en="Tools" data-no="Verktøy">Tools</span><p>BigQuery, SQL, Claude Code, D3</p></div>
+    </div>
+
+    <figure class="fb-banner">
+      <a href="fiber-dashboard.html"><img src="assets/case/fb/dashboard-top.jpg" width="2560" height="1640" alt="The finished dashboard: the title Where Google Fiber customers call twice, a one-sentence summary, and the first chart comparing 64,939 first calls with 20,240 repeat calls." data-en-alt="The finished dashboard: the title Where Google Fiber customers call twice, a one-sentence summary, and the first chart comparing 64,939 first calls with 20,240 repeat calls." data-no-alt="Det ferdige dashbordet: tittelen Where Google Fiber customers call twice, en oppsummering i én setning, og den første grafen som sammenligner 64 939 første samtaler med 20 240 gjentatte samtaler." /></a>
+      <figcaption data-en="The finished dashboard is a scroll story: one chart stays in view and changes as you read." data-no="Det ferdige dashbordet er en scrollehistorie: én graf blir stående og endrer seg mens du leser.">The finished dashboard is a scroll story: one chart stays in view and changes as you read.</figcaption>
+    </figure>
+    <a class="fb-open" href="fiber-dashboard.html"><span data-en="Open the dashboard" data-no="Åpne dashbordet">Open the dashboard</span> <span aria-hidden="true">→</span></a>
+
+    <nav class="case-toc-pills" aria-label="On this page" data-en-aria="On this page" data-no-aria="På denne siden">
+      <a href="#question"><span class="num">01</span> <span data-en="The question" data-no="Spørsmålet">The question</span></a>
+      <a href="#plan"><span class="num">02</span> <span data-en="Plan first" data-no="Planlegge først">Plan first</span></a>
+      <a href="#data"><span class="num">03</span> <span data-en="The data" data-no="Dataene">The data</span></a>
+      <a href="#decision"><span class="num">04</span> <span data-en="The key decision" data-no="Det viktigste valget">The key decision</span></a>
+      <a href="#access"><span class="num">05</span> <span data-en="For everyone" data-no="For alle">For everyone</span></a>
+      <a href="#findings"><span class="num">06</span> <span data-en="What it showed" data-no="Hva det viste">What it showed</span></a>
+      <a href="#next"><span class="num">07</span> <span data-en="Looking back" data-no="Tilbakeblikk">Looking back</span></a>
+    </nav>
+
+    <!-- 01 -->
+    <section id="question" class="sf-section">
+      <span class="case-eyebrow" data-en="01 · The question" data-no="01 · Spørsmålet">01 · The question</span>
+      <h2 data-en="Leaders couldn&rsquo;t see how often a problem needed a second call." data-no="Lederne kunne ikke se hvor ofte et problem trengte en samtale til.">Leaders couldn&rsquo;t see how often a problem needed a second call.</h2>
+      <p data-en="When a customer calls back within a week, the first call usually didn&rsquo;t solve the problem. That costs call center time, and the customer is less happy. The numbers were spread over separate reports, so nobody could compare markets, problem types or weeks in one place. The brief came with three questions:"
+         data-no="Når en kunde ringer tilbake innen en uke, løste den første samtalen som regel ikke problemet. Det koster tid i kundesenteret, og kunden blir mindre fornøyd. Tallene lå i ulike rapporter, så ingen kunne sammenligne markeder, problemtyper eller uker på ett sted. Oppdraget kom med tre spørsmål:">When a customer calls back within a week, the first call usually didn&rsquo;t solve the problem. That costs call center time, and the customer is less happy. The numbers were spread over separate reports, so nobody could compare markets, problem types or weeks in one place. The brief came with three questions:</p>
+      <ol class="fb-questions">
+        <li data-en="How often do customers call again?" data-no="Hvor ofte ringer kundene igjen?">How often do customers call again?</li>
+        <li data-en="Which problem types bring the most repeat calls?" data-no="Hvilke problemtyper gir flest gjentatte samtaler?">Which problem types bring the most repeat calls?</li>
+        <li data-en="Which market city gets the most repeat calls?" data-no="Hvilken markedsby får flest gjentatte samtaler?">Which market city gets the most repeat calls?</li>
+      </ol>
+      <div class="fb-rule">
+        <span class="k" data-en="What success meant" data-no="Hva suksess betydde">What success meant</span>
+        <p data-en="A leader opens the dashboard and gets all three answers, without asking anyone." data-no="En leder åpner dashbordet og får alle tre svarene, uten å spørre noen.">A leader opens the dashboard and gets all three answers, without asking anyone.</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section id="plan" class="sf-section">
+      <span class="case-eyebrow" data-en="02 · Plan first" data-no="02 · Planlegge først">02 · Plan first</span>
+      <h2 data-en="I planned the dashboard on paper before I touched the data." data-no="Jeg planla dashbordet på papiret før jeg rørte dataene.">I planned the dashboard on paper before I touched the data.</h2>
+      <p data-en="I wrote the three documents a BI team uses before a build: who needs what, what is in and out of scope, and a spec for every chart. Each one is open to read."
+         data-no="Jeg skrev de tre dokumentene et BI-team bruker før de bygger: hvem som trenger hva, hva som er med og ikke, og en spesifikasjon for hver graf. Alle kan leses her.">I wrote the three documents a BI team uses before a build: who needs what, what is in and out of scope, and a spec for every chart. Each one is open to read.</p>
+      <div class="fb-docs">
+        <a class="fb-doc" href="assets/case/fb/Google_Fiber_Stakeholder_Requirements.pdf" target="_blank" rel="noopener">
+          <img src="assets/case/fb/thumb-stakeholder.jpg" width="680" height="880" loading="lazy" alt="" />
+          <span class="num">01</span>
+          <b data-en="Stakeholder requirements" data-no="Krav fra interessentene">Stakeholder requirements</b>
+          <span class="d" data-en="The business problem, the three questions, and who uses the dashboard and how." data-no="Forretningsproblemet, de tre spørsmålene, og hvem som bruker dashbordet og hvordan.">The business problem, the three questions, and who uses the dashboard and how.</span>
+          <span class="go" data-en="Open PDF ↗" data-no="Åpne PDF ↗">Open PDF ↗</span>
+        </a>
+        <a class="fb-doc" href="assets/case/fb/Google_Fiber_Project_Requirements.pdf" target="_blank" rel="noopener">
+          <img src="assets/case/fb/thumb-project.jpg" width="680" height="880" loading="lazy" alt="" />
+          <span class="num">02</span>
+          <b data-en="Project requirements" data-no="Prosjektkrav">Project requirements</b>
+          <span class="d" data-en="Purpose, scope, success criteria, assumptions, accessibility and the roll-out plan." data-no="Formål, omfang, suksesskriterier, antakelser, tilgjengelighet og plan for utrulling.">Purpose, scope, success criteria, assumptions, accessibility and the roll-out plan.</span>
+          <span class="go" data-en="Open PDF ↗" data-no="Åpne PDF ↗">Open PDF ↗</span>
+        </a>
+        <a class="fb-doc" href="assets/case/fb/Google_Fiber_Strategy_Document.pdf" target="_blank" rel="noopener">
+          <img src="assets/case/fb/thumb-strategy.jpg" width="680" height="880" loading="lazy" alt="" />
+          <span class="num">03</span>
+          <b data-en="Strategy document" data-no="Strategidokument">Strategy document</b>
+          <span class="d" data-en="Access, filters, and every chart with its type, dimensions and metrics." data-no="Tilgang, filtre, og hver graf med type, dimensjoner og måltall.">Access, filters, and every chart with its type, dimensions and metrics.</span>
+          <span class="go" data-en="Open PDF ↗" data-no="Åpne PDF ↗">Open PDF ↗</span>
+        </a>
+      </div>
+      <p data-en="Then a quick sketch of the layout from the strategy document, so the stakeholders could react before anything was built."
+         data-no="Så en rask skisse av oppsettet fra strategidokumentet, slik at interessentene kunne reagere før noe ble bygget.">Then a quick sketch of the layout from the strategy document, so the stakeholders could react before anything was built.</p>
+      <figure class="fb-fig">
+        <a href="assets/case/fb/mockup-sketch.jpg" target="_blank" rel="noopener"><img src="assets/case/fb/mockup-sketch.jpg" width="2950" height="1776" loading="lazy" alt="Hand-drawn dashboard sketch: filters on the left, score cards for first calls, repeat calls and calls per 100 on top, first and repeat calls over time in the middle, repeat calls per 100 by problem type and per market below, and on the right a problem type donut, days to call back and the hotspot." data-en-alt="Hand-drawn dashboard sketch: filters on the left, score cards for first calls, repeat calls and calls per 100 on top, first and repeat calls over time in the middle, repeat calls per 100 by problem type and per market below, and on the right a problem type donut, days to call back and the hotspot." data-no-alt="Håndtegnet skisse av dashbordet: filtre til venstre, nøkkeltall for første samtaler, gjentatte samtaler og samtaler per 100 øverst, første og gjentatte samtaler over tid i midten, gjentatte samtaler per 100 etter problemtype og per marked nederst, og til høyre en smultringgraf over problemtyper, dager til kunden ringer igjen og problemområdet." /></a>
+        <figcaption data-en="Low-fidelity sketch of the layout. Tap to open full size." data-no="Enkel skisse av oppsettet. Trykk for full størrelse.">Low-fidelity sketch of the layout. Tap to open full size.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 03 -->
+    <section id="data" class="sf-section">
+      <span class="case-eyebrow" data-en="03 · The data" data-no="03 · Dataene">03 · The data</span>
+      <h2 data-en="Three tables, one for each city, joined into one." data-no="Tre tabeller, én for hver by, slått sammen til én.">Three tables, one for each city, joined into one.</h2>
+      <p data-en="The calls came as three BigQuery tables. I joined them with one SQL query, then drew a schema so anyone on the team can see how date, market and problem type connect to the calls."
+         data-no="Samtalene kom som tre tabeller i BigQuery. Jeg slo dem sammen med én SQL-spørring, og tegnet så et skjema slik at alle i teamet ser hvordan dato, marked og problemtype henger sammen med samtalene.">The calls came as three BigQuery tables. I joined them with one SQL query, then drew a schema so anyone on the team can see how date, market and problem type connect to the calls.</p>
+      <div class="fb-two">
+        <figure>
+          <a href="assets/case/fb/database-schema.png" target="_blank" rel="noopener"><img src="assets/case/fb/database-schema.png" width="2800" height="1720" loading="lazy" alt="Database schema: tables market_1, market_2 and market_3 join into a target table, which feeds a Repeat Call Facts table linked to Date, Market and Problem Type tables, read by the dashboard." data-en-alt="Database schema: tables market_1, market_2 and market_3 join into a target table, which feeds a Repeat Call Facts table linked to Date, Market and Problem Type tables, read by the dashboard." data-no-alt="Databaseskjema: tabellene market_1, market_2 og market_3 slås sammen til en måltabell, som fyller en faktatabell for gjentatte samtaler koblet til tabeller for dato, marked og problemtype, og som dashbordet leser." /></a>
+          <figcaption data-en="The schema: one table of calls, with date, market and problem type around it." data-no="Skjemaet: én tabell med samtaler, med dato, marked og problemtype rundt.">The schema: one table of calls, with date, market and problem type around it.</figcaption>
+        </figure>
+        <figure>
+<pre class="fb-code"><code><span class="kw">SELECT</span>
+  date_created,
+  contacts_n,
+  contacts_n_1, &hellip; contacts_n_7,
+  new_type,
+  new_market
+<span class="kw">FROM</span> fiber.market_1
+<span class="kw">UNION ALL</span>
+<span class="kw">SELECT</span> &hellip; <span class="kw">FROM</span> fiber.market_2
+<span class="kw">UNION ALL</span>
+<span class="kw">SELECT</span> &hellip; <span class="kw">FROM</span> fiber.market_3</code></pre>
+          <figcaption data-en="The query that builds the one target table, shortened." data-no="Spørringen som lager den ene måltabellen, forkortet.">The query that builds the one target table, shortened.</figcaption>
+        </figure>
+      </div>
+      <div class="fb-note">
+        <b aria-hidden="true">NULL</b>
+        <p data-en="Before charting, I checked the data. Empty and &ldquo;null&rdquo; cells meant no calls that day, so they count as zero instead of breaking the totals."
+           data-no="Før jeg laget grafer, sjekket jeg dataene. Tomme celler og &laquo;null&raquo; betydde ingen samtaler den dagen, så de telles som null i stedet for å ødelegge summene.">Before charting, I checked the data. Empty and &ldquo;null&rdquo; cells meant no calls that day, so they count as zero instead of breaking the totals.</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section id="decision" class="sf-section">
+      <span class="case-eyebrow" data-en="04 · The key decision" data-no="04 · Det viktigste valget">04 · The key decision</span>
+      <h2 data-en="Counts alone would always blame the busiest market." data-no="Bare antall ville alltid lagt skylden på det travleste markedet.">Counts alone would always blame the busiest market.</h2>
+      <p data-en="Market 1 takes the most calls, so it also has the most repeat calls. That tells you it is busy, not that it solves fewer problems. So next to every count I put repeat calls per 100 first calls. Then the markets can be compared fairly."
+         data-no="Marked 1 tar imot flest samtaler, så det har også flest gjentatte samtaler. Det sier at markedet er travelt, ikke at det løser færre problemer. Derfor satte jeg gjentatte samtaler per 100 første samtaler ved siden av hvert antall. Da kan markedene sammenlignes rettferdig.">Market 1 takes the most calls, so it also has the most repeat calls. That tells you it is busy, not that it solves fewer problems. So next to every count I put repeat calls per 100 first calls. Then the markets can be compared fairly.</p>
+      <blockquote class="fb-quote">
+        <p data-en="&ldquo;Repeat call rate next to raw counts. Without it, the busiest market would always look worst.&rdquo;" data-no="&laquo;Andel gjentatte samtaler ved siden av rene antall. Uten den ville det travleste markedet alltid sett verst ut.&raquo;">&ldquo;Repeat call rate next to raw counts. Without it, the busiest market would always look worst.&rdquo;</p>
+        <cite data-en="From my project requirements document" data-no="Fra prosjektkravene mine">From my project requirements document</cite>
+      </blockquote>
+      <div class="fb-compare">
+        <div>
+          <span class="k" data-en="Counting calls" data-no="Telle samtaler">Counting calls</span>
+          <dl>
+            <dt data-en="Market 1" data-no="Marked 1">Market 1</dt><dd>12,647</dd>
+            <dt data-en="Market 3" data-no="Marked 3">Market 3</dt><dd>6,806</dd>
+            <dt data-en="Market 2" data-no="Marked 2">Market 2</dt><dd>787</dd>
+          </dl>
+        </div>
+        <div class="lead">
+          <span class="k" data-en="Per 100 first calls" data-no="Per 100 første samtaler">Per 100 first calls</span>
+          <dl>
+            <dt data-en="Market 3" data-no="Marked 3">Market 3</dt><dd>45</dd>
+            <dt data-en="Market 1" data-no="Marked 1">Market 1</dt><dd>28</dd>
+            <dt data-en="Market 2" data-no="Marked 2">Market 2</dt><dd>18</dd>
+          </dl>
+        </div>
+      </div>
+      <figure class="fb-fig">
+        <img src="assets/case/fb/chart-markets.jpg" width="1324" height="377" loading="lazy" alt="Two bar charts side by side. Repeat calls: Market 1 12,647, Market 3 6,806, Market 2 787. Per 100 first calls: Market 3 45, Market 1 28, Market 2 18." data-en-alt="Two bar charts side by side. Repeat calls: Market 1 12,647, Market 3 6,806, Market 2 787. Per 100 first calls: Market 3 45, Market 1 28, Market 2 18." data-no-alt="To stolpediagrammer side om side. Gjentatte samtaler: Marked 1 12 647, Marked 3 6 806, Marked 2 787. Per 100 første samtaler: Marked 3 45, Marked 1 28, Marked 2 18." />
+        <figcaption data-en="The same two numbers sit side by side for every market and every problem type." data-no="De samme to tallene står side om side for hvert marked og hver problemtype.">The same two numbers sit side by side for every market and every problem type.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 05 -->
+    <section id="access" class="sf-section">
+      <span class="case-eyebrow" data-en="05 · For everyone" data-no="05 · For alle">05 · For everyone</span>
+      <h2 data-en="Accessibility was in the brief, so it was in the first sketch." data-no="Tilgjengelighet var med i oppdraget, så det var med i den første skissen.">Accessibility was in the brief, so it was in the first sketch.</h2>
+      <p data-en="The lead BI analyst asked for large print and text-to-speech alternatives. I turned that into five things the dashboard does:"
+         data-no="Den ledende BI-analytikeren ba om stor skrift og alternativer for opplesning. Jeg gjorde det om til fem ting dashbordet gjør:">The lead BI analyst asked for large print and text-to-speech alternatives. I turned that into five things the dashboard does:</p>
+      <ul class="fb-a11y">
+        <li data-en="Every chart has a short summary in plain words right next to it." data-no="Hver graf har en kort oppsummering med vanlige ord rett ved siden av.">Every chart has a short summary in plain words right next to it.</li>
+        <li data-en="Values are printed on the charts, so nothing depends on hovering." data-no="Verdiene står på grafene, så ingenting krever at du holder musen over.">Values are printed on the charts, so nothing depends on hovering.</li>
+        <li data-en="Problem types have names, like &ldquo;Scheduling&rdquo;, instead of codes like type_3." data-no="Problemtypene har navn, som &laquo;Planlegging&raquo;, i stedet for koder som type_3.">Problem types have names, like &ldquo;Scheduling&rdquo;, instead of codes like type_3.</li>
+        <li data-en="Screen readers get a label for every chart and a full data table." data-no="Skjermlesere får en beskrivelse av hver graf og en full datatabell.">Screen readers get a label for every chart and a full data table.</li>
+        <li data-en="It works with a keyboard and at large zoom, and the highlight never relies on colour alone." data-no="Det fungerer med tastatur og stor zoom, og uthevingen bruker aldri bare farge.">It works with a keyboard and at large zoom, and the highlight never relies on colour alone.</li>
+      </ul>
+    </section>
+
+    <!-- 06 -->
+    <section id="findings" class="sf-section">
+      <span class="case-eyebrow" data-en="06 · What it showed" data-no="06 · Hva det viste">06 · What it showed</span>
+      <h2 data-en="One square needed attention first: account management in Market 3." data-no="Én rute trengte oppmerksomhet først: kontoadministrasjon i Marked 3.">One square needed attention first: account management in Market 3.</h2>
+      <div class="fb-cells">
+        <div><span class="num">31</span><p data-en="Repeat calls for every 100 first calls, January to March 2022." data-no="Gjentatte samtaler for hver 100 første samtaler, januar til mars 2022.">Repeat calls for every 100 first calls, January to March 2022.</p></div>
+        <div><span class="num">28%</span><p data-en="Of all repeat calls came the very next day." data-no="Av alle gjentatte samtaler kom allerede dagen etter.">Of all repeat calls came the very next day.</p></div>
+        <div><span class="num">197</span><p data-en="Repeat calls per 100 first calls for account management in Market 3. Many customers called back more than once." data-no="Gjentatte samtaler per 100 første samtaler for kontoadministrasjon i Marked 3. Mange kunder ringte tilbake mer enn én gang.">Repeat calls per 100 first calls for account management in Market 3. Many customers called back more than once.</p></div>
+      </div>
+      <figure class="fb-fig">
+        <img src="assets/case/fb/chart-heat.jpg" width="1324" height="629" loading="lazy" alt="A grid of repeat calls per 100 first calls by problem type and market. Account management in Market 3 stands out at 197, marked with a thick border; most other squares are between 15 and 76." data-en-alt="A grid of repeat calls per 100 first calls by problem type and market. Account management in Market 3 stands out at 197, marked with a thick border; most other squares are between 15 and 76." data-no-alt="Et rutenett med gjentatte samtaler per 100 første samtaler etter problemtype og marked. Kontoadministrasjon i Marked 3 skiller seg ut med 197 og har en tykk ramme; de fleste andre rutene ligger mellom 15 og 76." />
+        <figcaption data-en="The hotspot grid. The biggest problem gets a thick border, not just a darker colour." data-no="Rutenettet over problemområder. Det største problemet får en tykk ramme, ikke bare en mørkere farge.">The hotspot grid. The biggest problem gets a thick border, not just a darker colour.</figcaption>
+      </figure>
+      <a class="fb-open" href="fiber-dashboard.html"><span data-en="Open the dashboard and scroll" data-no="Åpne dashbordet og scroll">Open the dashboard and scroll</span> <span aria-hidden="true">→</span></a>
+    </section>
+
+    <!-- 07 -->
+    <section id="next" class="sf-section">
+      <span class="case-eyebrow" data-en="07 · Looking back" data-no="07 · Tilbakeblikk">07 · Looking back</span>
+      <h2 data-en="What I&rsquo;d do next with a real team." data-no="Hva jeg ville gjort videre med et ekte team.">What I&rsquo;d do next with a real team.</h2>
+      <ul class="fb-next">
+        <li><b data-en="Check the names with the stakeholders" data-no="Sjekke navnene med interessentene">Check the names with the stakeholders</b><span data-en="The data only had codes like type_1. The names come from an assumption in the brief, so I&rsquo;d confirm them first." data-no="Dataene hadde bare koder som type_1. Navnene bygger på en antakelse i oppdraget, så jeg ville bekreftet dem først.">The data only had codes like type_1. The names come from an assumption in the brief, so I&rsquo;d confirm them first.</span></li>
+        <li><b data-en="Test it with the people who use it" data-no="Teste det med dem som bruker det">Test it with the people who use it</b><span data-en="Sit with a customer service leader, and with someone who uses a screen reader, while they look for the three answers." data-no="Sitte med en kundeserviceleder, og med en som bruker skjermleser, mens de leter etter de tre svarene.">Sit with a customer service leader, and with someone who uses a screen reader, while they look for the three answers.</span></li>
+        <li><b data-en="Ask why account management in Market 3 comes back" data-no="Spørre hvorfor kontoadministrasjon i Marked 3 ringer igjen">Ask why account management in Market 3 comes back</b><span data-en="The dashboard shows where to look. Listening to a few of those calls would show why." data-no="Dashbordet viser hvor man skal se. Å lytte til noen av de samtalene ville vist hvorfor.">The dashboard shows where to look. Listening to a few of those calls would show why.</span></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <div class="case-end">
+    <h2 data-en="Next: Financial reporting" data-no="Neste: Finansiell rapportering">Next: Financial reporting</h2>
+    <a href="financial-reporting.html" data-en="Read the case →" data-no="Les caset →">Read the case →</a>
+  </div>
+
+  <aside class="hi-strip" aria-label="Contact" data-en-aria="Contact" data-no-aria="Kontakt">
+    <img src="assets/icons/favicon.svg" alt="" width="44" height="44" />
+    <p data-en-html="<b>Liked this one?</b> Say hi. I&rsquo;d love to hear what you&rsquo;re building." data-no-html="<b>Likte du denne?</b> Si hei. Jeg vil gjerne høre hva du bygger."><b>Liked this one?</b> Say hi. I&rsquo;d love to hear what you&rsquo;re building.</p>
+    <a class="hi-btn hi-primary" href="mailto:nikitakesha42@gmail.com"><span data-en="Email me" data-no="Send e-post">Email me</span> <span aria-hidden="true">↗</span></a>
+    <button type="button" class="hi-btn hi-copy" data-copy="nikitakesha42@gmail.com" data-label-en="Copy email" data-label-no="Kopier e-post" aria-label="Copy email address" data-en-aria="Copy email address" data-no-aria="Kopier e-postadressen"><svg class="hi-ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><span class="hi-copy-label" data-en="Copy email" data-no="Kopier e-post">Copy email</span></button>
+    <a class="hi-btn" href="https://www.linkedin.com/in/nikitina-anastasia/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+    <span class="hi-live" aria-live="polite"></span>
+  </aside>
+
+  <script src="i18n.js?v=2"></script>
+  <script src="hi.js" defer></script>
+</body>
+</html>
