@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a1f4a" />
+  <title>Dashboard: where Google Fiber customers call twice · Anastasiia Nikitina</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <meta name="description" content="Interactive dashboard for the Google Business Intelligence certificate final project: repeat calls to Google Fiber customer service by date, market and problem type. Fictional, anonymized data." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <style>
+    :root {
+      --color-fg: #0a0a0a; --color-fg-muted: #636973; --color-bg: #ffffff; --color-panel: #f7f7f9; --color-border-line: #d1d5db; --color-bad: #9f1d14;
+      --font-anthropic-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      --font-anthropic-serif: "Instrument Serif", Georgia, serif;
+      --cds-font-size-caption: 13px; --cds-font-size-body: 15px; --cds-font-weight-medium: 600;
+      --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 16px; --cds-gap-lg: 24px; --cds-gap-xl: 48px;
+      --cds-pad-xs: 6px; --cds-pad-sm: 10px; --cds-pad-md: 16px; --cds-pad-lg: 24px;
+      --cds-radius: 12px; --cds-text-secondary: #636973;
+      --cds-chart-muted: #c3c8d2; --cds-chart-grid: #eceef2; --cds-chart-axis: #b8bdc6;
+      --cds-surface-popover: #ffffff; --cds-border: #d1d5db; --cds-shadow-popover: 0 10px 28px rgba(10, 31, 74, .14);
+      --cds-dur-slow: 400ms; --cds-ease-out: cubic-bezier(.2, .7, .2, 1);
+    }
+    html, body { margin: 0; background: var(--color-bg); }
+    body { padding: 40px clamp(16px, 4vw, 56px) 64px; }
+    .fs-wrap { max-width: 1160px; margin: 0 auto; }
+    .fs-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; font-family: var(--font-anthropic-sans); font-size: 15px; }
+    .fs-top a, .fs-back { color: var(--color-fg); }
+    .dash-skeleton { color: transparent !important; background: var(--color-panel); border-radius: 4px; }
+    .fs-step h2, .fs-title, .fs-foot h2 { letter-spacing: -0.01em; }
+    @media (max-width: 760px) { .fs-sticky { top: 0 !important; } }
+  </style>
+</head>
+<body>
+<div class="fs-wrap">
+<nav class="fs-top" aria-label="Site"><a href="fiber-repeat-calls.html">&larr; Back to the case</a><a href="index.html">Anastasiia Nikitina</a></nav>
+<style>
+.fs { container: fs / inline-size; font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.fs-head { max-width: 46rem; margin-bottom: var(--cds-gap-xl); }
+.fs-kicker { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0 0 var(--cds-gap-sm); text-transform: uppercase; letter-spacing: .06em; }
+.fs-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(1.9rem, 4.2vw, 2.8rem); line-height: 1.1; margin: 0 0 var(--cds-gap-md); }
+.fs-lede { font-size: 1.2rem; line-height: 1.5; margin: 0 0 var(--cds-gap-sm); }
+.fs-meta { color: var(--color-fg-muted); font-size: var(--cds-font-size-body); margin: 0; }
+.fs-story { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--cds-gap-xl); align-items: start; }
+.fs-sticky { position: sticky; top: var(--cds-gap-lg); }
+.fs-chartcard { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+.fs-chartlabel { font-size: var(--cds-font-size-caption); color: var(--cds-text-secondary, var(--color-fg-muted)); margin: 0 0 var(--cds-gap-sm); min-height: 1.2em; }
+.fs-chart { position: relative; min-height: 320px; }
+.fs-step { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; padding: var(--cds-pad-lg) 0; }
+.fs-step-inner { opacity: .45; }
+.fs-step.is-active .fs-step-inner { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) { .fs-step-inner { transition: opacity var(--cds-dur-slow) var(--cds-ease-out); } }
+.fs-num { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-xs); font-variant-numeric: tabular-nums; }
+.fs-step h2 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 1.6rem; line-height: 1.2; margin: 0 0 var(--cds-gap-md); }
+.fs-step p { font-size: 1.1rem; line-height: 1.6; margin: 0 0 var(--cds-gap-md); }
+.fs b, .fs-strong { font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+.fs-note { font-size: var(--cds-font-size-body) !important; color: var(--color-fg-muted); }
+.fs-print-chart { display: none; position: relative; }
+.fs-seg { display: inline-flex; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); overflow: hidden; }
+.fs-seg-btn { font: inherit; font-size: var(--cds-font-size-body); background: var(--color-bg); color: var(--color-fg); border: 0; padding: var(--cds-pad-xs) var(--cds-pad-md); cursor: pointer; min-height: 40px; }
+.fs-seg-btn + .fs-seg-btn { border-left: 1px solid var(--color-border-line); }
+.fs-seg-btn[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg); }
+.fs-seg-btn:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.fs-foot { max-width: 46rem; margin-top: var(--cds-gap-xl); border-top: 1px solid var(--color-border-line); padding-top: var(--cds-pad-lg); }
+.fs-foot h2 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 1.5rem; margin: 0 0 var(--cds-gap-md); }
+.fs-foot p, .fs-foot li { font-size: 1.05rem; line-height: 1.6; }
+.fs-foot details { margin-top: var(--cds-gap-md); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); }
+.fs-foot summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+.fs-tablewrap { overflow-x: auto; margin-top: var(--cds-gap-md); }
+.fs-table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: var(--cds-font-size-body); }
+.fs-table th, .fs-table td { text-align: left; padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); }
+.fs-table th.n, .fs-table td.n { text-align: right; }
+.fs-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); line-height: 1.4; white-space: nowrap; z-index: 2; }
+.fs-tip b { display: block; }
+.fs-chart svg text, .fs-print-chart svg text { font-family: var(--font-anthropic-sans); }
+.fs-axis text { fill: var(--cds-text-secondary); font-size: 12px; }
+.fs-axis path, .fs-axis line { stroke: var(--cds-chart-axis); }
+.fs-grid line { stroke: var(--cds-chart-grid); }
+.fs-grid path { display: none; }
+.fs-lbl { fill: var(--color-fg); font-size: 13px; }
+.fs-val { fill: var(--color-fg); font-size: 13px; font-variant-numeric: tabular-nums; }
+.fs-sub { fill: var(--cds-text-secondary); font-size: 12px; }
+.fs-err { color: var(--color-bad); }
+@container fs (max-width: 760px) {
+  .fs-story { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .fs-sticky { top: 0; z-index: 1; background: var(--color-bg); padding-bottom: var(--cds-pad-sm); }
+  .fs-chart { min-height: 260px; }
+  .fs-step { min-height: 70vh; justify-content: flex-start; }
+  .fs-step-inner { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+  .fs-steps { order: 2; }
+  .fs-sticky { order: 1; }
+}
+@media print {
+  .fs-sticky { display: none; }
+  .fs-story { display: block; }
+  .fs-step { min-height: 0; break-before: page; display: block; }
+  .fs-step-inner { opacity: 1 !important; background: none; border: 0; padding: 0; }
+  .fs-print-chart { display: block; margin-top: var(--cds-gap-md); }
+  .fs-seg { display: none; }
+  .fs-foot { break-before: page; }
+  .fs-foot details > *:not(summary) { display: block; }
+}
+</style>
+
+<div class="fs" data-read lang="en">
+  <header class="fs-head" id="intro">
+    <p class="fs-kicker">Google Business Intelligence certificate · final project</p>
+    <h1 class="fs-title">Where Google Fiber customers call twice</h1>
+    <p class="fs-lede">From <span class="dash-skeleton" data-draw="s-from" data-source="summary" data-field="date_from" data-row="0">—</span> to <span class="dash-skeleton" data-draw="s-to" data-source="summary" data-field="date_to" data-row="0">—</span>, every 100 first calls to customer service were followed by <b class="dash-skeleton" data-draw="s-per100" data-source="summary" data-field="per_100" data-row="0">—</b> repeat calls within a week. The biggest hotspot: <span class="dash-skeleton" data-draw="s-cell-type" data-source="summary" data-field="top_cell_type" data-row="0">—</span> in <span class="dash-skeleton" data-draw="s-cell-market" data-source="summary" data-field="top_cell_market" data-row="0">—</span>.</p>
+    <p class="fs-meta">Analysis, dashboard design and build: Anastasiia Nikitina. Fictional, anonymized call center data from three market cities. Scroll to read the story. <a class="fs-back" href="fiber-repeat-calls.html">Read how I built it &rarr;</a></p>
+  </header>
+
+  <div class="fs-story">
+    <div class="fs-steps">
+
+      <section class="fs-step" id="how-often" data-step="1"><div class="fs-step-inner">
+        <p class="fs-num">1 of 6</p>
+        <h2>How often do customers call again?</h2>
+        <p>After a customer's first call, we count every call they make in the next seven days. Across all three markets, <b class="dash-skeleton" data-draw="s-first" data-source="summary" data-field="first_contacts" data-row="0">—</b> first calls led to <b class="dash-skeleton" data-draw="s-repeat" data-source="summary" data-field="repeat_calls" data-row="0">—</b> more calls.</p>
+        <p>That is <b class="dash-skeleton" data-draw="s-per100b" data-source="summary" data-field="per_100" data-row="0">—</b> repeat calls for every 100 first calls. Each one is a problem that was not solved the first time.</p>
+        <div class="fs-print-chart" data-draw="chart" data-step="1" data-source="summary" aria-hidden="false"></div>
+      </div></section>
+
+      <section class="fs-step" id="how-fast" data-step="2"><div class="fs-step-inner">
+        <p class="fs-num">2 of 6</p>
+        <h2>When do they call back?</h2>
+        <p><b class="dash-skeleton" data-draw="s-day1share" data-source="summary" data-field="day1_share" data-row="0">—</b> of all repeat calls came the very next day.</p>
+        <p>Each bar is one day after the first call. A fast call back usually means the customer left the first call without an answer.</p>
+        <div class="fs-print-chart" data-draw="chart" data-step="2" data-source="by_day"></div>
+      </div></section>
+
+      <section class="fs-step" id="problems" data-step="3"><div class="fs-step-inner">
+        <p class="fs-num">3 of 6</p>
+        <h2>Which problems bring people back?</h2>
+        <p>Counting calls, <span class="fs-strong dash-skeleton" data-draw="s-type-count" data-source="summary" data-field="top_type_count" data-row="0">—</span> has the most repeat calls: <b class="dash-skeleton" data-draw="s-type-count-n" data-source="summary" data-field="top_type_count_calls" data-row="0">—</b>.</p>
+        <p>But counts favour the busiest problems. So the dashboard also shows repeat calls per 100 first calls. Measured that way, <span class="fs-strong dash-skeleton" data-draw="s-type-rate" data-source="summary" data-field="top_type_rate" data-row="0">—</span> comes back most: <b class="dash-skeleton" data-draw="s-type-rate-n" data-source="summary" data-field="top_type_rate_per_100" data-row="0">—</b> per 100.</p>
+        <div class="fs-print-chart" data-draw="chart" data-step="3" data-source="by_type"></div>
+      </div></section>
+
+      <section class="fs-step" id="markets" data-step="4"><div class="fs-step-inner">
+        <p class="fs-num">4 of 6</p>
+        <h2>Which market gets the most repeat calls?</h2>
+        <p>Counting calls, <span class="fs-strong dash-skeleton" data-draw="s-mkt-count" data-source="summary" data-field="top_market_count" data-row="0">—</span> has the most: <b class="dash-skeleton" data-draw="s-mkt-count-n" data-source="summary" data-field="top_market_count_calls" data-row="0">—</b>. Per 100 first calls, <span class="fs-strong dash-skeleton" data-draw="s-mkt-rate" data-source="summary" data-field="top_market_rate" data-row="0">—</span> leads with <b class="dash-skeleton" data-draw="s-mkt-rate-n" data-source="summary" data-field="top_market_rate_per_100" data-row="0">—</b>.</p>
+        <p>This is why the two numbers sit side by side. With counts alone, the busiest market would always look worst.</p>
+        <div class="fs-print-chart" data-draw="chart" data-step="4" data-source="by_market"></div>
+      </div></section>
+
+      <section class="fs-step" id="hotspot" data-step="5"><div class="fs-step-inner">
+        <p class="fs-num">5 of 6</p>
+        <h2>Where should the team look first?</h2>
+        <p>Put market and problem together and one square stands out: <span class="fs-strong dash-skeleton" data-draw="s-cell-type2" data-source="summary" data-field="top_cell_type" data-row="0">—</span> in <span class="fs-strong dash-skeleton" data-draw="s-cell-market2" data-source="summary" data-field="top_cell_market" data-row="0">—</span>, with <b class="dash-skeleton" data-draw="s-cell-n" data-source="summary" data-field="top_cell_per_100" data-row="0">—</b> repeat calls per 100 first calls.</p>
+        <p class="fs-note">A number above 100 means many customers called back more than once in the same week.</p>
+        <div class="fs-print-chart" data-draw="chart" data-step="5" data-source="by_market_type"></div>
+      </div></section>
+
+      <section class="fs-step" id="over-time" data-step="6"><div class="fs-step-inner">
+        <p class="fs-num">6 of 6</p>
+        <h2>Is it getting better?</h2>
+        <p>Repeat calls per 100 first calls over time. In <span class="dash-skeleton" data-draw="s-m-first" data-source="summary" data-field="first_month" data-row="0">—</span> it was <b class="dash-skeleton" data-draw="s-m-first-n" data-source="summary" data-field="first_month_per_100" data-row="0">—</b>. In <span class="dash-skeleton" data-draw="s-m-last" data-source="summary" data-field="last_month" data-row="0">—</span> it was <b class="dash-skeleton" data-draw="s-m-last-n" data-source="summary" data-field="last_month_per_100" data-row="0">—</b>.</p>
+        <div class="fs-seg" role="group" aria-label="Show the trend by">
+          <button type="button" class="fs-seg-btn" data-gran="week" aria-pressed="true">Week</button>
+          <button type="button" class="fs-seg-btn" data-gran="month" aria-pressed="false">Month</button>
+        </div>
+        <div class="fs-print-chart" data-draw="chart" data-step="6" data-source="by_week"></div>
+      </div></section>
+
+    </div>
+
+    <div class="fs-sticky">
+      <div class="fs-chartcard" id="story-chart">
+        <p class="fs-chartlabel" data-draw="chart-label">—</p>
+        <div class="fs-chart" data-draw="chart" data-step="live" data-source="summary by_day by_type by_market by_market_type by_week by_month"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="fs-foot" id="about">
+    <h2>About this project</h2>
+    <p>This is my final project for the Google Business Intelligence certificate (Coursera, 2026). The brief: give Google Fiber's customer service leaders one place to see repeat calls by date, market and problem type, so they can improve how often problems are solved on the first call.</p>
+    <p>I wrote the stakeholder, project and strategy documents, joined the three market tables in BigQuery with SQL, and designed and built this page.</p>
+    <p>Accessibility was part of the brief, so the page:</p>
+    <ul>
+      <li>says what each chart shows in plain words, next to the chart</li>
+      <li>prints the values on the charts, so nothing depends on hovering or on colour alone</li>
+      <li>names problem types instead of codes like “type_3”</li>
+      <li>gives screen readers a label for every chart and a full table below</li>
+      <li>works with a keyboard and at large zoom</li>
+    </ul>
+    <details id="how-numbers-work">
+      <summary>How the numbers work</summary>
+      <p><strong>First calls</strong> are calls on the first contact date. <strong>Repeat calls</strong> are all calls from the same customers 1 to 7 days later, counted on the first contact date. <strong>Per 100 first calls</strong> is repeat calls divided by first calls, times 100.</p>
+      <p>Calls after day 7 are not in the data, so repeat calls may be a little undercounted. An empty or &ldquo;null&rdquo; cell in the data counts as zero calls. Market cities stay masked as Market 1, 2 and 3. Problem type names follow the brief's assumed mapping: type 1 account management, type 2 technician troubleshooting, type 3 scheduling, type 4 construction, type 5 internet and wifi.</p>
+    </details>
+    <details id="all-numbers">
+      <summary>All numbers as a table (market and problem type)</summary>
+      <div class="fs-tablewrap">
+        <table class="fs-table" data-source="by_market_type" data-row-key="key">
+          <thead><tr>
+            <th scope="col" data-field="market_label">Market</th>
+            <th scope="col" data-field="type_label">Problem type</th>
+            <th scope="col" class="n" data-field="first_contacts">First calls</th>
+            <th scope="col" class="n" data-field="repeat_calls">Repeat calls</th>
+            <th scope="col" class="n" data-field="per_100">Per 100 first calls</th>
+          </tr></thead>
+          <tbody data-draw="table"></tbody>
+        </table>
+      </div>
+    </details>
+  </footer>
+</div>
+
+</div>
+
+<script>
+// A tiny stand-in for the dashboard runtime: loads the CSV, runs the calculations, draws.
+(function () {
+  const calcs = {}, order = [], draws = {}, cache = {};
+  let status = 'loading';
+  const run = (name) => document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => { try { draws[name](el); } catch (e) { console.error(name, e); } });
+  window.dash = {
+    colors: ['#3949ab'],
+    calc(id, o) { calcs[id] = o; order.push(id); },
+    data(id) { return status === 'ok' ? { status, data: cache[id] } : { status, data: [] }; },
+    draw(name, fn) { if (typeof fn === 'function') { draws[name] = fn; if (status !== 'loading') run(name); } else if (draws[name]) run(name); },
+    _start() {
+      Object.keys(draws).forEach(run);
+      d3.csv('assets/case/fb/google_fiber_calls_q1_2022.csv').then((rows) => {
+        cache.calls = rows;
+        order.forEach((id) => { cache[id] = calcs[id].fn(...calcs[id].inputs.map((i) => cache[i])); });
+        status = 'ok';
+        Object.keys(draws).forEach(run);
+      }).catch((e) => { console.error(e); status = 'error'; Object.keys(draws).forEach(run); });
+      let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => Object.keys(draws).forEach(run), 150); });
+    }
+  };
+})();
+</script>
+<script>
+(function () {
+  // Labels from the brief's assumed mapping of the masked codes.
+  window.FS = {
+    TYPES: { type_1: 'Account management', type_2: 'Technician troubleshooting', type_3: 'Scheduling', type_4: 'Construction', type_5: 'Internet and wifi' },
+    MARKETS: { market_1: 'Market 1', market_2: 'Market 2', market_3: 'Market 3' },
+    step: 1,
+    gran: 'week'
+  };
+})();
+
+// ---------- Calcs ----------
+// A blank cell in the export means no calls that day, so it counts as 0.
+dash.calc('by_type', {
+  title: 'Repeat calls by problem type',
+  description: 'First calls, repeat calls (days 1–7) and repeat calls per 100 first calls, per problem type.',
+  inputs: ['calls'],
+  fn: (calls) => {
+    const n = (v) => (Number.isFinite(+v) && v !== '' && v != null ? +v : 0);
+    const g = new Map();
+    for (const r of calls) {
+      const k = r.new_type;
+      const o = g.get(k) || { type: k, type_label: FS.TYPES[k] || k, first_contacts: 0, repeat_calls: 0 };
+      o.first_contacts += n(r.contacts_n);
+      for (let d = 1; d <= 7; d++) o.repeat_calls += n(r['contacts_n_' + d]);
+      g.set(k, o);
+    }
+    return [...g.values()].map((o) => ({ ...o, per_100: o.first_contacts ? Math.round(100 * o.repeat_calls / o.first_contacts) : 0 }))
+      .sort((a, b) => b.repeat_calls - a.repeat_calls);
+  }
+});
+
+dash.calc('by_market', {
+  title: 'Repeat calls by market',
+  description: 'First calls, repeat calls (days 1–7) and repeat calls per 100 first calls, per market city.',
+  inputs: ['calls'],
+  fn: (calls) => {
+    const n = (v) => (Number.isFinite(+v) && v !== '' && v != null ? +v : 0);
+    const g = new Map();
+    for (const r of calls) {
+      const k = r.new_market;
+      const o = g.get(k) || { market: k, market_label: FS.MARKETS[k] || k, first_contacts: 0, repeat_calls: 0 };
+      o.first_contacts += n(r.contacts_n);
+      for (let d = 1; d <= 7; d++) o.repeat_calls += n(r['contacts_n_' + d]);
+      g.set(k, o);
+    }
+    return [...g.values()].map((o) => ({ ...o, per_100: o.first_contacts ? Math.round(100 * o.repeat_calls / o.first_contacts) : 0 }))
+      .sort((a, b) => b.repeat_calls - a.repeat_calls);
+  }
+});
+
+dash.calc('by_market_type', {
+  title: 'Repeat calls by market and problem type',
+  description: 'One row per market and problem type, with repeat calls per 100 first calls.',
+  inputs: ['calls'],
+  fn: (calls) => {
+    const n = (v) => (Number.isFinite(+v) && v !== '' && v != null ? +v : 0);
+    const g = new Map();
+    for (const r of calls) {
+      const k = r.new_market + '|' + r.new_type;
+      const o = g.get(k) || { key: k, market: r.new_market, market_label: FS.MARKETS[r.new_market] || r.new_market, type: r.new_type, type_label: FS.TYPES[r.new_type] || r.new_type, first_contacts: 0, repeat_calls: 0 };
+      o.first_contacts += n(r.contacts_n);
+      for (let d = 1; d <= 7; d++) o.repeat_calls += n(r['contacts_n_' + d]);
+      g.set(k, o);
+    }
+    return [...g.values()].map((o) => ({ ...o, per_100: o.first_contacts ? Math.round(100 * o.repeat_calls / o.first_contacts) : 0 }))
+      .sort((a, b) => d3.ascending(a.market, b.market) || d3.ascending(a.type, b.type));
+  }
+});
+
+dash.calc('by_day', {
+  title: 'Repeat calls by day after the first call',
+  description: 'Repeat calls on each of days 1–7 after the first contact, and the share of all repeat calls on each day.',
+  inputs: ['calls'],
+  fn: (calls) => {
+    const n = (v) => (Number.isFinite(+v) && v !== '' && v != null ? +v : 0);
+    const days = d3.range(1, 8).map((d) => ({ day: d, day_label: 'Day ' + d, repeat_calls: d3.sum(calls, (r) => n(r['contacts_n_' + d])) }));
+    const total = d3.sum(days, (d) => d.repeat_calls);
+    return days.map((d) => ({ ...d, share_pct: total ? Math.round(100 * d.repeat_calls / total) : 0 }));
+  }
+});
+
+dash.calc('by_week', {
+  title: 'Repeat calls per 100 first calls, by week',
+  description: 'Weeks start on Sunday and are labelled by their first date in the data.',
+  inputs: ['calls'],
+  fn: (calls) => {
+    const n = (v) => (Number.isFinite(+v) && v !== '' && v != null ? +v : 0);
+    const g = new Map();
+    for (const r of calls) {
+      const dt = new Date(r.date_created + 'T00:00:00Z');
+      const k = d3.utcSunday.floor(dt).toISOString().slice(0, 10);
+      const o = g.get(k) || { week: k, start: r.date_created, first_contacts: 0, repeat_calls: 0 };
+      if (r.date_created < o.start) o.start = r.date_created;
+      o.first_contacts += n(r.contacts_n);
+      for (let d = 1; d <= 7; d++) o.repeat_calls += n(r['contacts_n_' + d]);
+      g.set(k, o);
+    }
+    return [...g.values()].sort((a, b) => d3.ascending(a.week, b.week))
+      .map((o) => ({ period: o.start, first_contacts: o.first_contacts, repeat_calls: o.repeat_calls, per_100: o.first_contacts ? Math.round(100 * o.repeat_calls / o.first_contacts) : 0 }));
+  }
+});
+
+dash.calc('by_month', {
+  title: 'Repeat calls per 100 first calls, by month',
+  description: 'Grouped by the month of the first contact date.',
+  inputs: ['calls'],
+  fn: (calls) => {
+    const n = (v) => (Number.isFinite(+v) && v !== '' && v != null ? +v : 0);
+    const g = new Map();
+    for (const r of calls) {
+      const k = r.date_created.slice(0, 7);
+      const o = g.get(k) || { period: k + '-01', first_contacts: 0, repeat_calls: 0 };
+      o.first_contacts += n(r.contacts_n);
+      for (let d = 1; d <= 7; d++) o.repeat_calls += n(r['contacts_n_' + d]);
+      g.set(k, o);
+    }
+    return [...g.values()].sort((a, b) => d3.ascending(a.period, b.period))
+      .map((o) => ({ ...o, per_100: o.first_contacts ? Math.round(100 * o.repeat_calls / o.first_contacts) : 0 }));
+  }
+});
+
+dash.calc('summary', {
+  title: 'Key figures',
+  description: 'Totals, leaders and date range used in the story text.',
+  inputs: ['calls', 'by_day', 'by_type', 'by_market', 'by_market_type', 'by_month'],
+  fn: (calls, byDay, byType, byMarket, byMarketType, byMonth) => {
+    const n = (v) => (Number.isFinite(+v) && v !== '' && v != null ? +v : 0);
+    const fmtDate = d3.utcFormat('%-d %B %Y');
+    const fmtMonth = d3.utcFormat('%B');
+    const first = d3.sum(calls, (r) => n(r.contacts_n));
+    const repeat = d3.sum(byDay, (d) => d.repeat_calls);
+    const dates = calls.map((r) => r.date_created).sort();
+    const tc = d3.greatest(byType, (d) => d.repeat_calls) || {};
+    const tr = d3.greatest(byType, (d) => d.per_100) || {};
+    const mc = d3.greatest(byMarket, (d) => d.repeat_calls) || {};
+    const mr = d3.greatest(byMarket, (d) => d.per_100) || {};
+    const cell = d3.greatest(byMarketType, (d) => d.per_100) || {};
+    const d1 = byDay.find((d) => d.day === 1) || {};
+    const m0 = byMonth[0] || {};
+    const m1 = byMonth[byMonth.length - 1] || {};
+    return [{
+      first_contacts: first,
+      repeat_calls: repeat,
+      per_100: first ? Math.round(100 * repeat / first) : 0,
+      day1_share: (d1.share_pct ?? 0) + '%',
+      date_from: dates.length ? fmtDate(new Date(dates[0] + 'T00:00:00Z')) : '',
+      date_to: dates.length ? fmtDate(new Date(dates[dates.length - 1] + 'T00:00:00Z')) : '',
+      top_type_count: tc.type_label, top_type_count_calls: tc.repeat_calls,
+      top_type_rate: tr.type_label, top_type_rate_per_100: tr.per_100,
+      top_market_count: mc.market_label, top_market_count_calls: mc.repeat_calls,
+      top_market_rate: mr.market_label, top_market_rate_per_100: mr.per_100,
+      top_cell_type: cell.type_label, top_cell_market: cell.market_label, top_cell_per_100: cell.per_100,
+      first_month: m0.period ? fmtMonth(new Date(m0.period + 'T00:00:00Z')) : '', first_month_per_100: m0.per_100,
+      last_month: m1.period ? fmtMonth(new Date(m1.period + 'T00:00:00Z')) : '', last_month_per_100: m1.per_100
+    }];
+  }
+});
+
+// ---------- Words drawn from data ----------
+(function () {
+  const fmt = d3.format(',');
+  const words = {
+    's-from': 'date_from', 's-to': 'date_to', 's-per100': 'per_100', 's-per100b': 'per_100',
+    's-cell-type': 'top_cell_type', 's-cell-market': 'top_cell_market', 's-cell-type2': 'top_cell_type', 's-cell-market2': 'top_cell_market', 's-cell-n': 'top_cell_per_100',
+    's-first': 'first_contacts', 's-repeat': 'repeat_calls', 's-day1share': 'day1_share',
+    's-type-count': 'top_type_count', 's-type-count-n': 'top_type_count_calls', 's-type-rate': 'top_type_rate', 's-type-rate-n': 'top_type_rate_per_100',
+    's-mkt-count': 'top_market_count', 's-mkt-count-n': 'top_market_count_calls', 's-mkt-rate': 'top_market_rate', 's-mkt-rate-n': 'top_market_rate_per_100',
+    's-m-first': 'first_month', 's-m-first-n': 'first_month_per_100', 's-m-last': 'last_month', 's-m-last-n': 'last_month_per_100'
+  };
+  Object.entries(words).forEach(([name, field]) => {
+    dash.draw(name, (el) => {
+      const s = dash.data('summary');
+      if (s.status !== 'loading') el.classList.remove('dash-skeleton');
+      if (s.status !== 'ok' || !s.data || !s.data[0]) { el.textContent = '—'; return; }
+      const v = s.data[0][field];
+      el.textContent = v == null ? '—' : (typeof v === 'number' ? fmt(v) : v);
+    });
+  });
+})();
+
+// ---------- Charts ----------
+(function () {
+  const fmt = d3.format(',');
+  const reduced = () => !window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  const LABELS = {
+    1: 'First calls and repeat calls, all markets',
+    2: 'Repeat calls by day after the first call',
+    3: 'Repeat calls by problem type',
+    4: 'Repeat calls by market',
+    5: 'Repeat calls per 100 first calls, by market and problem type',
+    6: 'Repeat calls per 100 first calls over time'
+  };
+  const SOURCES = { 1: 'summary', 2: 'by_day', 3: 'by_type', 4: 'by_market', 5: 'by_market_type', 6: 'by_week' };
+
+  function stepOf(el) {
+    return el.dataset.step === 'live' ? (FS.step || 1) : +el.dataset.step;
+  }
+
+  function tipper(el) {
+    const tip = document.createElement('div');
+    tip.className = 'fs-tip';
+    tip.hidden = true;
+    el.appendChild(tip);
+    return {
+      show(ev, title, lines) {
+        tip.replaceChildren();
+        const b = document.createElement('b'); b.textContent = title; tip.appendChild(b);
+        lines.forEach((l) => { const s = document.createElement('div'); s.textContent = l; tip.appendChild(s); });
+        tip.hidden = false;
+        const box = el.getBoundingClientRect();
+        let x = ev.clientX - box.left + 12, y = ev.clientY - box.top + 12;
+        const tw = tip.offsetWidth, th = tip.offsetHeight;
+        if (x + tw > box.width) x = Math.max(0, ev.clientX - box.left - tw - 12);
+        if (y + th > box.height) y = Math.max(0, ev.clientY - box.top - th - 12);
+        tip.style.left = x + 'px'; tip.style.top = y + 'px';
+      },
+      hide() { tip.hidden = true; }
+    };
+  }
+
+  function textW(svg, str, cls) {
+    const t = svg.append('text').attr('class', cls).text(str);
+    const w = t.node().getComputedTextLength() || str.length * 7.5;
+    t.remove();
+    return w;
+  }
+
+  function newSvg(el, W, H, label) {
+    return d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', label).style('display', 'block').style('overflow', 'visible');
+  }
+
+  // Step 1: two bars, first calls vs repeat calls
+  function drawTotals(el, W, rows, tip) {
+    const s = rows[0];
+    const data = [
+      { label: 'First calls', v: s.first_contacts, muted: true },
+      { label: 'Repeat calls within 7 days', v: s.repeat_calls, muted: false }
+    ];
+    const H = 200;
+    const svg = newSvg(el, W, H, `${fmt(s.first_contacts)} first calls were followed by ${fmt(s.repeat_calls)} repeat calls within seven days, ${s.per_100} per 100.`);
+    const valW = textW(svg, fmt(s.first_contacts), 'fs-val') + 10;
+    const x = d3.scaleLinear().domain([0, d3.max(data, (d) => d.v)]).range([0, Math.max(40, W - valW)]);
+    const g = svg.selectAll('g.row').data(data).join('g').attr('class', 'row').attr('transform', (d, i) => `translate(0,${i * 90 + 10})`);
+    g.append('text').attr('class', 'fs-lbl').attr('y', 14).text((d) => d.label);
+    g.append('rect').attr('y', 24).attr('height', 36).attr('rx', 3).attr('width', (d) => Math.max(2, x(d.v)))
+      .style('fill', (d) => (d.muted ? 'var(--cds-chart-muted)' : dash.colors[0]))
+      .on('pointermove', (ev, d) => tip.show(ev, d.label, [fmt(d.v) + ' calls']))
+      .on('pointerleave', () => tip.hide());
+    g.append('text').attr('class', 'fs-val').attr('x', (d) => Math.max(2, x(d.v)) + 8).attr('y', 47).text((d) => fmt(d.v));
+  }
+
+  // Step 2: vertical bars by day
+  function drawDays(el, W, rows, tip) {
+    const H = 300, m = { t: 24, r: 4, b: 28, l: 4 };
+    const svg = newSvg(el, W, H, 'Repeat calls by day after the first call: ' + rows.map((d) => `${d.day_label} ${fmt(d.repeat_calls)}`).join(', ') + '.');
+    const x = d3.scaleBand().domain(rows.map((d) => d.day_label)).range([m.l, W - m.r]).padding(0.25);
+    const y = d3.scaleLinear().domain([0, d3.max(rows, (d) => d.repeat_calls) || 1]).nice().range([H - m.b, m.t]);
+    const short = x.bandwidth() < 44;
+    svg.append('g').attr('class', 'fs-axis').attr('transform', `translate(0,${H - m.b})`)
+      .call(d3.axisBottom(x).tickSize(0).tickPadding(8).tickFormat((d) => (short ? d.replace('Day ', 'D') : d)));
+    const top = d3.max(rows, (d) => d.repeat_calls);
+    svg.selectAll('rect.bar').data(rows).join('rect').attr('class', 'bar')
+      .attr('x', (d) => x(d.day_label)).attr('width', x.bandwidth()).attr('rx', 2)
+      .attr('y', (d) => y(d.repeat_calls)).attr('height', (d) => y(0) - y(d.repeat_calls))
+      .style('fill', dash.colors[0]).style('fill-opacity', (d) => (d.repeat_calls === top ? 1 : 0.55))
+      .on('pointermove', (ev, d) => tip.show(ev, d.day_label + ' after first call', [fmt(d.repeat_calls) + ' repeat calls', d.share_pct + '% of all repeat calls']))
+      .on('pointerleave', () => tip.hide());
+    svg.selectAll('text.v').data(rows).join('text').attr('class', 'fs-val').attr('text-anchor', 'middle')
+      .attr('x', (d) => x(d.day_label) + x.bandwidth() / 2).attr('y', (d) => y(d.repeat_calls) - 6)
+      .style('font-size', short ? '11px' : null)
+      .text((d) => (short ? d3.format('.2s')(d.repeat_calls) : fmt(d.repeat_calls)));
+  }
+
+  // Steps 3 & 4: two panels, count and per 100
+  function drawDual(el, W, rows, labelKey, tip, what) {
+    const narrow = W < 560;
+    const svg0 = d3.select(el).append('svg').attr('width', 0).attr('height', 0);
+    const labelW = narrow ? 0 : Math.min(W * 0.36, d3.max(rows, (d) => textW(svg0, d[labelKey], 'fs-lbl')) + 14);
+    const valW = textW(svg0, fmt(d3.max(rows, (d) => d.repeat_calls) || 0), 'fs-val') + 10;
+    svg0.remove();
+    const gap = 20;
+    const panelW = (W - labelW - gap) / 2;
+    const rowH = narrow ? 48 : 34, head = 28;
+    const H = head + rows.length * rowH + 4;
+    const cMax = d3.max(rows, (d) => d.repeat_calls), rMax = d3.max(rows, (d) => d.per_100);
+    const svg = newSvg(el, W, H, `${what}: ` + rows.map((d) => `${d[labelKey]} ${fmt(d.repeat_calls)} repeat calls, ${d.per_100} per 100 first calls`).join('; ') + '.');
+    const panels = [
+      { key: 'repeat_calls', title: 'Repeat calls', x0: labelW, max: cMax, f: fmt },
+      { key: 'per_100', title: 'Per 100 first calls', x0: labelW + panelW + gap, max: rMax, f: (v) => String(v) }
+    ];
+    panels.forEach((p) => {
+      svg.append('text').attr('class', 'fs-sub').attr('x', p.x0).attr('y', 14).text(p.title);
+      const x = d3.scaleLinear().domain([0, p.max || 1]).range([0, Math.max(20, panelW - valW)]);
+      const g = svg.selectAll(null).data(rows).join('g').attr('transform', (d, i) => `translate(${p.x0},${head + i * rowH + (narrow ? 18 : 0)})`);
+      g.append('rect').attr('height', 22).attr('rx', 2).attr('width', (d) => Math.max(2, x(d[p.key])))
+        .style('fill', dash.colors[0]).style('fill-opacity', (d) => (d[p.key] === p.max ? 1 : 0.4))
+        .on('pointermove', (ev, d) => tip.show(ev, d[labelKey], [fmt(d.first_contacts) + ' first calls', fmt(d.repeat_calls) + ' repeat calls', d.per_100 + ' per 100 first calls']))
+        .on('pointerleave', () => tip.hide());
+      g.append('text').attr('class', 'fs-val').attr('x', (d) => Math.max(2, x(d[p.key])) + 6).attr('y', 16)
+        .style('font-weight', (d) => (d[p.key] === p.max ? 600 : null)).text((d) => p.f(d[p.key]));
+    });
+    svg.selectAll('text.rl').data(rows).join('text').attr('class', 'fs-lbl rl')
+      .attr('x', 0).attr('y', (d, i) => head + i * rowH + (narrow ? 12 : 16)).text((d) => d[labelKey]);
+  }
+
+  // Step 5: heatmap, problem types x markets
+  function drawHeat(el, W, rows, tip) {
+    const types = Object.keys(FS.TYPES).filter((t) => rows.some((r) => r.type === t));
+    const markets = Object.keys(FS.MARKETS).filter((m) => rows.some((r) => r.market === m));
+    const svg0 = d3.select(el).append('svg').attr('width', 0).attr('height', 0);
+    const labelW = Math.min(W * 0.42, d3.max(types, (t) => textW(svg0, FS.TYPES[t], 'fs-lbl')) + 12);
+    svg0.remove();
+    const head = 26, cellH = 44;
+    const cw = (W - labelW) / markets.length;
+    const H = head + types.length * cellH + 4;
+    const max = d3.max(rows, (d) => d.per_100) || 1;
+    const svg = newSvg(el, W, H, 'Repeat calls per 100 first calls by problem type and market: ' + rows.map((d) => `${d.type_label} in ${d.market_label} ${d.per_100}`).join('; ') + '.');
+    svg.selectAll('text.mh').data(markets).join('text').attr('class', 'fs-sub mh').attr('text-anchor', 'middle')
+      .attr('x', (m, i) => labelW + i * cw + cw / 2).attr('y', 14).text((m) => FS.MARKETS[m]);
+    svg.selectAll('text.th').data(types).join('text').attr('class', 'fs-lbl th')
+      .attr('x', 0).attr('y', (t, i) => head + i * cellH + cellH / 2 + 5).text((t) => FS.TYPES[t]);
+    const byKey = new Map(rows.map((r) => [r.market + '|' + r.type, r]));
+    const cells = [];
+    types.forEach((t, i) => markets.forEach((m, j) => { const r = byKey.get(m + '|' + t); if (r) cells.push({ r, i, j }); }));
+    const g = svg.selectAll('g.c').data(cells).join('g').attr('class', 'c').attr('transform', (c) => `translate(${labelW + c.j * cw},${head + c.i * cellH})`);
+    g.append('rect').attr('x', 2).attr('y', 2).attr('width', cw - 4).attr('height', cellH - 4).attr('rx', 3)
+      .style('fill', dash.colors[0]).style('fill-opacity', (c) => 0.06 + 0.44 * (c.r.per_100 / max))
+      .style('stroke', (c) => (c.r.per_100 === max ? 'var(--color-fg)' : 'none')).style('stroke-width', 2)
+      .on('pointermove', (ev, c) => tip.show(ev, `${c.r.type_label}, ${c.r.market_label}`, [fmt(c.r.first_contacts) + ' first calls', fmt(c.r.repeat_calls) + ' repeat calls', c.r.per_100 + ' per 100 first calls']))
+      .on('pointerleave', () => tip.hide());
+    g.append('text').attr('class', 'fs-val').attr('text-anchor', 'middle').attr('x', cw / 2).attr('y', cellH / 2 + 5)
+      .style('font-weight', (c) => (c.r.per_100 === max ? 700 : null)).style('pointer-events', 'none').text((c) => c.r.per_100);
+  }
+
+  // Step 6: line over time
+  function drawTrend(el, W, rows, gran, tip) {
+    const H = 280, m = { t: 26, r: 18, b: 30, l: 34 };
+    const parse = (s) => new Date(s + 'T00:00:00Z');
+    const f = gran === 'month' ? d3.utcFormat('%B') : d3.utcFormat('%-d %b');
+    const svg = newSvg(el, W, H, `Repeat calls per 100 first calls by ${gran}: ` + rows.map((d) => `${f(parse(d.period))} ${d.per_100}`).join(', ') + '.');
+    const x = d3.scalePoint().domain(rows.map((d) => d.period)).range([m.l + 10, W - m.r - 10]);
+    const y = d3.scaleLinear().domain([0, (d3.max(rows, (d) => d.per_100) || 1) * 1.15]).nice().range([H - m.b, m.t]);
+    svg.append('g').attr('class', 'fs-grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat(''));
+    svg.append('g').attr('class', 'fs-axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(0).tickPadding(6)).select('.domain').remove();
+    const every = Math.max(1, Math.ceil(rows.length / Math.max(2, Math.floor((W - m.l) / 64))));
+    svg.append('g').attr('class', 'fs-axis').attr('transform', `translate(0,${H - m.b})`)
+      .call(d3.axisBottom(x).tickSize(0).tickPadding(8).tickValues(rows.filter((d, i) => i % every === 0).map((d) => d.period)).tickFormat((d) => f(parse(d))))
+      .select('.domain').remove();
+    svg.append('path').datum(rows).attr('fill', 'none').style('stroke', dash.colors[0]).attr('stroke-width', 2.5)
+      .attr('d', d3.line().x((d) => x(d.period)).y((d) => y(d.per_100)));
+    const max = d3.max(rows, (d) => d.per_100), min = d3.min(rows, (d) => d.per_100);
+    svg.selectAll('circle').data(rows).join('circle').attr('cx', (d) => x(d.period)).attr('cy', (d) => y(d.per_100)).attr('r', gran === 'month' ? 6 : 4)
+      .style('fill', dash.colors[0]).style('stroke', 'var(--color-panel)').attr('stroke-width', 2)
+      .on('pointermove', (ev, d) => tip.show(ev, (gran === 'month' ? '' : 'Week of ') + f(parse(d.period)), [d.per_100 + ' per 100 first calls', fmt(d.repeat_calls) + ' repeat calls']))
+      .on('pointerleave', () => tip.hide());
+    const show = rows.filter((d, i) => gran === 'month' || d.per_100 === max || d.per_100 === min || i === rows.length - 1);
+    svg.selectAll('text.pv').data(show).join('text').attr('class', 'fs-val pv').attr('text-anchor', 'middle')
+      .attr('x', (d) => x(d.period)).attr('y', (d) => y(d.per_100) - 10).text((d) => d.per_100);
+  }
+
+  dash.draw('chart', (el) => {
+    const step = stepOf(el);
+    const id = step === 6 && FS.gran === 'month' && el.dataset.step === 'live' ? 'by_month' : SOURCES[step];
+    const s = dash.data(id);
+    el.replaceChildren();
+    if (s.status === 'loading') { el.classList.add('dash-skeleton'); return; }
+    el.classList.remove('dash-skeleton');
+    if (s.status === 'error') { const p = document.createElement('p'); p.className = 'fs-err'; p.textContent = 'This chart could not load its data.'; el.appendChild(p); return; }
+    if (s.status !== 'ok' || !Array.isArray(s.data) || !s.data.length) { el.textContent = '—'; return; }
+    const W = el.clientWidth || el.parentElement?.clientWidth || 640;
+    const tip = tipper(el);
+    if (step === 1) drawTotals(el, W, s.data, tip);
+    else if (step === 2) drawDays(el, W, s.data, tip);
+    else if (step === 3) drawDual(el, W, s.data, 'type_label', tip, 'Repeat calls by problem type');
+    else if (step === 4) drawDual(el, W, s.data, 'market_label', tip, 'Repeat calls by market');
+    else if (step === 5) drawHeat(el, W, s.data, tip);
+    else drawTrend(el, W, s.data, el.dataset.step === 'live' ? FS.gran : 'week', tip);
+    el.appendChild(el.querySelector('.fs-tip'));
+    if (el.dataset.step === 'live' && !reduced() && FS.animate) {
+      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' });
+      FS.animate = false;
+    }
+  });
+
+  dash.draw('chart-label', (el) => {
+    const step = FS.step || 1;
+    el.textContent = LABELS[step] + (step === 6 ? (FS.gran === 'month' ? ', by month' : ', by week') : '');
+  });
+
+  dash.draw('table', (tb) => {
+    const s = dash.data('by_market_type');
+    tb.replaceChildren();
+    if (s.status !== 'ok' || !Array.isArray(s.data)) return;
+    s.data.forEach((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = r.key;
+      [['market_label', ''], ['type_label', ''], ['first_contacts', 'n'], ['repeat_calls', 'n'], ['per_100', 'n']].forEach(([k, c]) => {
+        const td = document.createElement('td');
+        if (c) td.className = c;
+        td.textContent = typeof r[k] === 'number' ? fmt(r[k]) : r[k];
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+  });
+})();
+
+// ---------- Scroll and controls (listen only) ----------
+(function () {
+  const steps = document.querySelectorAll('.fs-step');
+  const setStep = (sec) => {
+    steps.forEach((s) => s.classList.toggle('is-active', s === sec));
+    const n = +sec.dataset.step;
+    if (n && n !== FS.step) { FS.step = n; FS.animate = true; dash.draw('chart'); dash.draw('chart-label'); }
+  };
+  if (steps.length) {
+    steps[0].classList.add('is-active');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) setStep(e.target); });
+    }, { root: document, rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+    steps.forEach((s) => io.observe(s));
+  }
+  document.querySelectorAll('.fs-seg-btn').forEach((b) => {
+    b.addEventListener('click', () => {
+      FS.gran = b.dataset.gran;
+      document.querySelectorAll('.fs-seg-btn').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      const sec = b.closest('.fs-step');
+      if (sec) setStep(sec);
+      dash.draw('chart'); dash.draw('chart-label');
+    });
+  });
+  window.addEventListener('beforeprint', () => dash.draw('chart'));
+  window.addEventListener('afterprint', () => dash.draw('chart'));
+})();
+
+</script>
+<script>dash._start();</script>
+</body>
+</html>
