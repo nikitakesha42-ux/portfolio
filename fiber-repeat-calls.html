@@ -7,11 +7,28 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="format-detection" content="telephone=no" />
-  <title>Google Fiber repeat calls · Google BI certificate · Anastasiia Nikitina</title>
+  <title data-en="Google Fiber repeat calls · Google BI certificate · Anastasiia Nikitina" data-no="Gjentatte samtaler i Google Fiber · Google BI-sertifikat · Anastasiia Nikitina">Google Fiber repeat calls · Google BI certificate · Anastasiia Nikitina</title>
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/icons/favicon-180.png">
-  <meta name="description" content="Final project of the Google Business Intelligence certificate: a dashboard that shows Google Fiber's customer service leaders where customers call back, planned with stakeholder documents, a sketch, a schema and SQL in BigQuery." />
+  <meta name="description" data-en-content="Final project of the Google Business Intelligence certificate: a dashboard that shows where Google Fiber customers call back. Why I put repeat calls per 100 next to every count, and what it taught me as a designer." data-no-content="Avsluttende prosjekt i Google Business Intelligence-sertifikatet: et dashbord som viser hvor kundene til Google Fiber ringer tilbake. Hvorfor jeg satte gjentatte samtaler per 100 ved siden av hvert antall, og hva det lærte meg som designer." content="Final project of the Google Business Intelligence certificate: a dashboard that shows where Google Fiber customers call back. Why I put repeat calls per 100 next to every count, and what it taught me as a designer." />
+  <link rel="canonical" href="https://portfolioanastasiianikitina.no/fiber-repeat-calls.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Anastasiia Nikitina" />
+  <meta property="og:url" content="https://portfolioanastasiianikitina.no/fiber-repeat-calls.html" />
+  <meta property="og:title" content="Google Fiber repeat calls · Google BI certificate · Anastasiia Nikitina" />
+  <meta property="og:description" content="Final project of the Google Business Intelligence certificate: a dashboard that shows where Google Fiber customers call back. Why I put repeat calls per 100 next to every count, and what it taught me as a designer." />
+  <meta property="og:image" content="https://portfolioanastasiianikitina.no/assets/og/fiber-repeat-calls.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Repeat calls by market: counting calls points at Market 1, calls per 100 first calls points at Market 3." />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="nb_NO" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Google Fiber repeat calls · Google BI certificate · Anastasiia Nikitina" />
+  <meta name="twitter:description" content="Final project of the Google Business Intelligence certificate: a dashboard that shows where Google Fiber customers call back. Why I put repeat calls per 100 next to every count, and what it taught me as a designer." />
+  <meta name="twitter:image" content="https://portfolioanastasiianikitina.no/assets/og/fiber-repeat-calls.jpg" />
+  <meta name="twitter:image:alt" content="Repeat calls by market: counting calls points at Market 1, calls per 100 first calls points at Market 3." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
@@ -98,8 +115,15 @@
     .case .fb-next li::before { display: none; }
     .fb-next b { display: block; margin-bottom: 2px; }
 
+    .fb-value { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .case .fb-value li { margin: 0; padding: 18px 20px 20px; border-radius: 14px; background: var(--fb-bg); border: 1px solid var(--fb-line); font-size: 15px; line-height: 1.5; }
+    .case .fb-value li::before { display: none; }
+    .fb-value b { display: block; margin-bottom: 6px; font-size: 16.5px; line-height: 1.3; }
+    .fb-value a { color: var(--fb-dark); }
+    .fb-cells .k { display: block; font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: .06em; color: var(--fb); margin-bottom: 8px; }
+    .fb-close { margin-top: 28px; }
     @media (max-width: 820px) {
-      .fb-docs, .fb-questions, .fb-two, .fb-a11y { grid-template-columns: 1fr; }
+      .fb-docs, .fb-questions, .fb-two, .fb-a11y, .fb-value { grid-template-columns: 1fr; }
       .fb-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .fb-cells, .fb-compare { grid-template-columns: 1fr; }
       .fb-cells > div, .fb-compare > div + div { border-left: 0; border-top: 1px solid var(--rule); }
@@ -143,28 +167,43 @@
       <div><span class="k" data-en="When" data-no="Når">When</span><p data-en="2026, final project of the course" data-no="2026, avsluttende prosjekt i kurset">2026, final project of the course</p></div>
       <div><span class="k" data-en="Context" data-no="Kontekst">Context</span><p data-en="Google Business Intelligence certificate (Coursera)" data-no="Google Business Intelligence-sertifikat (Coursera)">Google Business Intelligence certificate (Coursera)</p></div>
       <div><span class="k" data-en="My role" data-no="Min rolle">My role</span><p data-en="BI analyst and designer, solo" data-no="BI-analytiker og designer, alene">BI analyst and designer, solo</p></div>
-      <div><span class="k" data-en="Tools" data-no="Verktøy">Tools</span><p>BigQuery, SQL, Claude Code, D3</p></div>
+      <div><span class="k" data-en="Tools" data-no="Verktøy">Tools</span><p data-en="BigQuery, SQL, D3 · Claude as AI co-pilot" data-no="BigQuery, SQL, D3 · Claude som AI-medpilot">BigQuery, SQL, D3 · Claude as AI co-pilot</p></div>
     </div>
 
     <figure class="fb-banner">
       <a href="fiber-dashboard.html"><img src="assets/case/fb/dashboard-top.jpg" width="2560" height="1640" alt="The finished dashboard: the title Where Google Fiber customers call twice, a one-sentence summary, and the first chart comparing 64,939 first calls with 20,240 repeat calls." data-en-alt="The finished dashboard: the title Where Google Fiber customers call twice, a one-sentence summary, and the first chart comparing 64,939 first calls with 20,240 repeat calls." data-no-alt="Det ferdige dashbordet: tittelen Where Google Fiber customers call twice, en oppsummering i én setning, og den første grafen som sammenligner 64 939 første samtaler med 20 240 gjentatte samtaler." /></a>
       <figcaption data-en="The finished dashboard is a scroll story: one chart stays in view and changes as you read." data-no="Det ferdige dashbordet er en scrollehistorie: én graf blir stående og endrer seg mens du leser.">The finished dashboard is a scroll story: one chart stays in view and changes as you read.</figcaption>
     </figure>
-    <a class="fb-open" href="fiber-dashboard.html"><span data-en="Open the dashboard" data-no="Åpne dashbordet">Open the dashboard</span> <span aria-hidden="true">→</span></a>
+    <a class="fb-open" href="fiber-dashboard.html"><span data-en="Open the dashboard" data-no="Åpne dashbordet (på engelsk)">Open the dashboard</span> <span aria-hidden="true">→</span></a>
 
     <nav class="case-toc-pills" aria-label="On this page" data-en-aria="On this page" data-no-aria="På denne siden">
-      <a href="#question"><span class="num">01</span> <span data-en="The question" data-no="Spørsmålet">The question</span></a>
-      <a href="#plan"><span class="num">02</span> <span data-en="Plan first" data-no="Planlegge først">Plan first</span></a>
-      <a href="#data"><span class="num">03</span> <span data-en="The data" data-no="Dataene">The data</span></a>
-      <a href="#decision"><span class="num">04</span> <span data-en="The key decision" data-no="Det viktigste valget">The key decision</span></a>
-      <a href="#access"><span class="num">05</span> <span data-en="For everyone" data-no="For alle">For everyone</span></a>
-      <a href="#findings"><span class="num">06</span> <span data-en="What it showed" data-no="Hva det viste">What it showed</span></a>
-      <a href="#next"><span class="num">07</span> <span data-en="Looking back" data-no="Tilbakeblikk">Looking back</span></a>
+      <a href="#why"><span class="num">01</span> <span data-en="Why this" data-no="Hvorfor">Why this</span></a>
+      <a href="#question"><span class="num">02</span> <span data-en="The question" data-no="Spørsmålet">The question</span></a>
+      <a href="#plan"><span class="num">03</span> <span data-en="Plan first" data-no="Planlegge først">Plan first</span></a>
+      <a href="#data"><span class="num">04</span> <span data-en="The data" data-no="Dataene">The data</span></a>
+      <a href="#decision"><span class="num">05</span> <span data-en="The key decision" data-no="Det viktigste valget">The key decision</span></a>
+      <a href="#access"><span class="num">06</span> <span data-en="For everyone" data-no="For alle">For everyone</span></a>
+      <a href="#findings"><span class="num">07</span> <span data-en="The answers" data-no="Svarene">The answers</span></a>
+      <a href="#next"><span class="num">08</span> <span data-en="Looking back" data-no="Tilbakeblikk">Looking back</span></a>
     </nav>
 
     <!-- 01 -->
+    <section id="why" class="sf-section">
+      <span class="case-eyebrow" data-en="01 · Why this" data-no="01 · Hvorfor">01 · Why this</span>
+      <h2 data-en="I design screens full of numbers, so I learned how the numbers are made." data-no="Jeg designer skjermer fulle av tall, så jeg lærte hvordan tallene blir til.">I design screens full of numbers, so I learned how the numbers are made.</h2>
+      <p data-en-html="At Optio I designed <a href=&quot;financial-reporting.html&quot;>financial reports</a> and an <a href=&quot;employee-portal.html&quot;>equity portal</a>, screens where people make decisions from numbers. A number can look clear and still lead people to the wrong conclusion. I took Google&rsquo;s Business Intelligence certificate to learn the whole path behind a chart: the question, the data, the SQL and the choice of metric. This final project is where it came together."
+         data-no-html="Hos Optio designet jeg <a href=&quot;financial-reporting.html&quot;>finansielle rapporter</a> og en <a href=&quot;employee-portal.html&quot;>aksjeportal</a>, skjermer der folk tar beslutninger ut fra tall. Et tall kan se tydelig ut og likevel føre folk til feil konklusjon. Jeg tok Googles Business Intelligence-sertifikat for å lære hele veien bak en graf: spørsmålet, dataene, SQL-en og valget av måltall. Dette avsluttende prosjektet er der alt kom sammen.">At Optio I designed <a href="financial-reporting.html">financial reports</a> and an <a href="employee-portal.html">equity portal</a>, screens where people make decisions from numbers. A number can look clear and still lead people to the wrong conclusion. I took Google&rsquo;s Business Intelligence certificate to learn the whole path behind a chart: the question, the data, the SQL and the choice of metric. This final project is where it came together.</p>
+      <h3 class="visually-hidden" data-en="What it gives me as a designer" data-no="Hva det gir meg som designer">What it gives me as a designer</h3>
+      <ul class="fb-value">
+        <li><b data-en="Metrics are design decisions" data-no="Måltall er designvalg">Metrics are design decisions</b><span data-en="Which number sits next to which decides what people believe. Here, one extra number stopped a whole market from taking the blame." data-no="Hvilket tall som står ved siden av hvilket, avgjør hva folk tror. Her stoppet ett ekstra tall at et helt marked fikk skylden.">Which number sits next to which decides what people believe. Here, one extra number stopped a whole market from taking the blame.</span></li>
+        <li><b data-en="I speak the data team&rsquo;s language" data-no="Jeg snakker datateamets språk">I speak the data team&rsquo;s language</b><span data-en="Requirements, schemas and SQL. I can ask analysts sharper questions and hand over designs they can actually build." data-no="Krav, skjemaer og SQL. Jeg kan stille analytikere skarpere spørsmål og levere design de faktisk kan bygge.">Requirements, schemas and SQL. I can ask analysts sharper questions and hand over designs they can actually build.</span></li>
+        <li><b data-en="I check the data before I trust it" data-no="Jeg sjekker dataene før jeg stoler på dem">I check the data before I trust it</b><span data-en-html="The same habit as checking research for bias. It caught something in this project too: see <a href=&quot;#next&quot;>Looking back</a>." data-no-html="Den samme vanen som når jeg sjekker research for skjevheter. Den fant noe i dette prosjektet også: se <a href=&quot;#next&quot;>Tilbakeblikk</a>.">The same habit as checking research for bias. It caught something in this project too: see <a href="#next">Looking back</a>.</span></li>
+      </ul>
+    </section>
+
+    <!-- 02 -->
     <section id="question" class="sf-section">
-      <span class="case-eyebrow" data-en="01 · The question" data-no="01 · Spørsmålet">01 · The question</span>
+      <span class="case-eyebrow" data-en="02 · The question" data-no="02 · Spørsmålet">02 · The question</span>
       <h2 data-en="Leaders couldn&rsquo;t see how often a problem needed a second call." data-no="Lederne kunne ikke se hvor ofte et problem trengte en samtale til.">Leaders couldn&rsquo;t see how often a problem needed a second call.</h2>
       <p data-en="When a customer calls back within a week, the first call usually didn&rsquo;t solve the problem. That costs call center time, and the customer is less happy. The numbers were spread over separate reports, so nobody could compare markets, problem types or weeks in one place. The brief came with three questions:"
          data-no="Når en kunde ringer tilbake innen en uke, løste den første samtalen som regel ikke problemet. Det koster tid i kundesenteret, og kunden blir mindre fornøyd. Tallene lå i ulike rapporter, så ingen kunne sammenligne markeder, problemtyper eller uker på ett sted. Oppdraget kom med tre spørsmål:">When a customer calls back within a week, the first call usually didn&rsquo;t solve the problem. That costs call center time, and the customer is less happy. The numbers were spread over separate reports, so nobody could compare markets, problem types or weeks in one place. The brief came with three questions:</p>
@@ -179,9 +218,9 @@
       </div>
     </section>
 
-    <!-- 02 -->
+    <!-- 03 -->
     <section id="plan" class="sf-section">
-      <span class="case-eyebrow" data-en="02 · Plan first" data-no="02 · Planlegge først">02 · Plan first</span>
+      <span class="case-eyebrow" data-en="03 · Plan first" data-no="03 · Planlegge først">03 · Plan first</span>
       <h2 data-en="I planned the dashboard on paper before I touched the data." data-no="Jeg planla dashbordet på papiret før jeg rørte dataene.">I planned the dashboard on paper before I touched the data.</h2>
       <p data-en="I wrote the three documents a BI team uses before a build: who needs what, what is in and out of scope, and a spec for every chart. Each one is open to read."
          data-no="Jeg skrev de tre dokumentene et BI-team bruker før de bygger: hvem som trenger hva, hva som er med og ikke, og en spesifikasjon for hver graf. Alle kan leses her.">I wrote the three documents a BI team uses before a build: who needs what, what is in and out of scope, and a spec for every chart. Each one is open to read.</p>
@@ -191,40 +230,40 @@
           <span class="num">01</span>
           <b data-en="Stakeholder requirements" data-no="Krav fra interessentene">Stakeholder requirements</b>
           <span class="d" data-en="The business problem, the three questions, and who uses the dashboard and how." data-no="Forretningsproblemet, de tre spørsmålene, og hvem som bruker dashbordet og hvordan.">The business problem, the three questions, and who uses the dashboard and how.</span>
-          <span class="go" data-en="Open PDF ↗" data-no="Åpne PDF ↗">Open PDF ↗</span>
+          <span class="go" data-en-html="Open PDF <span aria-hidden=&quot;true&quot;>↗</span><span class=&quot;visually-hidden&quot;> (opens in a new tab)</span>" data-no-html="Åpne PDF <span aria-hidden=&quot;true&quot;>↗</span><span class=&quot;visually-hidden&quot;> (åpnes i ny fane)</span>">Open PDF <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></span>
         </a>
         <a class="fb-doc" href="assets/case/fb/Google_Fiber_Project_Requirements.pdf" target="_blank" rel="noopener">
           <img src="assets/case/fb/thumb-project.jpg" width="680" height="880" loading="lazy" alt="" />
           <span class="num">02</span>
           <b data-en="Project requirements" data-no="Prosjektkrav">Project requirements</b>
           <span class="d" data-en="Purpose, scope, success criteria, assumptions, accessibility and the roll-out plan." data-no="Formål, omfang, suksesskriterier, antakelser, tilgjengelighet og plan for utrulling.">Purpose, scope, success criteria, assumptions, accessibility and the roll-out plan.</span>
-          <span class="go" data-en="Open PDF ↗" data-no="Åpne PDF ↗">Open PDF ↗</span>
+          <span class="go" data-en-html="Open PDF <span aria-hidden=&quot;true&quot;>↗</span><span class=&quot;visually-hidden&quot;> (opens in a new tab)</span>" data-no-html="Åpne PDF <span aria-hidden=&quot;true&quot;>↗</span><span class=&quot;visually-hidden&quot;> (åpnes i ny fane)</span>">Open PDF <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></span>
         </a>
         <a class="fb-doc" href="assets/case/fb/Google_Fiber_Strategy_Document.pdf" target="_blank" rel="noopener">
           <img src="assets/case/fb/thumb-strategy.jpg" width="680" height="880" loading="lazy" alt="" />
           <span class="num">03</span>
           <b data-en="Strategy document" data-no="Strategidokument">Strategy document</b>
           <span class="d" data-en="Access, filters, and every chart with its type, dimensions and metrics." data-no="Tilgang, filtre, og hver graf med type, dimensjoner og måltall.">Access, filters, and every chart with its type, dimensions and metrics.</span>
-          <span class="go" data-en="Open PDF ↗" data-no="Åpne PDF ↗">Open PDF ↗</span>
+          <span class="go" data-en-html="Open PDF <span aria-hidden=&quot;true&quot;>↗</span><span class=&quot;visually-hidden&quot;> (opens in a new tab)</span>" data-no-html="Åpne PDF <span aria-hidden=&quot;true&quot;>↗</span><span class=&quot;visually-hidden&quot;> (åpnes i ny fane)</span>">Open PDF <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></span>
         </a>
       </div>
       <p data-en="Then a quick sketch of the layout from the strategy document, so the stakeholders could react before anything was built."
          data-no="Så en rask skisse av oppsettet fra strategidokumentet, slik at interessentene kunne reagere før noe ble bygget.">Then a quick sketch of the layout from the strategy document, so the stakeholders could react before anything was built.</p>
       <figure class="fb-fig">
-        <a href="assets/case/fb/mockup-sketch.jpg" target="_blank" rel="noopener"><img src="assets/case/fb/mockup-sketch.jpg" width="2950" height="1776" loading="lazy" alt="Hand-drawn dashboard sketch: filters on the left, score cards for first calls, repeat calls and calls per 100 on top, first and repeat calls over time in the middle, repeat calls per 100 by problem type and per market below, and on the right a problem type donut, days to call back and the hotspot." data-en-alt="Hand-drawn dashboard sketch: filters on the left, score cards for first calls, repeat calls and calls per 100 on top, first and repeat calls over time in the middle, repeat calls per 100 by problem type and per market below, and on the right a problem type donut, days to call back and the hotspot." data-no-alt="Håndtegnet skisse av dashbordet: filtre til venstre, nøkkeltall for første samtaler, gjentatte samtaler og samtaler per 100 øverst, første og gjentatte samtaler over tid i midten, gjentatte samtaler per 100 etter problemtype og per marked nederst, og til høyre en smultringgraf over problemtyper, dager til kunden ringer igjen og problemområdet." /></a>
-        <figcaption data-en="Low-fidelity sketch of the layout. Tap to open full size." data-no="Enkel skisse av oppsettet. Trykk for full størrelse.">Low-fidelity sketch of the layout. Tap to open full size.</figcaption>
+        <a href="assets/case/fb/mockup-sketch.jpg" target="_blank" rel="noopener"><img src="assets/case/fb/mockup-sketch.jpg" width="2950" height="1776" loading="lazy" alt="Hand-drawn dashboard sketch: filters on the left, score cards for first calls, repeat calls and calls per 100 on top, first and repeat calls over time in the middle, repeat calls per 100 by problem type and per market below, and on the right a problem type donut, days to call back and the hotspot." data-en-alt="Hand-drawn dashboard sketch: filters on the left, score cards for first calls, repeat calls and calls per 100 on top, first and repeat calls over time in the middle, repeat calls per 100 by problem type and per market below, and on the right a problem type donut, days to call back and the hotspot." data-no-alt="Håndtegnet skisse av dashbordet: filtre til venstre, nøkkeltall for første samtaler, gjentatte samtaler og samtaler per 100 øverst, første og gjentatte samtaler over tid i midten, gjentatte samtaler per 100 etter problemtype og per marked nederst, og til høyre en smultringgraf over problemtyper, dager til kunden ringer igjen og problemområdet." /><span class="visually-hidden" data-en=" (opens in a new tab)" data-no=" (åpnes i ny fane)"> (opens in a new tab)</span></a>
+        <figcaption data-en="Low-fidelity sketch of the layout. Open the image to see it full size." data-no="Enkel skisse av oppsettet. Åpne bildet for å se det i full størrelse.">Low-fidelity sketch of the layout. Open the image to see it full size.</figcaption>
       </figure>
     </section>
 
-    <!-- 03 -->
+    <!-- 04 -->
     <section id="data" class="sf-section">
-      <span class="case-eyebrow" data-en="03 · The data" data-no="03 · Dataene">03 · The data</span>
+      <span class="case-eyebrow" data-en="04 · The data" data-no="04 · Dataene">04 · The data</span>
       <h2 data-en="Three tables, one for each city, joined into one." data-no="Tre tabeller, én for hver by, slått sammen til én.">Three tables, one for each city, joined into one.</h2>
       <p data-en="The calls came as three BigQuery tables. I joined them with one SQL query, then drew a schema so anyone on the team can see how date, market and problem type connect to the calls."
          data-no="Samtalene kom som tre tabeller i BigQuery. Jeg slo dem sammen med én SQL-spørring, og tegnet så et skjema slik at alle i teamet ser hvordan dato, marked og problemtype henger sammen med samtalene.">The calls came as three BigQuery tables. I joined them with one SQL query, then drew a schema so anyone on the team can see how date, market and problem type connect to the calls.</p>
       <div class="fb-two">
         <figure>
-          <a href="assets/case/fb/database-schema.png" target="_blank" rel="noopener"><img src="assets/case/fb/database-schema.png" width="2800" height="1720" loading="lazy" alt="Database schema: tables market_1, market_2 and market_3 join into a target table, which feeds a Repeat Call Facts table linked to Date, Market and Problem Type tables, read by the dashboard." data-en-alt="Database schema: tables market_1, market_2 and market_3 join into a target table, which feeds a Repeat Call Facts table linked to Date, Market and Problem Type tables, read by the dashboard." data-no-alt="Databaseskjema: tabellene market_1, market_2 og market_3 slås sammen til en måltabell, som fyller en faktatabell for gjentatte samtaler koblet til tabeller for dato, marked og problemtype, og som dashbordet leser." /></a>
+          <a href="assets/case/fb/database-schema.png" target="_blank" rel="noopener"><img src="assets/case/fb/database-schema.png" width="2800" height="1720" loading="lazy" alt="Database schema: tables market_1, market_2 and market_3 join into a target table, which feeds a Repeat Call Facts table linked to Date, Market and Problem Type tables, read by the dashboard." data-en-alt="Database schema: tables market_1, market_2 and market_3 join into a target table, which feeds a Repeat Call Facts table linked to Date, Market and Problem Type tables, read by the dashboard." data-no-alt="Databaseskjema: tabellene market_1, market_2 og market_3 slås sammen til en måltabell, som fyller en faktatabell for gjentatte samtaler koblet til tabeller for dato, marked og problemtype, og som dashbordet leser." /><span class="visually-hidden" data-en=" (opens in a new tab)" data-no=" (åpnes i ny fane)"> (opens in a new tab)</span></a>
           <figcaption data-en="The schema: one table of calls, with date, market and problem type around it." data-no="Skjemaet: én tabell med samtaler, med dato, marked og problemtype rundt.">The schema: one table of calls, with date, market and problem type around it.</figcaption>
         </figure>
         <figure>
@@ -249,9 +288,9 @@
       </div>
     </section>
 
-    <!-- 04 -->
+    <!-- 05 -->
     <section id="decision" class="sf-section">
-      <span class="case-eyebrow" data-en="04 · The key decision" data-no="04 · Det viktigste valget">04 · The key decision</span>
+      <span class="case-eyebrow" data-en="05 · The key decision" data-no="05 · Det viktigste valget">05 · The key decision</span>
       <h2 data-en="Counts alone would always blame the busiest market." data-no="Bare antall ville alltid lagt skylden på det travleste markedet.">Counts alone would always blame the busiest market.</h2>
       <p data-en="Market 1 takes the most calls, so it also has the most repeat calls. That tells you it is busy, not that it solves fewer problems. So next to every count I put repeat calls per 100 first calls. Then the markets can be compared fairly."
          data-no="Marked 1 tar imot flest samtaler, så det har også flest gjentatte samtaler. Det sier at markedet er travelt, ikke at det løser færre problemer. Derfor satte jeg gjentatte samtaler per 100 første samtaler ved siden av hvert antall. Da kan markedene sammenlignes rettferdig.">Market 1 takes the most calls, so it also has the most repeat calls. That tells you it is busy, not that it solves fewer problems. So next to every count I put repeat calls per 100 first calls. Then the markets can be compared fairly.</p>
@@ -283,9 +322,9 @@
       </figure>
     </section>
 
-    <!-- 05 -->
+    <!-- 06 -->
     <section id="access" class="sf-section">
-      <span class="case-eyebrow" data-en="05 · For everyone" data-no="05 · For alle">05 · For everyone</span>
+      <span class="case-eyebrow" data-en="06 · For everyone" data-no="06 · For alle">06 · For everyone</span>
       <h2 data-en="Accessibility was in the brief, so it was in the first sketch." data-no="Tilgjengelighet var med i oppdraget, så det var med i den første skissen.">Accessibility was in the brief, so it was in the first sketch.</h2>
       <p data-en="The lead BI analyst asked for large print and text-to-speech alternatives. I turned that into five things the dashboard does:"
          data-no="Den ledende BI-analytikeren ba om stor skrift og alternativer for opplesning. Jeg gjorde det om til fem ting dashbordet gjør:">The lead BI analyst asked for large print and text-to-speech alternatives. I turned that into five things the dashboard does:</p>
@@ -298,31 +337,43 @@
       </ul>
     </section>
 
-    <!-- 06 -->
+    <!-- 07 -->
     <section id="findings" class="sf-section">
-      <span class="case-eyebrow" data-en="06 · What it showed" data-no="06 · Hva det viste">06 · What it showed</span>
-      <h2 data-en="One square needed attention first: account management in Market 3." data-no="Én rute trengte oppmerksomhet først: kontoadministrasjon i Marked 3.">One square needed attention first: account management in Market 3.</h2>
+      <span class="case-eyebrow" data-en="07 · The answers" data-no="07 · Svarene">07 · The answers</span>
+      <h2 data-en="Two of the three answers changed when I compared rates instead of counts." data-no="To av de tre svarene endret seg da jeg sammenlignet andeler i stedet for antall.">Two of the three answers changed when I compared rates instead of counts.</h2>
+      <p data-en="The answers from the finished dashboard, January to March 2022:" data-no="Svarene fra det ferdige dashbordet, januar til mars 2022:">The answers from the finished dashboard, January to March 2022:</p>
       <div class="fb-cells">
-        <div><span class="num">31</span><p data-en="Repeat calls for every 100 first calls, January to March 2022." data-no="Gjentatte samtaler for hver 100 første samtaler, januar til mars 2022.">Repeat calls for every 100 first calls, January to March 2022.</p></div>
-        <div><span class="num">28%</span><p data-en="Of all repeat calls came the very next day." data-no="Av alle gjentatte samtaler kom allerede dagen etter.">Of all repeat calls came the very next day.</p></div>
-        <div><span class="num">197</span><p data-en="Repeat calls per 100 first calls for account management in Market 3. Many customers called back more than once." data-no="Gjentatte samtaler per 100 første samtaler for kontoadministrasjon i Marked 3. Mange kunder ringte tilbake mer enn én gang.">Repeat calls per 100 first calls for account management in Market 3. Many customers called back more than once.</p></div>
+        <div><span class="k" data-en="Q1 · How often" data-no="S1 · Hvor ofte">Q1 · How often</span><span class="num">31</span><p data-en="Repeat calls for every 100 first calls. 28% came the very next day, a sign the first call often ended without an answer." data-no="Gjentatte samtaler for hver 100 første samtaler. 28 % kom allerede dagen etter, et tegn på at den første samtalen ofte endte uten svar.">Repeat calls for every 100 first calls. 28% came the very next day, a sign the first call often ended without an answer.</p></div>
+        <div><span class="k" data-en="Q2 · Which problem" data-no="S2 · Hvilket problem">Q2 · Which problem</span><span class="num">68</span><p data-en="Repeat calls per 100 first calls for account management, the highest. Counting calls, internet and wifi has the most: 10,253." data-no="Gjentatte samtaler per 100 første samtaler for kontoadministrasjon, den høyeste. Teller man samtaler, har internett og wifi flest: 10 253.">Repeat calls per 100 first calls for account management, the highest. Counting calls, internet and wifi has the most: 10,253.</p></div>
+        <div><span class="k" data-en="Q3 · Which market" data-no="S3 · Hvilket marked">Q3 · Which market</span><span class="num">45</span><p data-en="Repeat calls per 100 first calls in Market 3, the highest. Counting calls, Market 1 has the most: 12,647." data-no="Gjentatte samtaler per 100 første samtaler i Marked 3, den høyeste. Teller man samtaler, har Marked 1 flest: 12 647.">Repeat calls per 100 first calls in Market 3, the highest. Counting calls, Market 1 has the most: 12,647.</p></div>
       </div>
       <figure class="fb-fig">
-        <img src="assets/case/fb/chart-heat.jpg" width="1324" height="629" loading="lazy" alt="A grid of repeat calls per 100 first calls by problem type and market. Account management in Market 3 stands out at 197, marked with a thick border; most other squares are between 15 and 76." data-en-alt="A grid of repeat calls per 100 first calls by problem type and market. Account management in Market 3 stands out at 197, marked with a thick border; most other squares are between 15 and 76." data-no-alt="Et rutenett med gjentatte samtaler per 100 første samtaler etter problemtype og marked. Kontoadministrasjon i Marked 3 skiller seg ut med 197 og har en tykk ramme; de fleste andre rutene ligger mellom 15 og 76." />
-        <figcaption data-en="The hotspot grid. The biggest problem gets a thick border, not just a darker colour." data-no="Rutenettet over problemområder. Det største problemet får en tykk ramme, ikke bare en mørkere farge.">The hotspot grid. The biggest problem gets a thick border, not just a darker colour.</figcaption>
+        <img src="assets/case/fb/chart-problems.jpg" width="1324" height="513" loading="lazy" alt="Two bar charts side by side for the five problem types. Repeat calls: internet and wifi 10,253, technician troubleshooting 5,987, account management 2,400, scheduling 1,469, construction 131. Per 100 first calls: account management 68, scheduling 61, internet and wifi 34, construction 34, technician troubleshooting 21." data-en-alt="Two bar charts side by side for the five problem types. Repeat calls: internet and wifi 10,253, technician troubleshooting 5,987, account management 2,400, scheduling 1,469, construction 131. Per 100 first calls: account management 68, scheduling 61, internet and wifi 34, construction 34, technician troubleshooting 21." data-no-alt="To stolpediagrammer side om side for de fem problemtypene. Gjentatte samtaler: internett og wifi 10 253, teknisk feilsøking 5 987, kontoadministrasjon 2 400, planlegging 1 469, utbygging 131. Per 100 første samtaler: kontoadministrasjon 68, planlegging 61, internett og wifi 34, utbygging 34, teknisk feilsøking 21." />
+        <figcaption data-en="Internet and wifi leads on count because it is the biggest problem type. Account management brings people back most often." data-no="Internett og wifi leder på antall fordi det er den største problemtypen. Kontoadministrasjon får folk til å ringe tilbake oftest.">Internet and wifi leads on count because it is the biggest problem type. Account management brings people back most often.</figcaption>
       </figure>
-      <a class="fb-open" href="fiber-dashboard.html"><span data-en="Open the dashboard and scroll" data-no="Åpne dashbordet og scroll">Open the dashboard and scroll</span> <span aria-hidden="true">→</span></a>
+      <p data-en="Put market and problem type together and one square stood out: account management in Market 3, with 197 repeat calls per 100 first calls. A number above 100 means many customers called back more than once in the same week." data-no="Setter man marked og problemtype sammen, skiller én rute seg ut: kontoadministrasjon i Marked 3, med 197 gjentatte samtaler per 100 første samtaler. Et tall over 100 betyr at mange kunder ringte tilbake mer enn én gang samme uke.">Put market and problem type together and one square stood out: account management in Market 3, with 197 repeat calls per 100 first calls. A number above 100 means many customers called back more than once in the same week.</p>
+      <figure class="fb-fig">
+        <img src="assets/case/fb/chart-heat.jpg" width="1324" height="629" loading="lazy" alt="A grid of repeat calls per 100 first calls by problem type and market. Account management in Market 3 stands out at 197, marked with a thick border. All other squares are between 15 and 76." data-en-alt="A grid of repeat calls per 100 first calls by problem type and market. Account management in Market 3 stands out at 197, marked with a thick border. All other squares are between 15 and 76." data-no-alt="Et rutenett med gjentatte samtaler per 100 første samtaler etter problemtype og marked. Kontoadministrasjon i Marked 3 skiller seg ut med 197 og har en tykk ramme. Alle de andre rutene ligger mellom 15 og 76." />
+        <figcaption data-en="The hotspot grid. The biggest number gets a thick border, not just a darker colour." data-no="Rutenettet over problemområder. Det største tallet får en tykk ramme, ikke bare en mørkere farge.">The hotspot grid. The biggest number gets a thick border, not just a darker colour.</figcaption>
+      </figure>
+      <a class="fb-open" href="fiber-dashboard.html"><span data-en="Open the dashboard and scroll" data-no="Åpne dashbordet og scroll (på engelsk)">Open the dashboard and scroll</span> <span aria-hidden="true">→</span></a>
     </section>
 
-    <!-- 07 -->
+    <!-- 08 -->
     <section id="next" class="sf-section">
-      <span class="case-eyebrow" data-en="07 · Looking back" data-no="07 · Tilbakeblikk">07 · Looking back</span>
-      <h2 data-en="What I&rsquo;d do next with a real team." data-no="Hva jeg ville gjort videre med et ekte team.">What I&rsquo;d do next with a real team.</h2>
+      <span class="case-eyebrow" data-en="08 · Looking back" data-no="08 · Tilbakeblikk">08 · Looking back</span>
+      <h2 data-en="The biggest number needed the most checking." data-no="Det største tallet trengte mest kontroll.">The biggest number needed the most checking.</h2>
+      <p data-en="When I went back to the raw rows for this write-up, I found something I had missed." data-no="Da jeg gikk tilbake til de rå radene for denne gjennomgangen, fant jeg noe jeg hadde oversett.">When I went back to the raw rows for this write-up, I found something I had missed.</p>
       <ul class="fb-next">
+        <li><b data-en="Check the hotspot before anyone acts on it" data-no="Sjekke problemområdet før noen handler på det">Check the hotspot before anyone acts on it</b><span data-en="For five weeks, 22 January to 27 February, the repeat calls for account management in Market 3 show up again in the next day&rsquo;s row, moved one step. It looks like the same calls were counted on several days. That breaks an assumption in my own requirements: each repeat call counts once, on the first contact date. Without those weeks the square drops from 197 to 71, next to scheduling in Market 3 at 76. Market 3 still has the highest rate either way. So the dashboard points at the right market, but I&rsquo;d check those weeks with the data owner before naming one cause." data-no="I fem uker, fra 22. januar til 27. februar, dukker de gjentatte samtalene for kontoadministrasjon i Marked 3 opp igjen i raden for neste dag, flyttet ett steg. Det ser ut som de samme samtalene ble telt på flere dager. Det bryter en antakelse i mine egne prosjektkrav: hver gjentatte samtale telles én gang, på datoen for første kontakt. Uten de ukene faller ruten fra 197 til 71, rett ved planlegging i Marked 3 med 76. Marked 3 har fortsatt høyest andel uansett. Dashbordet peker altså på riktig marked, men jeg ville sjekket de ukene med den som eier dataene før jeg pekte på én årsak.">For five weeks, 22 January to 27 February, the repeat calls for account management in Market 3 show up again in the next day&rsquo;s row, moved one step. It looks like the same calls were counted on several days. That breaks an assumption in my own requirements: each repeat call counts once, on the first contact date. Without those weeks the square drops from 197 to 71, next to scheduling in Market 3 at 76. Market 3 still has the highest rate either way. So the dashboard points at the right market, but I&rsquo;d check those weeks with the data owner before naming one cause.</span></li>
         <li><b data-en="Check the names with the stakeholders" data-no="Sjekke navnene med interessentene">Check the names with the stakeholders</b><span data-en="The data only had codes like type_1. The names come from an assumption in the brief, so I&rsquo;d confirm them first." data-no="Dataene hadde bare koder som type_1. Navnene bygger på en antakelse i oppdraget, så jeg ville bekreftet dem først.">The data only had codes like type_1. The names come from an assumption in the brief, so I&rsquo;d confirm them first.</span></li>
         <li><b data-en="Test it with the people who use it" data-no="Teste det med dem som bruker det">Test it with the people who use it</b><span data-en="Sit with a customer service leader, and with someone who uses a screen reader, while they look for the three answers." data-no="Sitte med en kundeserviceleder, og med en som bruker skjermleser, mens de leter etter de tre svarene.">Sit with a customer service leader, and with someone who uses a screen reader, while they look for the three answers.</span></li>
-        <li><b data-en="Ask why account management in Market 3 comes back" data-no="Spørre hvorfor kontoadministrasjon i Marked 3 ringer igjen">Ask why account management in Market 3 comes back</b><span data-en="The dashboard shows where to look. Listening to a few of those calls would show why." data-no="Dashbordet viser hvor man skal se. Å lytte til noen av de samtalene ville vist hvorfor.">The dashboard shows where to look. Listening to a few of those calls would show why.</span></li>
+        <li><b data-en="Then ask why Market 3 comes back" data-no="Så spørre hvorfor Marked 3 ringer igjen">Then ask why Market 3 comes back</b><span data-en="The dashboard shows where to look. Listening to a few of those calls would show why." data-no="Dashbordet viser hvor man skal se. Å lytte til noen av de samtalene ville vist hvorfor.">The dashboard shows where to look. Listening to a few of those calls would show why.</span></li>
       </ul>
+      <div class="fb-rule fb-close">
+        <span class="k" data-en="What I take into product work" data-no="Det jeg tar med meg inn i produktarbeid">What I take into product work</span>
+        <p data-en="A chart is only as honest as the data and the metric behind it, and both are design decisions." data-no="En graf er bare så ærlig som dataene og måltallet bak den, og begge er designvalg.">A chart is only as honest as the data and the metric behind it, and both are design decisions.</p>
+      </div>
     </section>
 
   </main>

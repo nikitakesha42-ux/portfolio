@@ -41,6 +41,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://portfolioanastasiianikitina.no/fiber-repeat-calls.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://portfolioanastasiianikitina.no/share-simulator-prototype.html</loc>
     <lastmod>2026-11-09</lastmod>
     <priority>0.5</priority>
@@ -53,6 +58,11 @@
   <url>
     <loc>https://portfolioanastasiianikitina.no/prompt-library-app.html</loc>
     <lastmod>2026-11-22</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://portfolioanastasiianikitina.no/fiber-dashboard.html</loc>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
